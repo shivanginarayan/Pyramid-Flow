@@ -117,3 +117,14 @@ venv.bak/
 dmypy.json
 .bak
 
+# Test notebooks (exclude from git, but allow docs notebooks)
+*.ipynb
+!docs/*.ipynb
+
+# Test videos and media files
+assets/*.mp4
+assets/*.avi
+assets/*.mov
+assets/*.mkv
+assets/*.webm
+

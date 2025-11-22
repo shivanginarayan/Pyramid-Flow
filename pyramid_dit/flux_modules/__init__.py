@@ -1,3 +1,4 @@
 from .modeling_pyramid_flux import PyramidFluxTransformer
 from .modeling_text_encoder import FluxTextEncoderWithMask
+from .modeling_video_encoder import VideoEncoderWithMask
 from .modeling_flux_block import FluxSingleTransformerBlock, FluxTransformerBlock

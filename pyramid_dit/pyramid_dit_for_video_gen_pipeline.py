@@ -39,6 +39,7 @@ from .mmdit_modules import (
 from .flux_modules import (
     PyramidFluxTransformer,
     FluxTextEncoderWithMask,
+    VideoEncoderWithMask,
 )
 
 
@@ -96,10 +97,14 @@ def build_text_encoder(
     model_path : str,
     torch_dtype,
     load_text_encoder: bool = True,
+    use_video_encoder: bool = False,
 ):
-    # The text encoder
+    # The text encoder (or video encoder)
     if load_text_encoder:
-        if model_name == "pyramid_flux":
+        if use_video_encoder:
+            # Use video encoder instead of text encoder
+            text_encoder = VideoEncoderWithMask(model_path, torch_dtype=torch_dtype, model_name=model_name)
+        elif model_name == "pyramid_flux":
             text_encoder = FluxTextEncoderWithMask(model_path, torch_dtype=torch_dtype)
         elif model_name == "pyramid_mmdit":
             text_encoder = SD3TextEncoderWithMask(model_path, torch_dtype=torch_dtype)
@@ -120,7 +125,8 @@ class PyramidDiTForVideoGeneration:
         return_log=True, model_variant="diffusion_transformer_768p", timestep_shift=1.0, stage_range=[0, 1/3, 2/3, 1],
         sample_ratios=[1, 1, 1], scheduler_gamma=1/3, use_mixed_training=False, use_flash_attn=False, 
         load_text_encoder=True, load_vae=True, max_temporal_length=31, frame_per_unit=1, use_temporal_causal=True, 
-        corrupt_ratio=1/3, interp_condition_pos=True, stages=[1, 2, 4], video_sync_group=8, gradient_checkpointing_ratio=0.6, **kwargs,
+        corrupt_ratio=1/3, interp_condition_pos=True, stages=[1, 2, 4], video_sync_group=8, gradient_checkpointing_ratio=0.6,
+        use_video_encoder=False, **kwargs,
     ):
         super().__init__()
 
@@ -145,11 +151,13 @@ class PyramidDiTForVideoGeneration:
             use_temporal_causal=use_temporal_causal, gradient_checkpointing_ratio=gradient_checkpointing_ratio,
         )
 
-        # The text encoder
+        # The text encoder (or video encoder)
         self.text_encoder = build_text_encoder(
             model_name, model_path, torch_dtype, load_text_encoder=load_text_encoder,
+            use_video_encoder=use_video_encoder,
         )
         self.load_text_encoder = load_text_encoder
+        self.use_video_encoder = use_video_encoder
 
         # The base video vae decoder
         if load_vae:
@@ -595,23 +603,50 @@ class PyramidDiTForVideoGeneration:
         return noisy_latents_list, ratios_list, timesteps_list, targets_list
 
     @torch.no_grad()
-    def get_text_embeddings(self, text, rand_idx, device):
+    def get_text_embeddings(self, text_or_video, rand_idx, device):
+        """
+        Get embeddings from text or video encoder.
+        Args:
+            text_or_video: Text (list of strings) or video (tensor/list of tensors)
+            rand_idx: Random indices for corruption
+            device: Target device
+        """
         if self.load_text_encoder:
-            batch_size = len(text)   # Text is a str list
-            for idx in range(batch_size):
-                if rand_idx[idx].item():
-                    text[idx] = ''
-            return self.text_encoder(text, device)   # [b s c]
+            if self.use_video_encoder:
+                # Video input: [batch, channels, frames, height, width] or list of tensors
+                if isinstance(text_or_video, list):
+                    batch_size = len(text_or_video)
+                elif isinstance(text_or_video, torch.Tensor):
+                    batch_size = text_or_video.shape[0]
+                else:
+                    raise ValueError(f"Expected tensor or list for video input, got {type(text_or_video)}")
+                
+                # Apply corruption (set to zeros)
+                for idx in range(batch_size):
+                    if rand_idx[idx].item():
+                        if isinstance(text_or_video, list):
+                            text_or_video[idx] = torch.zeros_like(text_or_video[idx])
+                        else:
+                            text_or_video[idx] = torch.zeros_like(text_or_video[idx])
+                
+                return self.text_encoder(text_or_video, device)   # [b s c]
+            else:
+                # Text input (existing code)
+                batch_size = len(text_or_video)   # Text is a str list
+                for idx in range(batch_size):
+                    if rand_idx[idx].item():
+                        text_or_video[idx] = ''
+                return self.text_encoder(text_or_video, device)   # [b s c]
         else:
-            batch_size = len(text['prompt_embeds'])
+            batch_size = len(text_or_video['prompt_embeds'])
 
             for idx in range(batch_size):
                 if rand_idx[idx].item():
-                    text['prompt_embeds'][idx] = self.null_text_embeds['prompt_embed'].to(device)
-                    text['prompt_attention_mask'][idx] = self.null_text_embeds['prompt_attention_mask'].to(device)
-                    text['pooled_prompt_embeds'][idx] = self.null_text_embeds['pooled_prompt_embed'].to(device)
+                    text_or_video['prompt_embeds'][idx] = self.null_text_embeds['prompt_embed'].to(device)
+                    text_or_video['prompt_attention_mask'][idx] = self.null_text_embeds['prompt_attention_mask'].to(device)
+                    text_or_video['pooled_prompt_embeds'][idx] = self.null_text_embeds['pooled_prompt_embed'].to(device)
 
-            return text['prompt_embeds'], text['prompt_attention_mask'], text['pooled_prompt_embeds']
+            return text_or_video['prompt_embeds'], text_or_video['prompt_attention_mask'], text_or_video['pooled_prompt_embeds']
 
     def calculate_loss(self, model_preds_list, targets_list):
         loss_list = []
@@ -650,10 +685,13 @@ class PyramidDiTForVideoGeneration:
 
         # TODO: now have 3 stages, firstly get the vae latents
         with torch.no_grad(), accelerator.autocast():
-            # 10% prob drop the text
+            # 10% prob drop the text/video
             batch_size = len(video)
             rand_idx = torch.rand((batch_size,)) <= self.cfg_rate
-            prompt_embeds, prompt_attention_mask, pooled_prompt_embeds = self.get_text_embeddings(text, rand_idx, device)
+            # text parameter contains conditioning input (text string or video tensor)
+            # video parameter is the target video (goes to VAE)
+            conditioning_input = text  # Always use text parameter for conditioning
+            prompt_embeds, prompt_attention_mask, pooled_prompt_embeds = self.get_text_embeddings(conditioning_input, rand_idx, device)
             noisy_latents_list, ratios_list, timesteps_list, targets_list = self.get_vae_latent(video, use_temporal_pyramid=use_temporal_pyramid)
 
         timesteps = torch.cat([timestep.unsqueeze(-1) for timestep in timesteps_list], dim=-1)

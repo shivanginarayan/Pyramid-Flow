@@ -111,6 +111,7 @@ def get_args():
     parser.add_argument('--sync_video_input', action='store_true', help="whether to sync the video input")
     parser.add_argument('--load_text_encoder', action='store_true', help="whether to load the text encoder during training")
     parser.add_argument('--load_vae', action='store_true', help="whether to load the video vae during training")
+    parser.add_argument('--use_video_encoder', action='store_true', help="whether to use video encoder instead of text encoder")
 
     # Sequence Parallel config
     parser.add_argument('--use_sequence_parallel', action='store_true')
@@ -238,6 +239,7 @@ def build_model_runner(args):
         use_flash_attn=args.use_flash_attn,
         load_text_encoder=args.load_text_encoder,
         load_vae=args.load_vae,
+        use_video_encoder=args.use_video_encoder,
         max_temporal_length=args.max_frames,
         frame_per_unit=args.frame_per_unit,
         use_temporal_causal=args.use_temporal_causal,
