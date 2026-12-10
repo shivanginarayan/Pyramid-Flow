@@ -1,0 +1,21 @@
+{
+  "hashes": {
+    "stage_allocation_pilot/code/allocation.py": "df710268ca30f6000395c88b7b93966c6f8a6a0e1f54cd392aa22b728b38a915",
+    "stage_allocation_pilot/code/analyze.py": "c9b80876794e47d2c68b1437d9803cb93051b06c8f14ae76dc8c967fb61ab331",
+    "stage_allocation_pilot/code/run.py": "68dd7347bb00af948435a419708855cde80559eb51e07c36bdd4221d64845fe7",
+    "stage_allocation_pilot/code/test_pilot.py": "197994755810985a9652e1ceb489b8dc6f480cf5270082fe407c1bc25d66a0a2",
+    "stage_allocation_pilot/protocol/PROTOCOL.md": "8d5a332a5dcca3eb696d7ec9f96be8867899e5c83c680f4cd918cd465eff82ad",
+    "stage_allocation_pilot/protocol/RELATED_WORK.md": "99fdcd040896889877374e5b5f2639d0020811ad74c0c7688624e283bc4df8ae",
+    "pyramid_dit/pyramid_dit_for_video_gen_pipeline.py": "d2c4043d268552a56d720e7ffd11ead1c16da0c32a0f4e5d50effd23dc93ca36",
+    "pyramid_dit/flux_modules/modeling_pyramid_flux.py": "99f46bd617d6c5d434c98bb0cd240ba4d2031ccdd866c34205f010c6bebbddd6",
+    "pyramid_dit/flux_modules/modeling_flux_block.py": "db821cd6c38bd8774fa36301042600969d49a334e0461afba68c76469517ea9f"
+  },
+  "torch": "2.1.2+cu121",
+  "device": "NVIDIA A100 80GB PCIe",
+  "input_sha256": {
+    "/Users/920002990/Pyramid-Flow/tracking_pilot/data/DAVIS/JPEGImages/480p/horsejump-low/00000.jpg": "0531cddc5105f438f6fce40fccb4f6c5d1a191ab50d623f15eae714d72fa838c",
+    "/Users/920002990/Pyramid-Flow/tracking_pilot/data/DAVIS/JPEGImages/480p/train/00000.jpg": "9e41112fd5bee897b35e3360eef3b78712413bec93836f1a687a9bdd15305453",
+    "/Users/920002990/Pyramid-Flow/tracking_pilot/data/DAVIS/JPEGImages/480p/planes-water/00000.jpg": "df8be373da7601bb8db0e2f3ea8786bfacfdc7da64734f25737d8c2d1adfd403",
+    "/Users/920002990/Pyramid-Flow/tracking_pilot/data/DAVIS/JPEGImages/480p/schoolgirls/00000.jpg": "1cecde7b8e0afb8e55219b1b03860c1691de8029ec81f4aa1129cbd3c557d972"
+  }
+}

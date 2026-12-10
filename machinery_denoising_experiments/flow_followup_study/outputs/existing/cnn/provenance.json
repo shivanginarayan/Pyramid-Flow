@@ -1,0 +1,9 @@
+{
+  "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/04_denoising_autoencoder/best.pt",
+  "checkpoint_sha256": "a5365151f4654ba95d62e0333ceaf200588e6388ff9b3ab590f714bcfa6975d3",
+  "manifest_sha256": "98f913a3761edc18d80203f9f802d3e29622dc0e7afebe43655fb110b6b4f7a6",
+  "kind": "cnn",
+  "split": "all",
+  "inference_steps": 1,
+  "seed_rule": "60000 + sample_id"
+}

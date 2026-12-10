@@ -1,0 +1,14 @@
+{
+  "checkpoint": "machinery_denoising_experiments/cnn_tcn_classifier/runs/noisy_seed7/best.pt",
+  "checkpoint_epoch": 139,
+  "seed": 7,
+  "n": 159,
+  "train_input": "noisy",
+  "methods": [
+    "clean",
+    "noisy",
+    "original_pyramid_pf",
+    "flowse"
+  ],
+  "note": "Same frozen classifier for all methods; mixture-level results contain repeated clean sources."
+}

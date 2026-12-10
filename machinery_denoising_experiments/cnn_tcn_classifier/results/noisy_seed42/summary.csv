@@ -1,0 +1,5 @@
+method,n,accuracy,recall_good,support_good,recall_broken,support_broken,recall_heavyload,support_heavyload,balanced_accuracy,macro_f1
+clean,159,1.0,1.0,48,1.0,57,1.0,54,1.0,1.0
+noisy,159,1.0,1.0,48,1.0,57,1.0,54,1.0,1.0
+original_pyramid_pf,159,1.0,1.0,48,1.0,57,1.0,54,1.0,1.0
+flowse,159,1.0,1.0,48,1.0,57,1.0,54,1.0,1.0

@@ -1,0 +1,409 @@
+==================================================
+ORIGINAL PF VIDEO INFERENCE
+==================================================
+   700	        assert timesteps.shape[0] == prompt_embeds.shape[0]
+   701	
+   702	        # DiT forward
+   703	        model_preds_list = self.dit(
+   704	            sample=noisy_latents_list,
+   705	            timestep_ratio=timesteps,
+   706	            encoder_hidden_states=prompt_embeds,
+   707	            encoder_attention_mask=prompt_attention_mask,
+   708	            pooled_projections=pooled_prompt_embeds,
+   709	        )
+   710	
+   711	        # calculate the loss
+   712	        return self.calculate_loss(model_preds_list, targets_list)
+   713	
+   714	    def prepare_latents(
+   715	        self,
+   716	        batch_size,
+   717	        num_channels_latents,
+   718	        temp,
+   719	        height,
+   720	        width,
+   721	        dtype,
+   722	        device,
+   723	        generator,
+   724	    ):
+   725	        shape = (
+   726	            batch_size,
+   727	            num_channels_latents,
+   728	            int(temp),
+   729	            int(height) // self.downsample,
+   730	            int(width) // self.downsample,
+   731	        )
+   732	        latents = randn_tensor(shape, generator=generator, device=device, dtype=dtype)
+   733	        return latents
+   734	
+   735	    def sample_block_noise(self, bs, ch, temp, height, width):
+   736	        gamma = self.scheduler.config.gamma
+   737	        dist = torch.distributions.multivariate_normal.MultivariateNormal(torch.zeros(4), torch.eye(4) * (1 + gamma) - torch.ones(4, 4) * gamma)
+   738	        block_number = bs * ch * temp * (height // 2) * (width // 2)
+   739	        noise = torch.stack([dist.sample() for _ in range(block_number)]) # [block number, 4]
+   740	        noise = rearrange(noise, '(b c t h w) (p q) -> b c t (h p) (w q)',b=bs,c=ch,t=temp,h=height//2,w=width//2,p=2,q=2)
+   741	        return noise
+   742	
+   743	    @torch.no_grad()
+   744	    def generate_one_unit(
+   745	        self,
+   746	        latents,
+   747	        past_conditions, # List of past conditions, contains the conditions of each stage
+   748	        prompt_embeds,
+   749	        prompt_attention_mask,
+   750	        pooled_prompt_embeds,
+   751	        num_inference_steps,
+   752	        height,
+   753	        width,
+   754	        temp,
+   755	        device,
+   756	        dtype,
+   757	        generator: Optional[Union[torch.Generator, List[torch.Generator]]] = None,
+   758	        is_first_frame: bool = False,
+   759	    ):
+   760	        stages = self.stages
+   761	        intermed_latents = []
+   762	
+   763	        for i_s in range(len(stages)):
+   764	            self.scheduler.set_timesteps(num_inference_steps[i_s], i_s, device=device)
+   765	            timesteps = self.scheduler.timesteps
+   766	
+   767	            if i_s > 0:
+   768	                height *= 2; width *= 2
+   769	                latents = rearrange(latents, 'b c t h w -> (b t) c h w')
+   770	                latents = F.interpolate(latents, size=(height, width), mode='nearest')
+   771	                latents = rearrange(latents, '(b t) c h w -> b c t h w', t=temp)
+   772	                # Fix the stage
+   773	                ori_sigma = 1 - self.scheduler.ori_start_sigmas[i_s]   # the original coeff of signal
+   774	                gamma = self.scheduler.config.gamma
+   775	                alpha = 1 / (math.sqrt(1 + (1 / gamma)) * (1 - ori_sigma) + ori_sigma)
+   776	                beta = alpha * (1 - ori_sigma) / math.sqrt(gamma)
+   777	
+   778	                bs, ch, temp, height, width = latents.shape
+   779	                noise = self.sample_block_noise(bs, ch, temp, height, width)
+   780	                noise = noise.to(device=device, dtype=dtype)
+   781	                latents = alpha * latents + beta * noise    # To fix the block artifact
+   782	
+   783	            for idx, t in enumerate(timesteps):
+   784	                # expand the latents if we are doing classifier free guidance
+   785	                latent_model_input = torch.cat([latents] * 2) if self.do_classifier_free_guidance else latents
+   786	            
+   787	                # broadcast to batch dimension in a way that's compatible with ONNX/Core ML
+   788	                timestep = t.expand(latent_model_input.shape[0]).to(latent_model_input.dtype)
+   789	
+   790	                if is_sequence_parallel_initialized():
+   791	                    # sync the input latent
+   792	                    sp_group_rank = get_sequence_parallel_group_rank()
+   793	                    global_src_rank = sp_group_rank * get_sequence_parallel_world_size()
+   794	                    torch.distributed.broadcast(latent_model_input, global_src_rank, group=get_sequence_parallel_group())
+   795	                
+   796	                latent_model_input = past_conditions[i_s] + [latent_model_input]
+   797	
+   798	                noise_pred = self.dit(
+   799	                    sample=[latent_model_input],
+   800	                    timestep_ratio=timestep,
+   801	                    encoder_hidden_states=prompt_embeds,
+   802	                    encoder_attention_mask=prompt_attention_mask,
+   803	                    pooled_projections=pooled_prompt_embeds,
+   804	                )
+   805	
+   806	                noise_pred = noise_pred[0]
+   807	                
+   808	                # perform guidance
+   809	                if self.do_classifier_free_guidance:
+   810	                    noise_pred_uncond, noise_pred_text = noise_pred.chunk(2)
+   811	                    if is_first_frame:
+   812	                        noise_pred = noise_pred_uncond + self.guidance_scale * (noise_pred_text - noise_pred_uncond)
+   813	                    else:
+   814	                        noise_pred = noise_pred_uncond + self.video_guidance_scale * (noise_pred_text - noise_pred_uncond)
+   815	                
+   816	                # compute the previous noisy sample x_t -> x_t-1
+   817	                latents = self.scheduler.step(
+   818	                    model_output=noise_pred,
+   819	                    timestep=timestep,
+   820	                    sample=latents,
+   821	                    generator=generator,
+   822	                ).prev_sample
+   823	
+   824	            intermed_latents.append(latents)
+   825	
+   826	        return intermed_latents
+   827	
+   828	    @torch.no_grad()
+   829	    def generate_i2v(
+   830	        self,
+   831	        prompt: Union[str, List[str]] = '',
+   832	        input_image: PIL.Image = None,
+   833	        temp: int = 1,
+   834	        num_inference_steps: Optional[Union[int, List[int]]] = 28,
+   835	        guidance_scale: float = 7.0,
+   836	        video_guidance_scale: float = 4.0,
+   837	        min_guidance_scale: float = 2.0,
+   838	        use_linear_guidance: bool = False,
+   839	        alpha: float = 0.5,
+   840	        negative_prompt: Optional[Union[str, List[str]]]="cartoon style, worst quality, low quality, blurry, absolute black, absolute white, low res, extra limbs, extra digits, misplaced objects, mutated anatomy, monochrome, horror",
+   841	        num_images_per_prompt: Optional[int] = 1,
+   842	        generator: Optional[Union[torch.Generator, List[torch.Generator]]] = None,
+   843	        output_type: Optional[str] = "pil",
+   844	        save_memory: bool = True,
+   845	        cpu_offloading: bool = False, # If true, reload device will be cuda.
+   846	        inference_multigpu: bool = False,
+   847	        callback: Optional[Callable[[int, int, Dict], None]] = None,
+   848	    ):
+   849	        if self.sequential_offload_enabled and not cpu_offloading:
+   850	            print("Warning: overriding cpu_offloading set to false, as it's needed for sequential cpu offload")
+
+==================================================
+OUR CONNECTED AUDIO INFERENCE
+==================================================
+   180	    unique_rows = []
+   181	    seen_ids = set()
+   182	
+   183	    for row in rows:
+   184	        sample_id = row["sample_id"]
+   185	
+   186	        if sample_id in seen_ids:
+   187	            continue
+   188	
+   189	        seen_ids.add(sample_id)
+   190	        unique_rows.append(row)
+   191	
+   192	    if MAX_SAMPLES > 0:
+   193	        unique_rows = unique_rows[:MAX_SAMPLES]
+   194	
+   195	    return unique_rows
+   196	
+   197	
+   198	def main():
+   199	    if NUM_INFERENCE_STEPS < 1:
+   200	        raise ValueError(
+   201	            "BARK_DENOISE_STEPS must be at least 1."
+   202	        )
+   203	
+   204	    if not CHECKPOINT_PATH.exists():
+   205	        raise FileNotFoundError(
+   206	            f"Checkpoint not found: {CHECKPOINT_PATH}"
+   207	        )
+   208	
+   209	    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+   210	
+   211	    rows = load_rows()
+   212	
+   213	    print(f"[INFO] Unique prediction rows: {len(rows)}")
+   214	    print(
+   215	        f"[INFO] Connected inference steps per stage: "
+   216	        f"{NUM_INFERENCE_STEPS}"
+   217	    )
+   218	    print(f"[INFO] Checkpoint: {CHECKPOINT_PATH}")
+   219	    print(f"[INFO] Output directory: {OUTPUT_DIR}")
+   220	
+   221	    device = torch.device(
+   222	        "cuda" if torch.cuda.is_available() else "cpu"
+   223	    )
+   224	
+   225	    print(f"[INFO] Device: {device}")
+   226	
+   227	    model = PyramidDiTForAudioGeneration(
+   228	        model_path=str(repo_root / "pyramid_flow_model"),
+   229	        model_dtype=MODEL_DTYPE,
+   230	        model_name="pyramid_flux",
+   231	        use_gradient_checkpointing=False,
+   232	        load_text_encoder=True,
+   233	        use_video_encoder=False,
+   234	        use_temporal_causal=True,
+   235	        sample_ratios=SAMPLE_RATIOS,
+   236	        stages=STAGES,
+   237	    )
+   238	
+   239	    checkpoint = torch.load(
+   240	        CHECKPOINT_PATH,
+   241	        map_location="cpu",
+   242	    )
+   243	
+   244	    model.dit.load_state_dict(checkpoint["dit"])
+   245	
+   246	    print(
+   247	        f"[INFO] Loaded checkpoint step: "
+   248	        f"{checkpoint.get('global_step')}"
+   249	    )
+   250	
+   251	    model.dit.to(device)
+   252	    model.dit.eval()
+   253	
+   254	    if model.text_encoder is not None:
+   255	        model.text_encoder.to(device)
+   256	        model.text_encoder.eval()
+   257	
+   258	    # One independent local Euler scheduler per stage.
+   259	    stage_schedulers = []
+   260	
+   261	    for stage_index in range(len(STAGES)):
+   262	        scheduler = copy.deepcopy(model.scheduler)
+   263	
+   264	        scheduler.set_timesteps(
+   265	            num_inference_steps=NUM_INFERENCE_STEPS,
+   266	            stage_index=stage_index,
+   267	            device=device,
+   268	        )
+   269	
+   270	        stage_schedulers.append(scheduler)
+   271	
+   272	    start_sigmas = model.scheduler.start_sigmas
+   273	    end_sigmas = model.scheduler.end_sigmas
+   274	
+   275	    print(f"[INFO] Global start sigmas: {start_sigmas}")
+   276	    print(f"[INFO] Global end sigmas: {end_sigmas}")
+   277	
+   278	    for row in rows:
+   279	        sample_id = row["sample_id"]
+   280	
+   281	        noisy_full, noisy_mask, noisy_metadata = (
+   282	            load_packed_tensor(
+   283	                row["noisy_packed_audio_latent"]
+   284	            )
+   285	        )
+   286	
+   287	        clean_full, clean_mask, _ = load_packed_tensor(
+   288	            row["clean_packed_audio_latent"]
+   289	        )
+   290	
+   291	        noisy_full = noisy_full.to(
+   292	            device=device,
+   293	            dtype=model.dtype,
+   294	        )
+   295	
+   296	        clean_full_device = clean_full.to(
+   297	            device=device,
+   298	            dtype=model.dtype,
+   299	        )
+   300	
+   301	        # Pyramid order:
+   302	        # 0 = low, 1 = medium, 2 = high.
+   303	        noisy_pyramid = model.get_pyramid_latent(
+   304	            noisy_full,
+   305	            len(model.stages) - 1,
+   306	        )
+   307	
+   308	        clean_pyramid = model.get_pyramid_latent(
+   309	            clean_full_device,
+   310	            len(model.stages) - 1,
+   311	        )
+   312	
+   313	        prompt = row.get(
+   314	            "text",
+   315	            "Denoise the dog bark audio and recover "
+   316	            "the clean sound.",
+   317	        )
+   318	
+   319	        # Keep the known working three-group DiT interface.
+   320	        text_batch = [prompt] * len(STAGES)
+   321	
+   322	        rand_idx = torch.zeros(
+   323	            len(STAGES),
+   324	            device=device,
+   325	            dtype=torch.bool,
+   326	        )
+   327	
+   328	        (
+   329	            prompt_embeds,
+   330	            prompt_attention_mask,
+   331	            pooled_prompt_embeds,
+   332	        ) = model.get_text_embeddings(
+   333	            text_batch,
+   334	            rand_idx,
+   335	            device,
+   336	        )
+   337	
+   338	        # These placeholders preserve the three-stage grouped
+   339	        # input format used during training. Only the active
+   340	        # stage output is used at each point.
+   341	        stage_placeholders = [
+   342	            latent.clone()
+   343	            for latent in noisy_pyramid
+   344	        ]
+   345	
+   346	        print()
+   347	        print(f"[INFO] Predicting: {sample_id}")
+   348	
+   349	        for stage_index, latent in enumerate(noisy_pyramid):
+   350	            print(
+   351	                f"[DEBUG] noisy stage {stage_index}: "
+   352	                f"shape={tuple(latent.shape)}, "
+   353	                f"mean={latent.float().mean().item():.6f}, "
+   354	                f"std={latent.float().std().item():.6f}"
+   355	            )
+   356	
+   357	        def integrate_stage(stage_index, start_latent):
+   358	            scheduler = stage_schedulers[stage_index]
+   359	
+   360	            # Reset in case more than one sample is predicted.
+   361	            scheduler._step_index = None
+   362	
+   363	            current = start_latent.clone()
+   364	
+   365	            for step_index in range(NUM_INFERENCE_STEPS):
+   366	                sample_list = []
+   367	
+   368	                for group_index in range(len(STAGES)):
+   369	                    if group_index == stage_index:
+   370	                        sample_list.append([current])
+   371	                    else:
+   372	                        sample_list.append(
+   373	                            [stage_placeholders[group_index]]
+   374	                        )
+   375	
+   376	                timestep_values = []
+   377	
+   378	                for group_index, group_scheduler in enumerate(
+   379	                    stage_schedulers
+   380	                ):
+   381	                    if group_index == stage_index:
+   382	                        timestep = group_scheduler.timesteps[
+   383	                            step_index
+   384	                        ]
+   385	                    else:
+   386	                        # Valid placeholder timestep. Its output
+   387	                        # is ignored.
+   388	                        timestep = group_scheduler.timesteps[0]
+   389	
+   390	                    timestep_values.append(
+   391	                        timestep.reshape(1)
+   392	                    )
+   393	
+   394	                timesteps = torch.cat(
+   395	                    timestep_values,
+   396	                    dim=0,
+   397	                ).to(
+   398	                    device=device,
+   399	                    dtype=model.dtype,
+   400	                )
+   401	
+   402	                model_outputs = model.dit(
+   403	                    sample=sample_list,
+   404	                    timestep_ratio=timesteps,
+   405	                    encoder_hidden_states=prompt_embeds,
+   406	                    encoder_attention_mask=(
+   407	                        prompt_attention_mask
+   408	                    ),
+   409	                    pooled_projections=(
+   410	                        pooled_prompt_embeds
+   411	                    ),
+   412	                )
+   413	
+   414	                if len(model_outputs) != len(STAGES):
+   415	                    raise RuntimeError(
+   416	                        "Unexpected DiT output count: "
+   417	                        f"{len(model_outputs)}"
+   418	                    )
+   419	
+   420	                predicted_velocity = model_outputs[
+   421	                    stage_index
+   422	                ]
+   423	
+   424	                scheduler_timestep = scheduler.timesteps[
+   425	                    step_index
+   426	                ]
+   427	
+   428	                current = scheduler.step(
+   429	                    model_output=predicted_velocity,
+   430	                    timestep=scheduler_timestep,

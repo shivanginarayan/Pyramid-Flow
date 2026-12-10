@@ -1,0 +1,9 @@
+{
+  "checkpoint": "/Users/920002990/Pyramid-Flow/audio_checkpoints_idmt_directmel_full/best.pt",
+  "checkpoint_sha256": "68721149c72ee0aa0cc6603b59419d07fdfdb39618490598a5fc1f7dad3b9612",
+  "manifest_sha256": "98f913a3761edc18d80203f9f802d3e29622dc0e7afebe43655fb110b6b4f7a6",
+  "kind": "pf",
+  "split": "all",
+  "inference_steps": 24,
+  "seed_rule": "60000 + sample_id"
+}

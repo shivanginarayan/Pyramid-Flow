@@ -1,0 +1,281 @@
+   620	                    batch_size = text_or_video.shape[0]
+   621	                else:
+   622	                    raise ValueError(f"Expected tensor or list for video input, got {type(text_or_video)}")
+   623	                
+   624	                # Apply corruption (set to zeros)
+   625	                for idx in range(batch_size):
+   626	                    if rand_idx[idx].item():
+   627	                        if isinstance(text_or_video, list):
+   628	                            text_or_video[idx] = torch.zeros_like(text_or_video[idx])
+   629	                        else:
+   630	                            text_or_video[idx] = torch.zeros_like(text_or_video[idx])
+   631	                
+   632	                return self.text_encoder(text_or_video, device)   # [b s c]
+   633	            else:
+   634	                # Text input (existing code)
+   635	                batch_size = len(text_or_video)   # Text is a str list
+   636	                for idx in range(batch_size):
+   637	                    if rand_idx[idx].item():
+   638	                        text_or_video[idx] = ''
+   639	                return self.text_encoder(text_or_video, device)   # [b s c]
+   640	        else:
+   641	            batch_size = len(text_or_video['prompt_embeds'])
+   642	
+   643	            for idx in range(batch_size):
+   644	                if rand_idx[idx].item():
+   645	                    text_or_video['prompt_embeds'][idx] = self.null_text_embeds['prompt_embed'].to(device)
+   646	                    text_or_video['prompt_attention_mask'][idx] = self.null_text_embeds['prompt_attention_mask'].to(device)
+   647	                    text_or_video['pooled_prompt_embeds'][idx] = self.null_text_embeds['pooled_prompt_embed'].to(device)
+   648	
+   649	            return text_or_video['prompt_embeds'], text_or_video['prompt_attention_mask'], text_or_video['pooled_prompt_embeds']
+   650	
+   651	    def calculate_loss(self, model_preds_list, targets_list):
+   652	        loss_list = []
+   653	    
+   654	        for model_pred, target in zip(model_preds_list, targets_list):
+   655	            # Compute the loss.
+   656	            loss_weight = torch.ones_like(target)
+   657	
+   658	            loss = torch.mean(
+   659	                (loss_weight.float() * (model_pred.float() - target.float()) ** 2).reshape(target.shape[0], -1),
+   660	                1,
+   661	            )
+   662	            loss_list.append(loss)
+   663	
+   664	        diffusion_loss = torch.cat(loss_list, dim=0).mean()
+   665	
+   666	        if self.return_log:
+   667	            log = {}
+   668	            split="train"
+   669	            log[f'{split}/loss'] = diffusion_loss.detach()
+   670	            return diffusion_loss, log
+   671	        else:
+   672	            return diffusion_loss, {}
+   673	
+   674	    def __call__(self, video, text, identifier=['video'], use_temporal_pyramid=True, accelerator: Accelerator=None):
+   675	        xdim = video.ndim
+   676	        device = video.device
+   677	
+   678	        if 'video' in identifier:
+   679	            assert 'image' not in identifier
+   680	            is_image = False
+   681	        else:
+   682	            assert 'video' not in identifier
+   683	            video = video.unsqueeze(2)  # 'b c h w -> b c 1 h w'
+   684	            is_image = True
+   685	
+   686	        # TODO: now have 3 stages, firstly get the vae latents
+   687	        with torch.no_grad(), accelerator.autocast():
+   688	            # 10% prob drop the text/video
+   689	            batch_size = len(video)
+   690	            rand_idx = torch.rand((batch_size,)) <= self.cfg_rate
+   691	            # text parameter contains conditioning input (text string or video tensor)
+   692	            # video parameter is the target video (goes to VAE)
+   693	            conditioning_input = text  # Always use text parameter for conditioning
+   694	            prompt_embeds, prompt_attention_mask, pooled_prompt_embeds = self.get_text_embeddings(conditioning_input, rand_idx, device)
+   695	            noisy_latents_list, ratios_list, timesteps_list, targets_list = self.get_vae_latent(video, use_temporal_pyramid=use_temporal_pyramid)
+   696	
+   697	        timesteps = torch.cat([timestep.unsqueeze(-1) for timestep in timesteps_list], dim=-1)
+   698	        timesteps = timesteps.reshape(-1)
+   699	
+   700	        assert timesteps.shape[0] == prompt_embeds.shape[0]
+   701	
+   702	        # DiT forward
+   703	        model_preds_list = self.dit(
+   704	            sample=noisy_latents_list,
+   705	            timestep_ratio=timesteps,
+   706	            encoder_hidden_states=prompt_embeds,
+   707	            encoder_attention_mask=prompt_attention_mask,
+   708	            pooled_projections=pooled_prompt_embeds,
+   709	        )
+   710	
+   711	        # calculate the loss
+   712	        return self.calculate_loss(model_preds_list, targets_list)
+   713	
+   714	    def prepare_latents(
+   715	        self,
+   716	        batch_size,
+   717	        num_channels_latents,
+   718	        temp,
+   719	        height,
+   720	        width,
+   721	        dtype,
+   722	        device,
+   723	        generator,
+   724	    ):
+   725	        shape = (
+   726	            batch_size,
+   727	            num_channels_latents,
+   728	            int(temp),
+   729	            int(height) // self.downsample,
+   730	            int(width) // self.downsample,
+   731	        )
+   732	        latents = randn_tensor(shape, generator=generator, device=device, dtype=dtype)
+   733	        return latents
+   734	
+   735	    def sample_block_noise(self, bs, ch, temp, height, width):
+   736	        gamma = self.scheduler.config.gamma
+   737	        dist = torch.distributions.multivariate_normal.MultivariateNormal(torch.zeros(4), torch.eye(4) * (1 + gamma) - torch.ones(4, 4) * gamma)
+   738	        block_number = bs * ch * temp * (height // 2) * (width // 2)
+   739	        noise = torch.stack([dist.sample() for _ in range(block_number)]) # [block number, 4]
+   740	        noise = rearrange(noise, '(b c t h w) (p q) -> b c t (h p) (w q)',b=bs,c=ch,t=temp,h=height//2,w=width//2,p=2,q=2)
+   741	        return noise
+   742	
+   743	    @torch.no_grad()
+   744	    def generate_one_unit(
+   745	        self,
+   746	        latents,
+   747	        past_conditions, # List of past conditions, contains the conditions of each stage
+   748	        prompt_embeds,
+   749	        prompt_attention_mask,
+   750	        pooled_prompt_embeds,
+   751	        num_inference_steps,
+   752	        height,
+   753	        width,
+   754	        temp,
+   755	        device,
+   756	        dtype,
+   757	        generator: Optional[Union[torch.Generator, List[torch.Generator]]] = None,
+   758	        is_first_frame: bool = False,
+   759	    ):
+   760	        stages = self.stages
+   761	        intermed_latents = []
+   762	
+   763	        for i_s in range(len(stages)):
+   764	            self.scheduler.set_timesteps(num_inference_steps[i_s], i_s, device=device)
+   765	            timesteps = self.scheduler.timesteps
+   766	
+   767	            if i_s > 0:
+   768	                height *= 2; width *= 2
+   769	                latents = rearrange(latents, 'b c t h w -> (b t) c h w')
+   770	                latents = F.interpolate(latents, size=(height, width), mode='nearest')
+   771	                latents = rearrange(latents, '(b t) c h w -> b c t h w', t=temp)
+   772	                # Fix the stage
+   773	                ori_sigma = 1 - self.scheduler.ori_start_sigmas[i_s]   # the original coeff of signal
+   774	                gamma = self.scheduler.config.gamma
+   775	                alpha = 1 / (math.sqrt(1 + (1 / gamma)) * (1 - ori_sigma) + ori_sigma)
+   776	                beta = alpha * (1 - ori_sigma) / math.sqrt(gamma)
+   777	
+   778	                bs, ch, temp, height, width = latents.shape
+   779	                noise = self.sample_block_noise(bs, ch, temp, height, width)
+   780	                noise = noise.to(device=device, dtype=dtype)
+   781	                latents = alpha * latents + beta * noise    # To fix the block artifact
+   782	
+   783	            for idx, t in enumerate(timesteps):
+   784	                # expand the latents if we are doing classifier free guidance
+   785	                latent_model_input = torch.cat([latents] * 2) if self.do_classifier_free_guidance else latents
+   786	            
+   787	                # broadcast to batch dimension in a way that's compatible with ONNX/Core ML
+   788	                timestep = t.expand(latent_model_input.shape[0]).to(latent_model_input.dtype)
+   789	
+   790	                if is_sequence_parallel_initialized():
+   791	                    # sync the input latent
+   792	                    sp_group_rank = get_sequence_parallel_group_rank()
+   793	                    global_src_rank = sp_group_rank * get_sequence_parallel_world_size()
+   794	                    torch.distributed.broadcast(latent_model_input, global_src_rank, group=get_sequence_parallel_group())
+   795	                
+   796	                latent_model_input = past_conditions[i_s] + [latent_model_input]
+   797	
+   798	                noise_pred = self.dit(
+   799	                    sample=[latent_model_input],
+   800	                    timestep_ratio=timestep,
+   801	                    encoder_hidden_states=prompt_embeds,
+   802	                    encoder_attention_mask=prompt_attention_mask,
+   803	                    pooled_projections=pooled_prompt_embeds,
+   804	                )
+   805	
+   806	                noise_pred = noise_pred[0]
+   807	                
+   808	                # perform guidance
+   809	                if self.do_classifier_free_guidance:
+   810	                    noise_pred_uncond, noise_pred_text = noise_pred.chunk(2)
+   811	                    if is_first_frame:
+   812	                        noise_pred = noise_pred_uncond + self.guidance_scale * (noise_pred_text - noise_pred_uncond)
+   813	                    else:
+   814	                        noise_pred = noise_pred_uncond + self.video_guidance_scale * (noise_pred_text - noise_pred_uncond)
+   815	                
+   816	                # compute the previous noisy sample x_t -> x_t-1
+   817	                latents = self.scheduler.step(
+   818	                    model_output=noise_pred,
+   819	                    timestep=timestep,
+   820	                    sample=latents,
+   821	                    generator=generator,
+   822	                ).prev_sample
+   823	
+   824	            intermed_latents.append(latents)
+   825	
+   826	        return intermed_latents
+   827	
+   828	    @torch.no_grad()
+   829	    def generate_i2v(
+   830	        self,
+   831	        prompt: Union[str, List[str]] = '',
+   832	        input_image: PIL.Image = None,
+   833	        temp: int = 1,
+   834	        num_inference_steps: Optional[Union[int, List[int]]] = 28,
+   835	        guidance_scale: float = 7.0,
+   836	        video_guidance_scale: float = 4.0,
+   837	        min_guidance_scale: float = 2.0,
+   838	        use_linear_guidance: bool = False,
+   839	        alpha: float = 0.5,
+   840	        negative_prompt: Optional[Union[str, List[str]]]="cartoon style, worst quality, low quality, blurry, absolute black, absolute white, low res, extra limbs, extra digits, misplaced objects, mutated anatomy, monochrome, horror",
+   841	        num_images_per_prompt: Optional[int] = 1,
+   842	        generator: Optional[Union[torch.Generator, List[torch.Generator]]] = None,
+   843	        output_type: Optional[str] = "pil",
+   844	        save_memory: bool = True,
+   845	        cpu_offloading: bool = False, # If true, reload device will be cuda.
+   846	        inference_multigpu: bool = False,
+   847	        callback: Optional[Callable[[int, int, Dict], None]] = None,
+   848	    ):
+   849	        if self.sequential_offload_enabled and not cpu_offloading:
+   850	            print("Warning: overriding cpu_offloading set to false, as it's needed for sequential cpu offload")
+   851	            cpu_offloading=True
+   852	        device = self.device if not cpu_offloading else torch.device("cuda")
+   853	        dtype = self.dtype
+   854	        if cpu_offloading:
+   855	            # skip caring about the text encoder here as its about to be used anyways.
+   856	            if not self.sequential_offload_enabled:
+   857	                if str(self.dit.device) != "cpu":
+   858	                    print("(dit) Warning: Do not preload pipeline components (i.e. to cuda) with cpu offloading enabled! Otherwise, a second transfer will occur needlessly taking up time.")
+   859	                    self.dit.to("cpu")
+   860	                    torch.cuda.empty_cache()
+   861	            if str(self.vae.device) != "cpu":
+   862	                print("(vae) Warning: Do not preload pipeline components (i.e. to cuda) with cpu offloading enabled! Otherwise, a second transfer will occur needlessly taking up time.")
+   863	                self.vae.to("cpu")
+   864	                torch.cuda.empty_cache()
+   865	
+   866	        width = input_image.width
+   867	        height = input_image.height
+   868	
+   869	        assert temp % self.frame_per_unit == 0, "The frames should be divided by frame_per unit"
+   870	
+   871	        if isinstance(prompt, str):
+   872	            batch_size = 1
+   873	            prompt = prompt + ", hyper quality, Ultra HD, 8K"   # adding this prompt to improve aesthetics
+   874	        else:
+   875	            assert isinstance(prompt, list)
+   876	            batch_size = len(prompt)
+   877	            prompt = [_ + ", hyper quality, Ultra HD, 8K" for _ in prompt]
+   878	
+   879	        if isinstance(num_inference_steps, int):
+   880	            num_inference_steps = [num_inference_steps] * len(self.stages)
+   881	        
+   882	        negative_prompt = negative_prompt or ""
+   883	
+   884	        # Get the text embeddings
+   885	        if cpu_offloading and not self.sequential_offload_enabled:
+   886	            self.text_encoder.to("cuda") 
+   887	        prompt_embeds, prompt_attention_mask, pooled_prompt_embeds = self.text_encoder(prompt, device)
+   888	        negative_prompt_embeds, negative_prompt_attention_mask, negative_pooled_prompt_embeds = self.text_encoder(negative_prompt, device)
+   889	        
+   890	        if cpu_offloading:
+   891	            if not self.sequential_offload_enabled:
+   892	                self.text_encoder.to("cpu")
+   893	            self.vae.to("cuda")
+   894	            torch.cuda.empty_cache()
+   895	
+   896	        if use_linear_guidance:
+   897	            max_guidance_scale = guidance_scale
+   898	            guidance_scale_list = [max(max_guidance_scale - alpha * t_, min_guidance_scale) for t_ in range(temp+1)]
+   899	            print(guidance_scale_list)
+   900	

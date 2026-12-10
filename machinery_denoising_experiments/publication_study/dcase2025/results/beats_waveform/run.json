@@ -1,0 +1,6 @@
+{
+  "checkpoint_sha256": "8d1b234032a9ccff353612dc6c20982346dc2968b205b79d97303eb5e77bfb34",
+  "manifest_sha256": "10662507692a30f5d6e730826af73762f9397e30c867ce9c5c47857f392b4880",
+  "crop_seconds": 3,
+  "pool": "mean"
+}

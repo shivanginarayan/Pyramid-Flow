@@ -1,0 +1,16 @@
+{
+  "normal_states": [
+    "good",
+    "heavyload"
+  ],
+  "anomaly_state": "broken",
+  "calibration": "101 existing validation normal mixtures; 95th percentile of each modality's scores; higher quantile; strict greater-than threshold",
+  "reference": "453 existing PF-denoised good/heavy-load training mixtures, 161 source clips",
+  "evaluation": "159 held-out test mixtures, 102 normal and 57 broken",
+  "frontend": "ASDKit raw_spec time_mean, 16 kHz, 1024 FFT, 512 hop, 128 Mel",
+  "backend": "ASDKit cosine 1-NN formula; separate reference and calibration for clean, noisy and PF modalities",
+  "pf_checkpoint": "/Users/920002990/Pyramid-Flow/audio_checkpoints_idmt_directmel_full/best.pt",
+  "validation_manifest": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/annomaly_detection_dcase_asd_toolkit/pf_validation_normals/manifest.csv",
+  "validation_manifest_sha256": "67202bde787a007e03b8f67fe6cc41b8a88213567ef16888702fa561bcf32e22",
+  "limitation": "Threshold is an explicit 5% nominal normal-calibration false-alarm operating point, not supplied by ASDKit or optimized on test labels; machine/session independence is unestablished."
+}

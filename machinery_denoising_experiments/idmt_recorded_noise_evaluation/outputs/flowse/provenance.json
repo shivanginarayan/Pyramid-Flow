@@ -1,0 +1,8 @@
+{
+  "model": "flowse",
+  "manifest_sha256": "4c2b373d685e42a5372b7b770f786d4c46ed608b8e943f289ed8ac5461935ecd",
+  "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/flowse/checkpoints/best.pt",
+  "checkpoint_sha256": "76bbf712a141a4f42873622da0815d16efe2c21252e9db03d6ba59715fc8a639",
+  "model_evaluations": 24,
+  "n": 2021
+}

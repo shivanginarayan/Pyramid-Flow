@@ -1,0 +1,44 @@
+Flow-Based Denoising of Machinery Audio for Condition Classification
+
+Main file: flow_based_machinery_denoising.pptx
+40 slides, widescreen (16:9).
+
+Slides 1-28: main presentation, ending with the conclusion.
+Slides 29-36: supporting experiments and detailed tables.
+Slides 37-40: all 19 manuscript references.
+
+Text, tables, and charts are editable PowerPoint objects. The architecture
+figures are embedded images; edit their source diagrams separately if needed.
+Published figures retain their original colors and include source attribution.
+The presentation otherwise uses a simple black/white/gray style.
+
+All 15 manuscript tables are included. No new experiment results are introduced.
+Classifier-seed and denoiser-seed repetitions are distinguished. Negative
+results, strong noisy-training baselines, and dataset limitations are retained.
+Additional protocol details are included in the speaker notes.
+
+Replace the author and affiliation placeholders on slide 1 before presenting.
+
+presentation_preview.pdf and previews/slide_XX.png are companion previews drawn
+from the same content and coordinates. They are not rendered by Microsoft
+PowerPoint or LibreOffice; small font/layout differences may occur when the
+editable PPTX is opened. slide_overview.png is a contact sheet of the previews.
+
+Source: source_manuscript.tex, copied from the user-supplied attachment on
+2 December 2026. The submitted manuscript file itself was not changed.
+Tables were parsed directly from that source. Figure sources are recorded in
+the overleaf_images/all_figures folder. Citation numbering is the manuscript's
+b1-b19 reference order, shown as [1]-[19] in the presentation.
+
+Regenerate from the repository root with the available Python environment:
+
+PYTHONPATH=/tmp/machinery_ppt_tools:/tmp/machinery_pdf_tools \
+MPLCONFIGDIR=/tmp/machinery-paper-matplotlib \
+/Users/920002990/miniconda3/envs/pyramid/bin/python \
+machinery_denoising_experiments/paper_presentation/build_presentation.py
+
+Dependencies: python-pptx, Pillow, matplotlib, and PyMuPDF. Temporary library
+paths above were used to avoid changing the research environment.
+
+The source, generation script, slide manifest, parsed tables, and previews are
+retained in this folder for future edits. Experiment/training code was not changed.

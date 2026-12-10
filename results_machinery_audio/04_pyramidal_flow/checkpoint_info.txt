@@ -1,0 +1,10 @@
+Checkpoint: /Users/920002990/Pyramid-Flow/audio_checkpoints_idmt_directmel_full/best.pt
+Epoch index: 9
+Completed training epochs: 10
+Global step: 2370
+Train loss: 0.07209419687023143
+Validation loss: 0.10220429910203585
+Best validation loss: 0.10220429910203585
+Representation: direct_normalized_logmel_pixel_unshuffle4
+PF shape: (16, 1, 32, 72)
+Padded time: 288

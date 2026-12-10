@@ -1,0 +1,14 @@
+{
+  "slides": 40,
+  "main_slides": 28,
+  "supporting_and_reference_slides": 12,
+  "source_tables": 15,
+  "source_tables_matched_exactly": 15,
+  "native_ppt_tables": 16,
+  "native_editable_charts": 3,
+  "speaker_note_slides": 40,
+  "pptx_zip_integrity": "pass",
+  "shape_bounds": "pass (checked during build)",
+  "source_sha256": "b08738ad5d28883266a0a0aaee28abb67211cd19d0460ad4ee770a3ebb422bcc",
+  "preview_method": "Companion renderer from same content/layout; not an Office render"
+}

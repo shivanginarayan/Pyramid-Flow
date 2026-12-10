@@ -1,0 +1,12 @@
+[
+  {
+    "epoch": 1,
+    "train_pairs": 3,
+    "train_flow": 0.44534164170424145,
+    "train_ce": 0.0008577926976916691,
+    "val_flow": 0.36043529709180194,
+    "val_ce": 0.0003758405946427956,
+    "elapsed_seconds": 0.7460513012483716,
+    "partial_epoch": false
+  }
+]

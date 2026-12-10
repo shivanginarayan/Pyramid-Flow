@@ -1,0 +1,23 @@
+PAPER-STYLE DENOISING AUTOENCODER
+Tran, Bader, Lundgren architecture
+
+Adaptation:
+Paper architecture/training protocol applied to our existing IDMT+DataSEC train/validation/test benchmark.
+
+Training pairs: 711
+Validation pairs: 158
+Test pairs: 159
+Epochs: 10
+Batch size: 8
+Best checkpoint epoch: 10
+Best validation BCE: 0.688869
+
+Noisy normalized log-mel MSE: 2.761666
+Denoised normalized log-mel MSE: 1.555402
+Relative MSE reduction: 43.68%
+Samples improved: 103/159
+Percent improved: 64.78%
+Mean noisy waveform SNR: 0.189 dB
+Mean denoised waveform SNR: 3.935 dB
+Mean SNR improvement: 3.747 dB
+Mean inference runtime/sample: 0.001485 s

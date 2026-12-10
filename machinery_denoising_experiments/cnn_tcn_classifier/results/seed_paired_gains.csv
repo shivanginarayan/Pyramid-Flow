@@ -1,0 +1,5 @@
+training,method,mean_gain_points,sd_gain_points
+clean,original_pyramid_pf,38.15513626834382,7.343513579931635
+clean,flowse,40.67085953878407,7.582029903574474
+noisy,original_pyramid_pf,-0.20964360587002298,0.3631133768488248
+noisy,flowse,0.0,0.0

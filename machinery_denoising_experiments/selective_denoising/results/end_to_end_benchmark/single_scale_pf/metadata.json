@@ -1,0 +1,61 @@
+{
+  "model": "single_scale_pf",
+  "policy": "learned",
+  "seed": 42,
+  "ids": [
+    984,
+    1065,
+    1035,
+    961,
+    1000,
+    935,
+    1057,
+    957,
+    1004,
+    1049,
+    925,
+    966,
+    921,
+    971,
+    930,
+    936,
+    1033,
+    1007,
+    1002,
+    922,
+    1061,
+    924,
+    918,
+    915,
+    937,
+    1032,
+    1001,
+    962,
+    1054,
+    1062
+  ],
+  "input": "on-disk noisy WAV",
+  "includes": [
+    "file reading",
+    "resample if needed",
+    "CPU mel",
+    "normalization",
+    "CPU-GPU transfers",
+    "classifier",
+    "selector CPU features and forest where applicable",
+    "denoiser if selected"
+  ],
+  "excludes": [
+    "model loading",
+    "job queue",
+    "output file writing",
+    "waveform reconstruction"
+  ],
+  "caveats": [
+    "3 second IDMT clips, previously inspected test set",
+    "one warm-up per route",
+    "mean based on 30 sampled mixtures; on-disk reads may use operating-system cache",
+    "all models remain loaded in GPU memory; not deployment-optimized",
+    "per-step model stdout suppressed for both models"
+  ]
+}

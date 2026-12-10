@@ -1,0 +1,15 @@
+{
+  "upstream_commit": "7601d673ef2ed5a2424965cac755365cf7112c5f",
+  "upstream_recipe": "raw_spec, time_mean, Knn cosine, n_neighbors_so=1",
+  "frontend": "Upstream ASDKit STFT class; 16 kHz, 1024 FFT, 512 hop, 128 Mel, magnitude power=1, fmax=8000, temporal mean",
+  "backend": "ASDKit Knn cosine formula: unit-normalize embeddings, 1-nearest Euclidean distance divided by two",
+  "reference": "73 good training sources, 219 PF-denoised mixtures",
+  "evaluation": "all 159 PF test mixtures",
+  "reference_manifest": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/annomaly_detection_dcase_asd_toolkit/pf_train_normals/manifest.csv",
+  "pf_waveform": "Cached inverse Mel plus noisy-phase WAV from imcra-issa/pf_waveform_snr",
+  "input_rate": 44100,
+  "feature_rate": 16000,
+  "pair_manifest_sha256": "92f07a42ad016feaf59c2d504fcb27f6c8cf7fbdd5046fdc136a70a6f273f508",
+  "pf_results_sha256": "c8988b56a7c46cc6aacb78753436901a6951d5b5207c033c0245ab0704f66379",
+  "limitation": "Exploratory IDMT adaptation, not an official DCASE score or evaluation on independently recorded machines. Heavyload is an operating-state shift, not a confirmed fault."
+}

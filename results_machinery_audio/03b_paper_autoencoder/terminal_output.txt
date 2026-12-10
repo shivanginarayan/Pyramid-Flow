@@ -1,0 +1,186 @@
+======================================================================
+PAPER-STYLE DENOISING AUTOENCODER
+======================================================================
+Seed: 20260828
+Device: cuda
+Epochs: 10
+Batch size: 8
+Learning rate: 0.001
+Max norm: 2.0
+
+Dataset:
+train: 711
+validation: 158
+test: 159
+
+Scanning training waveforms for normalization min/max...
+normalization scan 100/711
+normalization scan 200/711
+normalization scan 300/711
+normalization scan 400/711
+normalization scan 500/711
+normalization scan 600/711
+normalization scan 700/711
+normalization scan 711/711
+
+Training-set waveform normalization:
+min: -0.990020751953125
+max: 0.989990234375
+range: 1.980010986328125
+
+Train batches/epoch: 89
+Validation batches: 20
+
+Model input shape: (1, 1, 132300)
+Model output shape: (1, 1, 132300)
+
+======================================================================
+TRAINING
+======================================================================
+epoch 01 batch 020/089 loss=0.692765
+epoch 01 batch 040/089 loss=0.691417
+epoch 01 batch 060/089 loss=0.690147
+epoch 01 batch 080/089 loss=0.691551
+epoch 01 batch 089/089 loss=0.691223
+
+EPOCH 01/10 train=0.691063 val=0.689244 time=11.6s
+
+epoch 02 batch 020/089 loss=0.691493
+epoch 02 batch 040/089 loss=0.687630
+epoch 02 batch 060/089 loss=0.691076
+epoch 02 batch 080/089 loss=0.689719
+epoch 02 batch 089/089 loss=0.684176
+
+EPOCH 02/10 train=0.689275 val=0.689115 time=10.2s
+
+epoch 03 batch 020/089 loss=0.689550
+epoch 03 batch 040/089 loss=0.690277
+epoch 03 batch 060/089 loss=0.692067
+epoch 03 batch 080/089 loss=0.691406
+epoch 03 batch 089/089 loss=0.684724
+
+EPOCH 03/10 train=0.689155 val=0.689046 time=10.1s
+
+epoch 04 batch 020/089 loss=0.689088
+epoch 04 batch 040/089 loss=0.684091
+epoch 04 batch 060/089 loss=0.686566
+epoch 04 batch 080/089 loss=0.689320
+epoch 04 batch 089/089 loss=0.689033
+
+EPOCH 04/10 train=0.689081 val=0.688922 time=10.0s
+
+epoch 05 batch 020/089 loss=0.694137
+epoch 05 batch 040/089 loss=0.690338
+epoch 05 batch 060/089 loss=0.689424
+epoch 05 batch 080/089 loss=0.688121
+epoch 05 batch 089/089 loss=0.691668
+
+EPOCH 05/10 train=0.689061 val=0.688894 time=10.1s
+
+epoch 06 batch 020/089 loss=0.689643
+epoch 06 batch 040/089 loss=0.684386
+epoch 06 batch 060/089 loss=0.691225
+epoch 06 batch 080/089 loss=0.690437
+epoch 06 batch 089/089 loss=0.691685
+
+EPOCH 06/10 train=0.689069 val=0.688892 time=10.2s
+
+epoch 07 batch 020/089 loss=0.687719
+epoch 07 batch 040/089 loss=0.693507
+epoch 07 batch 060/089 loss=0.686109
+epoch 07 batch 080/089 loss=0.685201
+epoch 07 batch 089/089 loss=0.691390
+
+EPOCH 07/10 train=0.689018 val=0.689105 time=10.1s
+
+epoch 08 batch 020/089 loss=0.690364
+epoch 08 batch 040/089 loss=0.687057
+epoch 08 batch 060/089 loss=0.687523
+epoch 08 batch 080/089 loss=0.689962
+epoch 08 batch 089/089 loss=0.690793
+
+EPOCH 08/10 train=0.689027 val=0.688986 time=10.2s
+
+epoch 09 batch 020/089 loss=0.691362
+epoch 09 batch 040/089 loss=0.687724
+epoch 09 batch 060/089 loss=0.691047
+epoch 09 batch 080/089 loss=0.688911
+epoch 09 batch 089/089 loss=0.685302
+
+EPOCH 09/10 train=0.688991 val=0.689143 time=10.0s
+
+epoch 10 batch 020/089 loss=0.688788
+epoch 10 batch 040/089 loss=0.688328
+epoch 10 batch 060/089 loss=0.685862
+epoch 10 batch 080/089 loss=0.689881
+epoch 10 batch 089/089 loss=0.691070
+
+EPOCH 10/10 train=0.689003 val=0.688869 time=10.0s
+
+
+Best validation BCE: 0.6888694582106192
+
+======================================================================
+TEST
+======================================================================
+Best checkpoint epoch: 10
+
+test 20/159
+test 40/159
+test 60/159
+test 80/159
+test 100/159
+test 120/159
+test 140/159
+test 159/159
+
+======================================================================
+FINAL TEST RESULTS
+======================================================================
+PAPER-STYLE DENOISING AUTOENCODER
+Tran, Bader, Lundgren architecture
+
+Adaptation:
+Paper architecture/training protocol applied to our existing IDMT+DataSEC train/validation/test benchmark.
+
+Training pairs: 711
+Validation pairs: 158
+Test pairs: 159
+Epochs: 10
+Batch size: 8
+Best checkpoint epoch: 10
+Best validation BCE: 0.688869
+
+Noisy normalized log-mel MSE: 2.761666
+Denoised normalized log-mel MSE: 1.555402
+Relative MSE reduction: 43.68%
+Samples improved: 103/159
+Percent improved: 64.78%
+Mean noisy waveform SNR: 0.189 dB
+Mean denoised waveform SNR: 3.935 dB
+Mean SNR improvement: 3.747 dB
+Mean inference runtime/sample: 0.001485 s
+
+
+By snr_db:
+ snr_db  n  noisy_mse  denoised_mse  waveform_snr_gain  error_reduction_percent
+   -6.0 50   4.126836      1.945710           6.735527                52.852265
+    0.0 54   2.719250      1.511612           4.352790                44.410705
+    6.0 55   1.562248      1.243569           0.434457                20.398710
+
+By motor_state:
+motor_state  n  noisy_mse  denoised_mse  waveform_snr_gain  error_reduction_percent
+     broken 57   0.867638      0.946683           2.656166                -9.110337
+       good 48   1.553308      1.194778           4.013671                23.081677
+  heavyload 54   5.835014      2.518492           4.660454                56.838297
+
+By noise_class:
+   noise_class  n  noisy_mse  denoised_mse  waveform_snr_gain  error_reduction_percent
+air compressor 33   2.629203      1.846020           2.191743                29.787851
+         drill 32   2.646423      1.626193           3.714051                38.551268
+       grinder 33   3.437948      1.368537           5.461878                60.193198
+    jackhammer 29   2.028490      1.590385           3.053841                21.597576
+           saw 32   2.980538      1.345910           4.241926                54.843404
+
+Saved everything under:
+/Users/920002990/Pyramid-Flow/results_machinery_audio/03b_paper_autoencoder

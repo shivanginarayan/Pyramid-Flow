@@ -1,0 +1,10 @@
+engine,state,split,three_second_clips,long_recording
+engine1_good,good,test,16,datasets/idmt_isa_electric_engine/extracted/train/engine1_good/pure.wav
+engine1_good,good,train,73,datasets/idmt_isa_electric_engine/extracted/train/engine1_good/pure.wav
+engine1_good,good,validation,16,datasets/idmt_isa_electric_engine/extracted/train/engine1_good/pure.wav
+engine2_broken,broken,test,19,datasets/idmt_isa_electric_engine/extracted/train/engine2_broken/pure.wav
+engine2_broken,broken,train,86,datasets/idmt_isa_electric_engine/extracted/train/engine2_broken/pure.wav
+engine2_broken,broken,validation,19,datasets/idmt_isa_electric_engine/extracted/train/engine2_broken/pure.wav
+engine3_heavyload,heavyload,test,20,datasets/idmt_isa_electric_engine/extracted/train/engine3_heavyload/pure.wav
+engine3_heavyload,heavyload,train,89,datasets/idmt_isa_electric_engine/extracted/train/engine3_heavyload/pure.wav
+engine3_heavyload,heavyload,validation,19,datasets/idmt_isa_electric_engine/extracted/train/engine3_heavyload/pure.wav

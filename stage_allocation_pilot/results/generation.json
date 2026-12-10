@@ -1,0 +1,602 @@
+[
+  {
+    "name": "planes-water_2102_coarse",
+    "sequence": "planes-water",
+    "seed": 2102,
+    "arm": "coarse",
+    "steps": [
+      25,
+      12,
+      6
+    ],
+    "prompt": "An airplane moves across the water, camera fixed.",
+    "frames": 121,
+    "seconds": 65.49363462720066,
+    "stage_seconds": [
+      18.254273492813116,
+      13.45328229522705,
+      21.461208145141608
+    ],
+    "stage_calls": [
+      375,
+      180,
+      90
+    ],
+    "peak_allocated_gb": 17.238669395446777
+  },
+  {
+    "name": "schoolgirls_2101_coarse",
+    "sequence": "schoolgirls",
+    "seed": 2101,
+    "arm": "coarse",
+    "steps": [
+      25,
+      12,
+      6
+    ],
+    "prompt": "The girls walk forward together, camera fixed.",
+    "frames": 121,
+    "seconds": 65.6182683641091,
+    "stage_seconds": [
+      18.285037561416633,
+      13.480165340423584,
+      21.474630722045898
+    ],
+    "stage_calls": [
+      375,
+      180,
+      90
+    ],
+    "peak_allocated_gb": 17.239123344421387
+  },
+  {
+    "name": "planes-water_2101_fine",
+    "sequence": "planes-water",
+    "seed": 2101,
+    "arm": "fine",
+    "steps": [
+      3,
+      5,
+      13
+    ],
+    "prompt": "An airplane moves across the water, camera fixed.",
+    "frames": 121,
+    "seconds": 66.97013794258237,
+    "stage_seconds": [
+      2.248820743560791,
+      5.628613647460936,
+      46.72241040039061
+    ],
+    "stage_calls": [
+      45,
+      75,
+      195
+    ],
+    "peak_allocated_gb": 17.238974571228027
+  },
+  {
+    "name": "horsejump-low_2102_fine",
+    "sequence": "horsejump-low",
+    "seed": 2102,
+    "arm": "fine",
+    "steps": [
+      3,
+      5,
+      13
+    ],
+    "prompt": "A horse and rider jump over a fence, camera fixed.",
+    "frames": 121,
+    "seconds": 67.01399338897318,
+    "stage_seconds": [
+      2.240324602127075,
+      5.626209281921387,
+      46.7524884338379
+    ],
+    "stage_calls": [
+      45,
+      75,
+      195
+    ],
+    "peak_allocated_gb": 17.237441062927246
+  },
+  {
+    "name": "planes-water_2102_uniform",
+    "sequence": "planes-water",
+    "seed": 2102,
+    "arm": "uniform",
+    "steps": [
+      10,
+      10,
+      10
+    ],
+    "prompt": "An airplane moves across the water, camera fixed.",
+    "frames": 121,
+    "seconds": 67.08407439477742,
+    "stage_seconds": [
+      7.3824071636199955,
+      11.28763084030151,
+      36.001215393066396
+    ],
+    "stage_calls": [
+      150,
+      150,
+      150
+    ],
+    "peak_allocated_gb": 17.238612174987793
+  },
+  {
+    "name": "train_2101_fine",
+    "sequence": "train",
+    "seed": 2101,
+    "arm": "fine",
+    "steps": [
+      3,
+      5,
+      13
+    ],
+    "prompt": "A train travels along the railway tracks, camera fixed.",
+    "frames": 121,
+    "seconds": 67.19629175169393,
+    "stage_seconds": [
+      2.2501775341033934,
+      5.644759040832519,
+      46.88710954284665
+    ],
+    "stage_calls": [
+      45,
+      75,
+      195
+    ],
+    "peak_allocated_gb": 17.23857021331787
+  },
+  {
+    "name": "horsejump-low_2102_coarse",
+    "sequence": "horsejump-low",
+    "seed": 2102,
+    "arm": "coarse",
+    "steps": [
+      25,
+      12,
+      6
+    ],
+    "prompt": "A horse and rider jump over a fence, camera fixed.",
+    "frames": 121,
+    "seconds": 66.06693731900305,
+    "stage_seconds": [
+      18.414076915740957,
+      13.591965709686281,
+      21.64212533569336
+    ],
+    "stage_calls": [
+      375,
+      180,
+      90
+    ],
+    "peak_allocated_gb": 17.23744487762451
+  },
+  {
+    "name": "train_2102_uniform",
+    "sequence": "train",
+    "seed": 2102,
+    "arm": "uniform",
+    "steps": [
+      10,
+      10,
+      10
+    ],
+    "prompt": "A train travels along the railway tracks, camera fixed.",
+    "frames": 121,
+    "seconds": 67.19144998909906,
+    "stage_seconds": [
+      7.3855979518890384,
+      11.311283210754391,
+      36.07790803527832
+    ],
+    "stage_calls": [
+      150,
+      150,
+      150
+    ],
+    "peak_allocated_gb": 17.23911190032959
+  },
+  {
+    "name": "schoolgirls_2101_uniform",
+    "sequence": "schoolgirls",
+    "seed": 2101,
+    "arm": "uniform",
+    "steps": [
+      10,
+      10,
+      10
+    ],
+    "prompt": "The girls walk forward together, camera fixed.",
+    "frames": 121,
+    "seconds": 67.22629452403635,
+    "stage_seconds": [
+      7.403041788101195,
+      11.32341249465942,
+      36.09263899230957
+    ],
+    "stage_calls": [
+      150,
+      150,
+      150
+    ],
+    "peak_allocated_gb": 17.238654136657715
+  },
+  {
+    "name": "horsejump-low_2102_uniform",
+    "sequence": "horsejump-low",
+    "seed": 2102,
+    "arm": "uniform",
+    "steps": [
+      10,
+      10,
+      10
+    ],
+    "prompt": "A horse and rider jump over a fence, camera fixed.",
+    "frames": 121,
+    "seconds": 67.29616956692189,
+    "stage_seconds": [
+      7.4068971366882375,
+      11.333177314758304,
+      36.145307708740255
+    ],
+    "stage_calls": [
+      150,
+      150,
+      150
+    ],
+    "peak_allocated_gb": 17.238009452819824
+  },
+  {
+    "name": "schoolgirls_2102_fine",
+    "sequence": "schoolgirls",
+    "seed": 2102,
+    "arm": "fine",
+    "steps": [
+      3,
+      5,
+      13
+    ],
+    "prompt": "The girls walk forward together, camera fixed.",
+    "frames": 121,
+    "seconds": 67.26888094702736,
+    "stage_seconds": [
+      2.2604728336334228,
+      5.6522393569946265,
+      46.9404743347168
+    ],
+    "stage_calls": [
+      45,
+      75,
+      195
+    ],
+    "peak_allocated_gb": 17.236796379089355
+  },
+  {
+    "name": "planes-water_2101_coarse",
+    "sequence": "planes-water",
+    "seed": 2101,
+    "arm": "coarse",
+    "steps": [
+      25,
+      12,
+      6
+    ],
+    "prompt": "An airplane moves across the water, camera fixed.",
+    "frames": 121,
+    "seconds": 65.97825628286228,
+    "stage_seconds": [
+      18.38909749412536,
+      13.568396263122551,
+      21.619962905883792
+    ],
+    "stage_calls": [
+      375,
+      180,
+      90
+    ],
+    "peak_allocated_gb": 17.238097190856934
+  },
+  {
+    "name": "schoolgirls_2102_coarse",
+    "sequence": "schoolgirls",
+    "seed": 2102,
+    "arm": "coarse",
+    "steps": [
+      25,
+      12,
+      6
+    ],
+    "prompt": "The girls walk forward together, camera fixed.",
+    "frames": 121,
+    "seconds": 66.02306108828634,
+    "stage_seconds": [
+      18.403528694152826,
+      13.579119583129883,
+      21.62076161193849
+    ],
+    "stage_calls": [
+      375,
+      180,
+      90
+    ],
+    "peak_allocated_gb": 17.23788356781006
+  },
+  {
+    "name": "train_2102_fine",
+    "sequence": "train",
+    "seed": 2102,
+    "arm": "fine",
+    "steps": [
+      3,
+      5,
+      13
+    ],
+    "prompt": "A train travels along the railway tracks, camera fixed.",
+    "frames": 121,
+    "seconds": 67.32185451081023,
+    "stage_seconds": [
+      2.254169082641601,
+      5.653653537750242,
+      46.99276472473144
+    ],
+    "stage_calls": [
+      45,
+      75,
+      195
+    ],
+    "peak_allocated_gb": 17.238314628601074
+  },
+  {
+    "name": "planes-water_2102_fine",
+    "sequence": "planes-water",
+    "seed": 2102,
+    "arm": "fine",
+    "steps": [
+      3,
+      5,
+      13
+    ],
+    "prompt": "An airplane moves across the water, camera fixed.",
+    "frames": 121,
+    "seconds": 67.20671837218106,
+    "stage_seconds": [
+      2.2584012832641602,
+      5.646294998168944,
+      46.9085101776123
+    ],
+    "stage_calls": [
+      45,
+      75,
+      195
+    ],
+    "peak_allocated_gb": 17.238394737243652
+  },
+  {
+    "name": "schoolgirls_2102_uniform",
+    "sequence": "schoolgirls",
+    "seed": 2102,
+    "arm": "uniform",
+    "steps": [
+      10,
+      10,
+      10
+    ],
+    "prompt": "The girls walk forward together, camera fixed.",
+    "frames": 121,
+    "seconds": 67.14257386000827,
+    "stage_seconds": [
+      7.390125041961668,
+      11.299445747375486,
+      36.03728289794921
+    ],
+    "stage_calls": [
+      150,
+      150,
+      150
+    ],
+    "peak_allocated_gb": 17.23780345916748
+  },
+  {
+    "name": "planes-water_2101_uniform",
+    "sequence": "planes-water",
+    "seed": 2101,
+    "arm": "uniform",
+    "steps": [
+      10,
+      10,
+      10
+    ],
+    "prompt": "An airplane moves across the water, camera fixed.",
+    "frames": 121,
+    "seconds": 67.23418113589287,
+    "stage_seconds": [
+      7.39470030593872,
+      11.316538387298582,
+      36.092396499633786
+    ],
+    "stage_calls": [
+      150,
+      150,
+      150
+    ],
+    "peak_allocated_gb": 17.23813533782959
+  },
+  {
+    "name": "train_2101_coarse",
+    "sequence": "train",
+    "seed": 2101,
+    "arm": "coarse",
+    "steps": [
+      25,
+      12,
+      6
+    ],
+    "prompt": "A train travels along the railway tracks, camera fixed.",
+    "frames": 121,
+    "seconds": 66.01558972010389,
+    "stage_seconds": [
+      18.40328190040588,
+      13.57076578140259,
+      21.60916990661621
+    ],
+    "stage_calls": [
+      375,
+      180,
+      90
+    ],
+    "peak_allocated_gb": 17.238886833190918
+  },
+  {
+    "name": "horsejump-low_2101_uniform",
+    "sequence": "horsejump-low",
+    "seed": 2101,
+    "arm": "uniform",
+    "steps": [
+      10,
+      10,
+      10
+    ],
+    "prompt": "A horse and rider jump over a fence, camera fixed.",
+    "frames": 121,
+    "seconds": 67.25056493887678,
+    "stage_seconds": [
+      7.413223421096801,
+      11.325743103027344,
+      36.08873475646972
+    ],
+    "stage_calls": [
+      150,
+      150,
+      150
+    ],
+    "peak_allocated_gb": 17.239623069763184
+  },
+  {
+    "name": "horsejump-low_2101_coarse",
+    "sequence": "horsejump-low",
+    "seed": 2101,
+    "arm": "coarse",
+    "steps": [
+      25,
+      12,
+      6
+    ],
+    "prompt": "A horse and rider jump over a fence, camera fixed.",
+    "frames": 121,
+    "seconds": 65.95765718910843,
+    "stage_seconds": [
+      18.38498404312134,
+      13.55794637298584,
+      21.60024981689454
+    ],
+    "stage_calls": [
+      375,
+      180,
+      90
+    ],
+    "peak_allocated_gb": 17.238268852233887
+  },
+  {
+    "name": "horsejump-low_2101_fine",
+    "sequence": "horsejump-low",
+    "seed": 2101,
+    "arm": "fine",
+    "steps": [
+      3,
+      5,
+      13
+    ],
+    "prompt": "A horse and rider jump over a fence, camera fixed.",
+    "frames": 121,
+    "seconds": 67.1558708017692,
+    "stage_seconds": [
+      2.246955005645752,
+      5.643954162597657,
+      46.87150492858886
+    ],
+    "stage_calls": [
+      45,
+      75,
+      195
+    ],
+    "peak_allocated_gb": 17.2390775680542
+  },
+  {
+    "name": "train_2102_coarse",
+    "sequence": "train",
+    "seed": 2102,
+    "arm": "coarse",
+    "steps": [
+      25,
+      12,
+      6
+    ],
+    "prompt": "A train travels along the railway tracks, camera fixed.",
+    "frames": 121,
+    "seconds": 65.99864864302799,
+    "stage_seconds": [
+      18.39227806472778,
+      13.567678493499761,
+      21.624276000976565
+    ],
+    "stage_calls": [
+      375,
+      180,
+      90
+    ],
+    "peak_allocated_gb": 17.237147331237793
+  },
+  {
+    "name": "train_2101_uniform",
+    "sequence": "train",
+    "seed": 2101,
+    "arm": "uniform",
+    "steps": [
+      10,
+      10,
+      10
+    ],
+    "prompt": "A train travels along the railway tracks, camera fixed.",
+    "frames": 121,
+    "seconds": 67.27282246900722,
+    "stage_seconds": [
+      7.394539520263671,
+      11.316449291229251,
+      36.13821739196776
+    ],
+    "stage_calls": [
+      150,
+      150,
+      150
+    ],
+    "peak_allocated_gb": 17.239073753356934
+  },
+  {
+    "name": "schoolgirls_2101_fine",
+    "sequence": "schoolgirls",
+    "seed": 2101,
+    "arm": "fine",
+    "steps": [
+      3,
+      5,
+      13
+    ],
+    "prompt": "The girls walk forward together, camera fixed.",
+    "frames": 121,
+    "seconds": 67.27783436886966,
+    "stage_seconds": [
+      2.2559754104614256,
+      5.6488304405212375,
+      46.963783706665055
+    ],
+    "stage_calls": [
+      45,
+      75,
+      195
+    ],
+    "peak_allocated_gb": 17.238085746765137
+  }
+]

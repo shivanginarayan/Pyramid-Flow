@@ -1,0 +1,8 @@
+{
+  "alpha": 0.1,
+  "temperature": 5.457155003772247,
+  "nonconformity_quantile": 0.9982604946299455,
+  "calibration_sources": 18,
+  "quantile_rank": 18,
+  "caveat": "exploratory; shared prior validation, same machine and source recordings"
+}

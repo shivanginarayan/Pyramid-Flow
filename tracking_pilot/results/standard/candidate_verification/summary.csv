@@ -1,0 +1,9 @@
+name,sequence,prompt,frames,tracker,tracker_failures,tracker_seed_requested,mean_tracker_flow_iou,mean_flow_pixels_per_frame
+surf_p0,surf,"The main object moves sideways naturally, camera fixed.",121,CSRT,36,156880619,0.37467926599772855,0.3071217939975838
+surf_p1,surf,"The main object moves behind an obstacle and reappears, camera fixed.",121,CSRT,0,164299587,0.5799503880882177,0.41746204206917054
+stunt_p0,stunt,"The main object moves sideways naturally, camera fixed.",121,CSRT,63,124788833,0.21613672451708596,2.7897542183597883
+stunt_p1,stunt,"The main object moves behind an obstacle and reappears, camera fixed.",121,CSRT,15,84533370,0.33311462978125495,6.582374014891684
+bus_p0,bus,"The main object moves sideways naturally, camera fixed.",121,CSRT,0,258019371,0.974876376478236,0.07178941121480117
+bus_p1,bus,"The main object moves behind an obstacle and reappears, camera fixed.",121,CSRT,0,207125863,0.73302053132793,0.47979018222540615
+flamingo_p0,flamingo,"The main object moves sideways naturally, camera fixed.",121,CSRT,0,215878807,0.9851145726419113,0.15680645560690512
+flamingo_p1,flamingo,"The main object moves behind an obstacle and reappears, camera fixed.",121,CSRT,0,87877755,0.8931945164742316,0.1730021878145635

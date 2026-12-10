@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+data/DAVIS/
+data/*.zip
+outputs/
+vendor/
+logs/
+results/**/tracker_training/*.pt
+results/**/previews/*.mp4

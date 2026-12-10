@@ -1,0 +1,6 @@
+{
+  "global_mean": 3.745835542678833,
+  "global_std": 2.6703317165374756,
+  "training_clips": 65,
+  "source": "Clean training clips only; each unique clean clip counted once"
+}

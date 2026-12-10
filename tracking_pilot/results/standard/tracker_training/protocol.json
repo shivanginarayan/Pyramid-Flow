@@ -1,0 +1,48 @@
+{
+  "steps": 600,
+  "batch": 16,
+  "seeds": [
+    7,
+    42,
+    123
+  ],
+  "real_sources": [
+    "surf",
+    "stunt",
+    "bus",
+    "flamingo",
+    "horsejump-low",
+    "train",
+    "planes-water",
+    "schoolgirls"
+  ],
+  "evaluation_sources": [
+    "parkour",
+    "drift-chicane",
+    "car-shadow",
+    "judo",
+    "dance-twirl",
+    "kite-surf",
+    "gold-fish",
+    "camel"
+  ],
+  "generated": [
+    "surf_p0",
+    "surf_p1",
+    "stunt_p0",
+    "stunt_p1",
+    "bus_p0",
+    "bus_p1",
+    "flamingo_p0",
+    "flamingo_p1"
+  ],
+  "accepted": [
+    "bus_p1"
+  ],
+  "random_subset": [
+    "bus_p0"
+  ],
+  "synthetic_probability": 0.5,
+  "checkpoint_rule": "last fixed step, no validation selection",
+  "architecture": "3-convolution Siamese cross-correlation, translation only"
+}

@@ -1,0 +1,5 @@
+machine,detector,method,n,pauc,source_auc,target_auc
+ToyCar,beats_1nn,raw_waveform,200,0.4905263157894737,0.5468,0.4888
+bearing,beats_1nn,raw_waveform,200,0.5136842105263157,0.5856,0.49360000000000004
+gearbox,beats_1nn,raw_waveform,200,0.5352631578947369,0.6668000000000001,0.6299999999999999
+slider,beats_1nn,raw_waveform,200,0.5105263157894737,0.6112,0.5332

@@ -1,0 +1,44 @@
+MACHINERY AUDIO DENOISING RESULTS
+=================================
+
+Run completed: Fri Aug 28 01:49:33 PDT 2026
+
+Dataset:
+  Train:      711 pairs
+  Validation: 158 pairs
+  Test:       159 pairs
+
+Noise levels:
+  -6 dB
+   0 dB
+  +6 dB
+
+Noise classes:
+  air compressor
+  drill
+  grinder
+  jackhammer
+  saw
+
+Motor states:
+  good
+  broken
+  heavyload
+
+Mel:
+  sample rate = 44100
+  n_fft       = 2048
+  hop         = 512
+  n_mels      = 128
+
+FINAL COMPARISON:
+
+MACHINERY AUDIO DENOISING
+FINAL TEST COMPARISON
+Same 159 test samples, same TorchAudio mel frontend, same normalization.
+
+               Method   N Noisy MSE Denoised MSE Error reduction %  Samples improved Percent improved
+ Spectral subtraction 159     2.762        2.427            12.132                82           51.572
+     Iterative Wiener 159     2.762       12.448          -350.748                23           14.465
+Denoising Autoencoder 159     2.762        0.559            79.751               156           98.113
+       Pyramidal Flow 159     2.762        0.472            82.909               159          100.000

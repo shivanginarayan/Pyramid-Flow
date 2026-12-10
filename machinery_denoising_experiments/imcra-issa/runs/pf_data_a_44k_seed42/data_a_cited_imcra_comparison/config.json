@@ -1,0 +1,51 @@
+{
+  "manifest_sha256": "4b53ab1b904db14a49d292766e6b317d48252cfaba4989c58e1200985e2cb732",
+  "comparison": "90 identical held-out 3-second Data A Gaussian-noise mixtures",
+  "legacy_rows": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/imcra-issa/runs/pf_data_a_44k_seed42/data_a_snr_comparison/per_pair.csv",
+  "variants": {
+    "imcra_issa_cited_adaptive_s5": {
+      "sample_rate": 44100,
+      "n_fft": 2048,
+      "hop_length": 512,
+      "first_smoothing": 0.9,
+      "noise_smoothing": 0.85,
+      "prior_smoothing": 0.92,
+      "subwindows": 8,
+      "frames_per_subwindow": 11,
+      "minimum_bias": 1.66,
+      "noise_bias": 1.47,
+      "gamma_0": 4.6,
+      "xi_0": 1.67,
+      "gamma_1": 3.0,
+      "alpha_0": 5.0,
+      "alpha_snr_slope": 5.0,
+      "alpha_mode": "adaptive",
+      "alpha_min": 1.0,
+      "alpha_max": 6.0,
+      "spectral_floor": 0.0001
+    },
+    "imcra_issa_cited_fixed_alpha5": {
+      "sample_rate": 44100,
+      "n_fft": 2048,
+      "hop_length": 512,
+      "first_smoothing": 0.9,
+      "noise_smoothing": 0.85,
+      "prior_smoothing": 0.92,
+      "subwindows": 8,
+      "frames_per_subwindow": 11,
+      "minimum_bias": 1.66,
+      "noise_bias": 1.47,
+      "gamma_0": 4.6,
+      "xi_0": 1.67,
+      "gamma_1": 3.0,
+      "alpha_0": 5.0,
+      "alpha_snr_slope": 5.0,
+      "alpha_mode": "fixed",
+      "alpha_min": 1.0,
+      "alpha_max": 6.0,
+      "spectral_floor": 0.0001
+    }
+  },
+  "metrics": "Same waveform, 1024-sample segmental, and normalized log-Mel metrics as compare_data_a_snr.py",
+  "warning": "Source-informed reproduction, not the authors' code or excerpts; two variants are exploratory sensitivity analyses, not test-selected winners."
+}

@@ -1,0 +1,22 @@
+{
+  "manifest_sha256": "10662507692a30f5d6e730826af73762f9397e30c867ce9c5c47857f392b4880",
+  "normalization_sha256": "bbb906db36ed77169ff7393b8877ee8543302cd0c6e18b7edc74b3060b347819",
+  "archives": {
+    "bearing": {
+      "md5": "b3a13693b69b477ce814db8b40783955",
+      "sha256": "050bb683fc31edde8eca66348cec8c6488ff0a98feecd4110c1ef361f03ab6a3"
+    },
+    "gearbox": {
+      "md5": "9542948d980fd575426f60f2a41060b8",
+      "sha256": "6fcf9042c8ba1d97eac063794f55c4503bb808f3c330aa961c6126957e2b6568"
+    },
+    "slider": {
+      "md5": "6c1f2d2ef0bc1a960db5938adb8425d1",
+      "sha256": "7fedf06e56167231596c8506625e78c6e6ec92ecaa71cfa60c4e216ac93691c3"
+    },
+    "ToyCar": {
+      "md5": "16bd2069065281ea7ac0e96894f8592c",
+      "sha256": "c2d2666116cd0c13d0a698ae393e5a546ae71d284b18ec0f73122fdf11fdbd23"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+name,reviewer,review_basis,target_continuity,apparent_motion,occlusion_prompt_observation,notes
+surf_p0,assistant_visual_review,nine evenly spaced frames,target becomes tiny or leaves visible field,clear,not requested,Strong scale change and camera movement; late pseudo-box quality needs independent annotation
+surf_p1,assistant_visual_review,nine evenly spaced frames,target remains visible but changes size and orientation,clear,no clear obstacle occlusion,View tilt and scale change; does not establish prompt compliance
+stunt_p0,assistant_visual_review,nine evenly spaced frames,target exits visible field by middle of clip,clear,not requested,Substantial scene and viewpoint changes; late tracker boxes can be invalid
+stunt_p1,assistant_visual_review,nine evenly spaced frames,target exits and scene changes heavily,clear,not reliable,Geometry and appearance drift; target absent in late sampled frames
+bus_p0,assistant_visual_review,nine evenly spaced frames,target retained,near static,not requested,Unsuitable as a hard-motion example despite high tracker agreement
+bus_p1,assistant_visual_review,nine evenly spaced frames,target retained,clear,partial overlap with foreground structure visible,Potential useful partial-occlusion example; exact identity boxes not independently annotated
+flamingo_p0,assistant_visual_review,nine evenly spaced frames,target retained,mostly subtle,not requested,Small neck and water changes; limited target displacement
+flamingo_p1,assistant_visual_review,nine evenly spaced frames,target retained,camera and scene movement,no clear target disappearance behind obstacle,Multiple similar birds and background motion make target-specific control ambiguous

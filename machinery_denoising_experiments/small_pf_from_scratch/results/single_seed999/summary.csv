@@ -1,0 +1,2 @@
+method,n,noisy_mse,denoised_mse,error_reduction_pct,samples_improved
+small_pf_single,1,0.5794047713279724,0.5701592564582825,1.595691876768568,1

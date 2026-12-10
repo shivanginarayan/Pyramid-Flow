@@ -1,0 +1,13 @@
+{
+  "paper": "Wilkinghoff et al., Local Density-Based Anomaly Score Normalization for Domain Generalization",
+  "official_code": "https://github.com/merlresearch/anomaly-score-normalization",
+  "official_commit": "b9998bd73d3ab376eb373f4ce79876eb4f586986",
+  "formula_source": "utils.py:get_scores and get_pairwise_distance, ratio K=1",
+  "frontend": "ASDKit raw_spec 128-dimensional time-mean embedding",
+  "reference": "453 normal train mixtures (good + heavy load)",
+  "clean_control_reference": "161 distinct clean training source clips; duplicated clean waveforms were removed to avoid a zero local-density denominator",
+  "calibration": "101 normal validation mixtures, 95th-percentile threshold per modality/method",
+  "test": "159 mixtures (102 normal, 57 broken)",
+  "pair_manifest_sha256": "92f07a42ad016feaf59c2d504fcb27f6c8cf7fbdd5046fdc136a70a6f273f508",
+  "adaptation": "One machine ID and no known source/target-domain labels; this tests normalization on IDMT, not the paper's multi-domain setting."
+}

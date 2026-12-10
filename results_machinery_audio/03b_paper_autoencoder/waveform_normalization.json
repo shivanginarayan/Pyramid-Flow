@@ -1,0 +1,6 @@
+{
+  "minimum": -0.990020751953125,
+  "maximum": 0.989990234375,
+  "range": 1.980010986328125,
+  "source": "training clean + noisy waveforms only"
+}

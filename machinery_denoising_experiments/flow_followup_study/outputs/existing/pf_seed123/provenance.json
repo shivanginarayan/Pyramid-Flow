@@ -1,0 +1,9 @@
+{
+  "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/flow_followup_study/denoiser_seeds/pf_seed123/best.pt",
+  "checkpoint_sha256": "081cc059d4f58a7d779c5b7869e565d04738efb32b3bb3d741be0334009f2ed9",
+  "manifest_sha256": "98f913a3761edc18d80203f9f802d3e29622dc0e7afebe43655fb110b6b4f7a6",
+  "kind": "pf",
+  "split": "test",
+  "inference_steps": 24,
+  "seed_rule": "60000 + sample_id"
+}

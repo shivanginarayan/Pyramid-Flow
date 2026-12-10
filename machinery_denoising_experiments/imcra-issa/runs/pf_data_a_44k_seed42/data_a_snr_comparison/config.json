@@ -1,0 +1,13 @@
+{
+  "experiment": "Same 90 held-out Data A Gaussian-noise pairs for all methods",
+  "manifest_sha256": "4b53ab1b904db14a49d292766e6b317d48252cfaba4989c58e1200985e2cb732",
+  "pf_checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/imcra-issa/runs/pf_data_a_44k_seed42/best.pt",
+  "pf_reconstruction": "InverseMelScale gels, HTK, nonnegative power, noisy STFT phase, Hann ISTFT; no gain or peak normalization",
+  "imcra_issa": "Documented reproduction in imcra_issa.py with Settings(sample_rate=44100)",
+  "waveform_snr": "10 log10((mean(clean^2)+1e-12)/(mean((estimate-clean)^2)+1e-12)); average clip dB",
+  "segmental_snr": "Mean frame SNR using 1024 nonoverlapping samples, no clipping; average clip dB",
+  "normalized_logmel": "Same training normalization and 128-bin/2048-FFT/512-hop frontend",
+  "sample_rate": 44100,
+  "torch_version": "2.1.2+cu121",
+  "torchaudio_version": "2.1.2+cu121"
+}

@@ -1,0 +1,9 @@
+{
+  "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/flowse/checkpoints/best.pt",
+  "checkpoint_sha256": "76bbf712a141a4f42873622da0815d16efe2c21252e9db03d6ba59715fc8a639",
+  "manifest_sha256": "98f913a3761edc18d80203f9f802d3e29622dc0e7afebe43655fb110b6b4f7a6",
+  "kind": "flowse",
+  "split": "all",
+  "inference_steps": 24,
+  "seed_rule": "60000 + sample_id"
+}

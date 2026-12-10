@@ -1,0 +1,322 @@
+[
+  {
+    "title": "Flow-Based Denoising of Machinery Audio",
+    "section": "RESEARCH PRESENTATION",
+    "notes": [],
+    "speaker_notes": "Converted from the manuscript supplied on 2 December 2026. Presenter and affiliation placeholders are retained because the manuscript did not provide final names.",
+    "number": 1,
+    "preview": "previews/slide_01.png"
+  },
+  {
+    "title": "Does denoising improve condition classification?",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "The study is an application and evaluation of existing models, not a claim to have invented flow matching. Published scores from other datasets are not directly comparable.",
+    "number": 2,
+    "preview": "previews/slide_02.png"
+  },
+  {
+    "title": "The end-to-end pipeline",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "This diagram is our pipeline. The classifier is not trained jointly with the denoiser. Each input/training protocol uses a separately trained classifier or the relevant frozen existing classifier.",
+    "number": 3,
+    "preview": "previews/slide_03.png"
+  },
+  {
+    "title": "Dataset: 357 clean clips, 1,028 retained pairs",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "Source manuscript table: tab:dataset_split. IDMT electric motors + five DataSEC workshop-noise categories Test set: 159 mixtures from 55 held-out three-second clips.",
+    "number": 4,
+    "preview": "previews/slide_04.png"
+  },
+  {
+    "title": "Noise mixing and the shared representation",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "Mixing initially produced 1,071 pairs; 43 excluded pairs all had common gain below 0.25. The filtering script was not retained; the threshold is inferred from manifests, not verified code. Noise assignment was not a complete clip-by-category cross product.",
+    "number": 5,
+    "preview": "previews/slide_05.png"
+  },
+  {
+    "title": "Pyramidal Flow: published spatial-pyramid structure",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "Jin et al. [5], Figure 2; cropped original artwork The published video method; our changes are shown on the next slide.",
+    "number": 6,
+    "preview": "previews/slide_06.png"
+  },
+  {
+    "title": "Adapted PF: direct Mel input, three shared stages",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "Our PF adaptation, based on [5] Observed noisy start • No video VAE • One temporal slice • 24 velocity evaluations",
+    "number": 7,
+    "preview": "previews/slide_07.png"
+  },
+  {
+    "title": "PF: training and inference",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "Training uses clean lower-scale targets to construct paths; inference uses predicted clean estimates. Text encoder frozen with machinery audio prompt. BF16, weight decay 0.01, gradient clipping 1. Validation selection uses 156/158 pairs due to dropped incomplete batches. Input state: Z_s(r)=r A_s+(1-r) B_s; target A_s-B_s. Earlier endpoints are partially cleaned; final endpoint is fully clean.",
+    "number": 8,
+    "preview": "previews/slide_08.png"
+  },
+  {
+    "title": "FlowSE: published architecture",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "Wang et al. [4], Figure 1; cropped original artwork Published speech pipeline includes optional transcripts and a vocoder.",
+    "number": 9,
+    "preview": "previews/slide_09.png"
+  },
+  {
+    "title": "Adapted FlowSE: conditional Mel-to-Mel denoising",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "Our FlowSE adaptation, based on [4] 128 bands • Null text token • Random initialization • No vocoder in the classification pipeline",
+    "number": 10,
+    "preview": "previews/slide_10.png"
+  },
+  {
+    "title": "FlowSE: a different flow starting point",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "The 100-band speech checkpoint was not used after adapting to 128 bands. Null text token does not remove the retained text embedding module. Microbatch 1, accumulation 3, BF16 training, 50-epoch maximum, patience 10, weight decay 0.01, clipping 1. Seed 42 completed 21 epochs; other runs used the same validation selection protocol. No classifier-free guidance.",
+    "number": 11,
+    "preview": "previews/slide_11.png"
+  },
+  {
+    "title": "CNN–TCN: published classifier architecture",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "Liu et al. [1], Figure 4; cropped original artwork Source dimensions belong to the published model, not our implementation.",
+    "number": 12,
+    "preview": "previews/slide_12.png"
+  },
+  {
+    "title": "Adapted CNN–TCN: three operating states",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "Our implementation based on [1]; CEEMDAN is not used 128 Mel input channels • Three CNN blocks • Two temporal blocks • Three class logits",
+    "number": 13,
+    "preview": "previews/slide_13.png"
+  },
+  {
+    "title": "Three classifier training protocols",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "Adam 3e-4, batch 32, maximum 500 epochs, patience 10; validation macro-F1 selects checkpoint, loss breaks ties. Classifier parameters 187,619. The matched-pipeline comparison uses equal training/validation mixture IDs and counts. Clean-trained classifiers use fewer examples and are a reference setting, not a sample-count-matched control.",
+    "number": 14,
+    "preview": "previews/slide_14.png"
+  },
+  {
+    "title": "Evaluation: quality, diagnosis, and robustness",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "Training-seed SD is not a confidence interval over independent motors. Repeated PF runs preserve training RNG through validation; historical seed 42 reset global state during validation, so PF repetitions are not strictly seed-only changes. No MSE/SNR is calculated on recorded-noise clips without clean targets.",
+    "number": 15,
+    "preview": "previews/slide_15.png"
+  },
+  {
+    "title": "Reconstruction: FlowSE has the lowest test MSE",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "Source manuscript table: tab:denoise. Same 159 mixtures; original model checkpoints; flow models use seed 42 PF and FlowSE improve all 159 test mixtures on normalized log-Mel MSE.",
+    "number": 16,
+    "preview": "previews/slide_16.png"
+  },
+  {
+    "title": "Reconstruction is consistent across training runs",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "Source manuscript table: tab:denoiser_seeds. Denoiser seeds 7, 42, 123; same fixed test pairs Mean MSE: PF 0.454; FlowSE 0.113. Both improve every mixture in every run.",
+    "number": 17,
+    "preview": "previews/slide_17.png"
+  },
+  {
+    "title": "Clean-trained classifiers benefit from denoising",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "The classifier is trained on clean clips and frozen. It is not retrained for denoised outputs. The complete denoising pipeline still had access to representative noise through paired denoiser training. Accuracy SD and macro-F1 appear on the following slide.",
+    "number": 18,
+    "preview": "previews/slide_18.png"
+  },
+  {
+    "title": "Clean-trained CNN–TCN: accuracy and macro-F1",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "Source manuscript table: tab:clean_cnn. Mean ± sample SD across classifier seeds 7, 42, 123 PF: 97.48%; FlowSE: 100%; noisy input: 59.33% mean accuracy.",
+    "number": 19,
+    "preview": "previews/slide_19.png"
+  },
+  {
+    "title": "Noisy-trained CNN–TCN is already at ceiling",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "Source manuscript table: tab:noisy_cnn. 711 fixed noisy training pairs; same classifier architecture Noisy input and FlowSE both reach 100% accuracy; denoising adds no gain here.",
+    "number": 20,
+    "preview": "previews/slide_20.png"
+  },
+  {
+    "title": "Matched pipelines confirm the strong noisy baseline",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "Source manuscript table: tab:matched_pipelines. Classifier training and test inputs use the same representation Direct noisy classification matches the FlowSE pipeline on this test set.",
+    "number": 21,
+    "preview": "previews/slide_21.png"
+  },
+  {
+    "title": "Stronger noise: the benefit depends on classifier training",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "Separate 275-pair grid. Clean amplitude fixed; noise scaled; float tensors without clipping or per-mixture gain. This differs from the historical peak-controlled 159-pair set. −18 and −12 dB lie outside denoiser training SNR range. At −18 dB, raw-noisy and FlowSE are tied at 81.82% mean accuracy for noisy-trained models. X axis: input SNR in dB.",
+    "number": 22,
+    "preview": "previews/slide_22.png"
+  },
+  {
+    "title": "Recorded IDMT noise: FlowSE is more consistent",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "Source manuscript table: tab:recorded_noise. 2,021 clips from 27 recordings; frozen denoisers; three classifier seeds Clean-trained: 97.64% noisy → 99.49% FlowSE; PF decreases mean accuracy to 85.37%.",
+    "number": 23,
+    "preview": "previews/slide_23.png"
+  },
+  {
+    "title": "Classification across denoiser checkpoints",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "Source manuscript table: tab:denoiser_seed_classification. Each accuracy cell summarizes three classifier seeds for one denoiser checkpoint FlowSE reaches 100% across these combinations; lower PF MSE does not always mean higher accuracy.",
+    "number": 24,
+    "preview": "previews/slide_24.png"
+  },
+  {
+    "title": "Computation: small CNN is a strong low-cost control",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "Source manuscript table: tab:flow_resources. A100 80 GB; 30 clips after three warm-up clips CNN: 0.33 ms/clip and 99.79% matched-pipeline accuracy; FlowSE: 398.36 ms and 100%.",
+    "number": 25,
+    "preview": "previews/slide_25.png"
+  },
+  {
+    "title": "What do these results establish?",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "FlowSE and PF differ in architecture, size, initialization and training duration. This is not an architecture-only comparison or a general superiority claim. FlowSE is not a newly invented model in this study.",
+    "number": 26,
+    "preview": "previews/slide_26.png"
+  },
+  {
+    "title": "Limitations that matter for interpretation",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "IDMT states are dataset operating conditions, simulated via voltage/loading changes; these are not independently verified fault diagnoses on unseen motors. The additional seeds do not remove engine-state confounding.",
+    "number": 27,
+    "preview": "previews/slide_27.png"
+  },
+  {
+    "title": "Conclusion",
+    "section": "MAIN STUDY",
+    "notes": [],
+    "speaker_notes": "Main presentation ends here. The following slides preserve all supporting experiments and result tables from the supplied manuscript. They should not be pooled into one architecture-only comparison.",
+    "number": 28,
+    "preview": "previews/slide_28.png"
+  },
+  {
+    "title": "Supporting experiments: scope and protocols",
+    "section": "SUPPORTING EXPERIMENTS",
+    "notes": [],
+    "speaker_notes": "Reference contains 161 distinct clean normal training sources. Each clean/noisy/PF input type has its own reference and cutoff calibration. Test: 102 normal and 57 broken mixtures. Thresholds never use broken/test labels. AEGAN-AD trained 60 epochs on 161 distinct clean normal sources with local IDMT choices.",
+    "number": 29,
+    "preview": "previews/slide_29.png"
+  },
+  {
+    "title": "ASDKit: PF improves mixture-level anomaly detection",
+    "section": "SUPPORTING EXPERIMENTS",
+    "notes": [],
+    "speaker_notes": "Source manuscript table: tab:asdkit. 159 mixtures: 102 normal and 57 broken; normal-validation cutoffs Mixture AUROC: 0.953 → 1.000. Noisy and PF source-level AUROC are both 1.000.",
+    "number": 30,
+    "preview": "previews/slide_30.png"
+  },
+  {
+    "title": "Additional anomaly analyses: outcomes depend on the detector",
+    "section": "SUPPORTING EXPERIMENTS",
+    "notes": [],
+    "speaker_notes": "All rows are manuscript values. FISHER mixture AUROC drops 0.828→0.355 after PF, while adapted AEGAN scores improve. Local density K=1 modifies ASDKit scores. Different reference/training protocols make cross-family performance descriptive. Source AUROC: local density noisy/PF 1/1; FISHER .844/.352; AEGAN generator .500/1; discriminator .882/.975.",
+    "number": 31,
+    "preview": "previews/slide_31.png"
+  },
+  {
+    "title": "Exploratory waveform comparison on IDMT",
+    "section": "SUPPORTING EXPERIMENTS",
+    "notes": [],
+    "speaker_notes": "Source manuscript table: tab:idmt_imcra. Same 159 paired mixtures; local signal-processing reproductions PF waveform SNR: 5.263 dB. Waveform-derived Mel MSE is 0.519, not direct-output 0.472.",
+    "number": 32,
+    "preview": "previews/slide_32.png"
+  },
+  {
+    "title": "Bearing Data A: a separate exploratory protocol",
+    "section": "SUPPORTING EXPERIMENTS",
+    "notes": [],
+    "speaker_notes": "Clips 0–12 train, 13 guard, 14–16 validation, 17 guard, 18–19 test in each recording. Later source-informed settings: Hann STFT 2048/hop512, alpha0=5 beta=.0001, assumed slope s=5 and local frame SNR; fixed alpha sensitivity also tested. This is not the published 18.75-second protocol; sensitivity settings were explored after earlier test results were known.",
+    "number": 33,
+    "preview": "previews/slide_33.png"
+  },
+  {
+    "title": "Bearing Data A: waveform reconstruction results",
+    "section": "SUPPORTING EXPERIMENTS",
+    "notes": [],
+    "speaker_notes": "Source manuscript table: tab:data_a. 90 three-second, 44.1-kHz white-noise test mixtures PF beats our adaptive reproduction on 90/90, but beats noisy waveform SNR on only 58/90.",
+    "number": 34,
+    "preview": "previews/slide_34.png"
+  },
+  {
+    "title": "Detailed reconstruction by test subgroup",
+    "section": "SUPPORTING EXPERIMENTS",
+    "notes": [],
+    "speaker_notes": "Source manuscript table: tab:groups. Fixed seed-42 PF and FlowSE; normalized log-Mel MSE FlowSE has lower mean MSE than PF in each listed subgroup.",
+    "number": 35,
+    "preview": "previews/slide_35.png"
+  },
+  {
+    "title": "Detailed severity results: all methods and classifier seeds",
+    "section": "SUPPORTING EXPERIMENTS",
+    "notes": [],
+    "speaker_notes": "Source manuscript table: tab:severity. Accuracy (%), mean ± sample SD; 55 mixtures per SNR At −18 dB, noisy-trained classifiers have the same mean accuracy on noisy and FlowSE inputs.",
+    "number": 36,
+    "preview": "previews/slide_36.png"
+  },
+  {
+    "title": "References",
+    "section": "REFERENCES",
+    "notes": [],
+    "speaker_notes": "Bibliographic entries are transferred from the supplied manuscript. No independent bibliographic verification was performed during conversion.",
+    "number": 37,
+    "preview": "previews/slide_37.png"
+  },
+  {
+    "title": "References (continued)",
+    "section": "REFERENCES",
+    "notes": [],
+    "speaker_notes": "Bibliographic entries are transferred from the supplied manuscript. No independent bibliographic verification was performed during conversion.",
+    "number": 38,
+    "preview": "previews/slide_38.png"
+  },
+  {
+    "title": "References (continued)",
+    "section": "REFERENCES",
+    "notes": [],
+    "speaker_notes": "Bibliographic entries are transferred from the supplied manuscript. No independent bibliographic verification was performed during conversion.",
+    "number": 39,
+    "preview": "previews/slide_39.png"
+  },
+  {
+    "title": "References (continued)",
+    "section": "REFERENCES",
+    "notes": [],
+    "speaker_notes": "Bibliographic entries are transferred from the supplied manuscript. No independent bibliographic verification was performed during conversion.",
+    "number": 40,
+    "preview": "previews/slide_40.png"
+  }
+]

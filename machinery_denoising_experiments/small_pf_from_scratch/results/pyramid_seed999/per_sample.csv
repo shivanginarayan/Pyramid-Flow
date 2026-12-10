@@ -1,0 +1,2 @@
+pair_id,state,noise_class,snr_db,noisy_mse,denoised_mse
+906,good,air compressor,6.0,0.5794047713279724,0.6029614806175232

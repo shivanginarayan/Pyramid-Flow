@@ -1,0 +1,17 @@
+sequence,initial_image,object_id,x,y,w,h,width,height,role
+surf,/Users/920002990/Pyramid-Flow/tracking_pilot/data/DAVIS/JPEGImages/480p/surf/00000.jpg,3,208,3,171,348,854,480,train
+stunt,/Users/920002990/Pyramid-Flow/tracking_pilot/data/DAVIS/JPEGImages/480p/stunt/00000.jpg,2,255,120,63,130,854,480,train
+bus,/Users/920002990/Pyramid-Flow/tracking_pilot/data/DAVIS/JPEGImages/480p/bus/00000.jpg,1,121,63,474,256,854,480,train
+flamingo,/Users/920002990/Pyramid-Flow/tracking_pilot/data/DAVIS/JPEGImages/480p/flamingo/00000.jpg,1,340,118,351,288,854,480,train
+horsejump-low,/Users/920002990/Pyramid-Flow/tracking_pilot/data/DAVIS/JPEGImages/480p/horsejump-low/00000.jpg,1,141,171,330,217,854,480,train
+train,/Users/920002990/Pyramid-Flow/tracking_pilot/data/DAVIS/JPEGImages/480p/train/00000.jpg,4,485,216,249,159,854,480,train
+planes-water,/Users/920002990/Pyramid-Flow/tracking_pilot/data/DAVIS/JPEGImages/480p/planes-water/00000.jpg,1,0,59,854,281,854,480,train
+schoolgirls,/Users/920002990/Pyramid-Flow/tracking_pilot/data/DAVIS/JPEGImages/480p/schoolgirls/00000.jpg,1,191,105,84,287,854,480,train
+parkour,/Users/920002990/Pyramid-Flow/tracking_pilot/data/DAVIS/JPEGImages/480p/parkour/00000.jpg,1,509,54,91,168,854,480,val
+drift-chicane,/Users/920002990/Pyramid-Flow/tracking_pilot/data/DAVIS/JPEGImages/480p/drift-chicane/00000.jpg,1,144,216,83,45,854,480,val
+car-shadow,/Users/920002990/Pyramid-Flow/tracking_pilot/data/DAVIS/JPEGImages/480p/car-shadow/00000.jpg,1,313,88,342,194,854,480,val
+judo,/Users/920002990/Pyramid-Flow/tracking_pilot/data/DAVIS/JPEGImages/480p/judo/00000.jpg,1,381,27,148,391,854,480,val
+dance-twirl,/Users/920002990/Pyramid-Flow/tracking_pilot/data/DAVIS/JPEGImages/480p/dance-twirl/00000.jpg,1,335,59,170,372,854,480,val
+kite-surf,/Users/920002990/Pyramid-Flow/tracking_pilot/data/DAVIS/JPEGImages/480p/kite-surf/00000.jpg,3,282,77,136,166,854,480,val
+gold-fish,/Users/920002990/Pyramid-Flow/tracking_pilot/data/DAVIS/JPEGImages/480p/gold-fish/00000.jpg,1,463,136,327,285,854,480,val
+camel,/Users/920002990/Pyramid-Flow/tracking_pilot/data/DAVIS/JPEGImages/480p/camel/00000.jpg,1,261,85,448,345,854,480,val

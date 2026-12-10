@@ -1,0 +1,4 @@
+method,n,automatic_decisions,referred,decision_coverage,automatic_accuracy,automatically_correct_fraction,accepted_errors,broken_total,broken_automatically_detected,broken_referred,broken_wrong_automatic_label,prediction_set_coverage,source_all_variants_set_coverage
+fixed_8_forced,159,159,0,1.0,0.949685534591195,0.949685534591195,8,57,55,0,2,0.949685534591195,0.8727272727272727
+cascade_forced,159,159,0,1.0,0.9119496855345912,0.9119496855345912,14,57,49,0,8,0.9119496855345912,0.7818181818181819
+cascade_calibrated_uncertainty,159,0,159,0.0,,0.0,0,57,0,57,0,1.0,1.0

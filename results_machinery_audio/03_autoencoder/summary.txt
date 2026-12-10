@@ -1,0 +1,6 @@
+Method: Denoising Autoencoder
+N: 159
+Noisy MSE: 2.761666
+AE MSE: 0.559209
+Relative reduction: 79.75%
+Improved: 156/159

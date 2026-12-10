@@ -1,0 +1,77 @@
+
+=== TRAIN ===
+pairs: 711
+SNR:
+snr_db_requested
+-6.0    222
+ 0.0    242
+ 6.0    247
+Name: count, dtype: int64
+motor state:
+state
+broken       258
+good         219
+heavyload    234
+Name: count, dtype: int64
+noise class:
+noise_class
+air compressor    149
+drill             144
+grinder           141
+jackhammer        132
+saw               145
+Name: count, dtype: int64
+missing clean files: 0
+missing noisy files: 0
+
+=== VALIDATION ===
+pairs: 158
+SNR:
+snr_db_requested
+-6.0    51
+ 0.0    53
+ 6.0    54
+Name: count, dtype: int64
+motor state:
+state
+broken       57
+good         48
+heavyload    53
+Name: count, dtype: int64
+noise class:
+noise_class
+air compressor    33
+drill             32
+grinder           33
+jackhammer        30
+saw               30
+Name: count, dtype: int64
+missing clean files: 0
+missing noisy files: 0
+
+=== TEST ===
+pairs: 159
+SNR:
+snr_db_requested
+-6.0    50
+ 0.0    54
+ 6.0    55
+Name: count, dtype: int64
+motor state:
+state
+broken       57
+good         48
+heavyload    54
+Name: count, dtype: int64
+noise class:
+noise_class
+air compressor    33
+drill             32
+grinder           33
+jackhammer        29
+saw               32
+Name: count, dtype: int64
+missing clean files: 0
+missing noisy files: 0
+
+Expected current split: train=711, validation=158, test=159

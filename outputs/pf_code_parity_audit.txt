@@ -1,0 +1,1137 @@
+==================================================
+ALL PIPELINE FILES
+==================================================
+pyramid_dit/pyramid_dit_for_audio_gen_pipeline.py
+pyramid_dit/pyramid_dit_for_video_gen_pipeline.py
+
+==================================================
+PYRAMID PATH FUNCTIONS
+==================================================
+pyramid_dit/pyramid_dit_for_audio_gen_pipeline.py.before_connected_denoising:245:    def add_pyramid_noise(self, latents_list, sample_ratios=[1, 1, 1]):
+pyramid_dit/pyramid_dit_for_audio_gen_pipeline.py.before_connected_denoising:339:    def add_pyramid_denoising_path(
+pyramid_dit/pyramid_dit_for_audio_gen_pipeline.py:245:    def add_pyramid_noise(self, latents_list, sample_ratios=[1, 1, 1]):
+pyramid_dit/pyramid_dit_for_audio_gen_pipeline.py:339:    def add_pyramid_denoising_path(
+pyramid_dit/pyramid_dit_for_video_gen_pipeline.py:252:    def add_pyramid_noise(
+pyramid_dit/pyramid_dit_for_video_gen_pipeline.py:384:    def add_pyramid_noise_with_temporal_pyramid(
+
+==================================================
+ALL SCHEDULER SET_TIMESTEPS CALLS
+==================================================
+pyramid_dit/pyramid_dit_for_video_gen_pipeline.py:764:            self.scheduler.set_timesteps(num_inference_steps[i_s], i_s, device=device)
+training/predict_bark_denoising_connected.py:264:        scheduler.set_timesteps(
+training/predict_bark_denoising_iterative.py:156:            stage_scheduler.set_timesteps(
+training/predict_bark_denoising_connected_noise100.py:264:        scheduler.set_timesteps(
+
+==================================================
+ALL SCHEDULER STEP CALLS
+==================================================
+pyramid_dit/pyramid_dit_for_video_gen_pipeline.py:817:                latents = self.scheduler.step(
+training/predict_bark_denoising_connected.py:428:                current = scheduler.step(
+training/predict_bark_denoising_iterative.py:235:                updated_latent = stage_scheduler.step(
+training/predict_bark_denoising_connected_noise100.py:428:                current = scheduler.step(
+
+==================================================
+STAGE SIGMA REFERENCES
+==================================================
+pyramid_dit/pyramid_dit_for_audio_gen_pipeline.py:203:            f"The start sigmas and end sigmas of each stage is Start: {self.scheduler.start_sigmas}, "
+pyramid_dit/pyramid_dit_for_audio_gen_pipeline.py:204:            f"End: {self.scheduler.end_sigmas}, Ori_start: {self.scheduler.ori_start_sigmas}"
+pyramid_dit/pyramid_dit_for_audio_gen_pipeline.py:293:            start_sigma = self.scheduler.start_sigmas[i_s]
+pyramid_dit/pyramid_dit_for_audio_gen_pipeline.py:294:            end_sigma = self.scheduler.end_sigmas[i_s]
+pyramid_dit/pyramid_dit_for_audio_gen_pipeline.py:441:            start_sigma = self.scheduler.start_sigmas[
+pyramid_dit/pyramid_dit_for_audio_gen_pipeline.py:444:            end_sigma = self.scheduler.end_sigmas[
+pyramid_dit/pyramid_dit_for_video_gen_pipeline.py:199:        print(f"The start sigmas and end sigmas of each stage is Start: {self.scheduler.start_sigmas}, End: {self.scheduler.end_sigmas}, Ori_start: {self.scheduler.ori_start_sigmas}")
+pyramid_dit/pyramid_dit_for_video_gen_pipeline.py:312:            start_sigma = self.scheduler.start_sigmas[i_s]
+pyramid_dit/pyramid_dit_for_video_gen_pipeline.py:313:            end_sigma = self.scheduler.end_sigmas[i_s]
+pyramid_dit/pyramid_dit_for_video_gen_pipeline.py:461:            start_sigma = self.scheduler.start_sigmas[i_s]
+pyramid_dit/pyramid_dit_for_video_gen_pipeline.py:462:            end_sigma = self.scheduler.end_sigmas[i_s]
+pyramid_dit/pyramid_dit_for_video_gen_pipeline.py:773:                ori_sigma = 1 - self.scheduler.ori_start_sigmas[i_s]   # the original coeff of signal
+diffusion_schedulers/scheduling_flow_matching.py:60:        self.start_sigmas = {}           
+diffusion_schedulers/scheduling_flow_matching.py:61:        self.end_sigmas = {}
+diffusion_schedulers/scheduling_flow_matching.py:62:        self.ori_start_sigmas = {}
+diffusion_schedulers/scheduling_flow_matching.py:110:            self.ori_start_sigmas[i_s] = start_sigma
+diffusion_schedulers/scheduling_flow_matching.py:120:            self.start_sigmas[i_s] = start_sigma
+diffusion_schedulers/scheduling_flow_matching.py:121:            self.end_sigmas[i_s] = end_sigma
+training/predict_bark_denoising_connected.py:272:    start_sigmas = model.scheduler.start_sigmas
+training/predict_bark_denoising_connected.py:273:    end_sigmas = model.scheduler.end_sigmas
+training/predict_bark_denoising_connected.py:275:    print(f"[INFO] Global start sigmas: {start_sigmas}")
+training/predict_bark_denoising_connected.py:276:    print(f"[INFO] Global end sigmas: {end_sigmas}")
+training/predict_bark_denoising_connected.py:467:        stage0_end_sigma = float(end_sigmas[0])
+training/predict_bark_denoising_connected.py:489:        stage1_start_sigma = float(start_sigmas[1])
+training/predict_bark_denoising_connected.py:504:        stage1_end_sigma = float(end_sigmas[1])
+training/predict_bark_denoising_connected.py:526:        stage2_start_sigma = float(start_sigmas[2])
+training/predict_bark_denoising_connected_noise100.py:272:    start_sigmas = model.scheduler.start_sigmas
+training/predict_bark_denoising_connected_noise100.py:273:    end_sigmas = model.scheduler.end_sigmas
+training/predict_bark_denoising_connected_noise100.py:275:    print(f"[INFO] Global start sigmas: {start_sigmas}")
+training/predict_bark_denoising_connected_noise100.py:276:    print(f"[INFO] Global end sigmas: {end_sigmas}")
+training/predict_bark_denoising_connected_noise100.py:467:        stage0_end_sigma = float(end_sigmas[0])
+training/predict_bark_denoising_connected_noise100.py:489:        stage1_start_sigma = float(start_sigmas[1])
+training/predict_bark_denoising_connected_noise100.py:504:        stage1_end_sigma = float(end_sigmas[1])
+training/predict_bark_denoising_connected_noise100.py:526:        stage2_start_sigma = float(start_sigmas[2])
+training/test_connected_bark_denoising_path.py:124:print(scheduler.start_sigmas)
+training/test_connected_bark_denoising_path.py:127:print(scheduler.end_sigmas)
+training/test_connected_bark_denoising_path.py:137:    start_sigma = scheduler.start_sigmas[
+training/test_connected_bark_denoising_path.py:140:    end_sigma = scheduler.end_sigmas[
+
+==================================================
+ORIGINAL AND ADAPTED AUDIO PATH
+==================================================
+    def get_pyramid_latent(self, x, stage_num):
+        """
+        Exact same spatial pyramid construction as the existing video pipeline.
+        Input is already a PF-shaped latent tensor: [B, C, T, H, W]
+        Output is [low_res, mid_res, high_res]
+        """
+        latent_list = [x]
+
+        temp, height, width = x.shape[-3], x.shape[-2], x.shape[-1]
+        for _ in range(stage_num):
+            height //= 2
+            width //= 2
+            x = rearrange(x, "b c t h w -> (b t) c h w")
+            x = F.interpolate(x, size=(height, width), mode="bilinear")
+            x = rearrange(x, "(b t) c h w -> b c t h w", t=temp)
+            latent_list.append(x)
+
+        latent_list = list(reversed(latent_list))
+        return latent_list
+
+    @torch.no_grad()
+    def add_pyramid_noise(self, latents_list, sample_ratios=[1, 1, 1]):
+        """
+        Copied as closely as possible from the current video pipeline.
+        This is the existing PF rectified-flow training target construction.
+        """
+        noise = torch.randn_like(latents_list[-1])
+        device = noise.device
+        dtype = latents_list[-1].dtype
+        t = noise.shape[2]
+
+        stages = len(self.stages)
+        tot_samples = noise.shape[0]
+        assert tot_samples % int(sum(sample_ratios)) == 0
+        assert stages == len(sample_ratios)
+
+        height, width = noise.shape[-2], noise.shape[-1]
+        noise_list = [noise]
+        cur_noise = noise
+        for _ in range(stages - 1):
+            height //= 2
+            width //= 2
+            cur_noise = rearrange(cur_noise, "b c t h w -> (b t) c h w")
+            cur_noise = F.interpolate(cur_noise, size=(height, width), mode="bilinear") * 2
+            cur_noise = rearrange(cur_noise, "(b t) c h w -> b c t h w", t=t)
+            noise_list.append(cur_noise)
+
+        noise_list = list(reversed(noise_list))
+
+        batch_size = tot_samples // int(sum(sample_ratios))
+        column_size = int(sum(sample_ratios))
+
+        column_to_stage = {}
+        i_sum = 0
+        for i_s, column_num in enumerate(sample_ratios):
+            for index in range(i_sum, i_sum + column_num):
+                column_to_stage[index] = i_s
+            i_sum += column_num
+
+        noisy_latents_list = []
+        ratios_list = []
+        targets_list = []
+        timesteps_list = []
+        training_steps = self.scheduler.config.num_train_timesteps
+
+        for index in range(column_size):
+            i_s = column_to_stage[index]
+            clean_latent = latents_list[i_s][index::column_size]
+            last_clean_latent = None if i_s == 0 else latents_list[i_s - 1][index::column_size]
+            start_sigma = self.scheduler.start_sigmas[i_s]
+            end_sigma = self.scheduler.end_sigmas[i_s]
+
+            if i_s == 0:
+                start_point = noise_list[i_s][index::column_size]
+            else:
+                last_clean_latent = rearrange(last_clean_latent, "b c t h w -> (b t) c h w")
+                last_clean_latent = F.interpolate(
+                    last_clean_latent,
+                    size=(last_clean_latent.shape[-2] * 2, last_clean_latent.shape[-1] * 2),
+                    mode="nearest",
+                )
+                last_clean_latent = rearrange(last_clean_latent, "(b t) c h w -> b c t h w", t=t)
+                start_point = start_sigma * noise_list[i_s][index::column_size] + (1 - start_sigma) * last_clean_latent
+
+            if i_s == stages - 1:
+                end_point = clean_latent
+            else:
+                end_point = end_sigma * noise_list[i_s][index::column_size] + (1 - end_sigma) * clean_latent
+
+            u = compute_density_for_timestep_sampling(
+                weighting_scheme="random",
+                batch_size=batch_size,
+                logit_mean=0.0,
+                logit_std=1.0,
+                mode_scale=1.29,
+            )
+
+            indices = (u * training_steps).long()
+            indices = indices.clamp(0, training_steps - 1)
+            timesteps = self.scheduler.timesteps_per_stage[i_s][indices].to(device=device)
+            ratios = self.scheduler.sigmas_per_stage[i_s][indices].to(device=device)
+
+            while len(ratios.shape) < start_point.ndim:
+                ratios = ratios.unsqueeze(-1)
+
+            noisy_latents = ratios * start_point + (1 - ratios) * end_point
+
+            noisy_latents_list.append([noisy_latents.to(dtype)])
+            ratios_list.append(ratios.to(dtype))
+            timesteps_list.append(timesteps.to(dtype))
+            targets_list.append(start_point - end_point)
+
+        return noisy_latents_list, ratios_list, timesteps_list, targets_list
+
+    @torch.no_grad()
+    def add_pyramid_denoising_path(
+        self,
+        clean_latents_list,
+        noisy_latents_list,
+        sample_ratios=[1, 1, 1],
+    ):
+        """
+        Connected coarse-to-fine denoising path.
+
+        This follows the spatial Pyramid Flow start/end
+        construction, but replaces random Gaussian noise with
+        the observed noisy-audio latent pyramid.
+
+        Stage 0:
+            noisy low resolution
+            -> partially cleaned low resolution
+
+        Later stages:
+            noisy current resolution
+            + upsampled clean previous resolution
+            -> partially/finally cleaned current resolution
+
+        The final stage ends at the clean high-resolution latent.
+
+        The flow target keeps the original PF sign:
+            target = start_point - end_point
+        """
+
+        device = clean_latents_list[-1].device
+        dtype = clean_latents_list[-1].dtype
+
+        stages = len(self.stages)
+        tot_samples = clean_latents_list[-1].shape[0]
+
+        if len(clean_latents_list) != stages:
+            raise ValueError(
+                "Clean pyramid stage count mismatch: "
+                f"expected={stages}, "
+                f"got={len(clean_latents_list)}"
+            )
+
+        if len(noisy_latents_list) != stages:
+            raise ValueError(
+                "Noisy pyramid stage count mismatch: "
+                f"expected={stages}, "
+                f"got={len(noisy_latents_list)}"
+            )
+
+        if tot_samples % int(sum(sample_ratios)) != 0:
+            raise ValueError(
+                "Repeated batch size must be divisible by "
+                "sum(sample_ratios): "
+                f"batch={tot_samples}, "
+                f"sample_ratios={sample_ratios}"
+            )
+
+        if stages != len(sample_ratios):
+            raise ValueError(
+                "Stage/sample-ratio mismatch: "
+                f"stages={stages}, "
+                f"sample_ratios={sample_ratios}"
+            )
+
+        batch_size = (
+            tot_samples // int(sum(sample_ratios))
+        )
+        column_size = int(sum(sample_ratios))
+
+        column_to_stage = {}
+        running_column = 0
+
+        for stage_index, column_count in enumerate(
+            sample_ratios
+        ):
+            for column_index in range(
+                running_column,
+                running_column + column_count,
+            ):
+                column_to_stage[column_index] = stage_index
+
+            running_column += column_count
+
+        denoising_inputs_list = []
+        ratios_list = []
+        targets_list = []
+        timesteps_list = []
+
+        training_steps = (
+            self.scheduler.config.num_train_timesteps
+        )
+
+        for column_index in range(column_size):
+            stage_index = column_to_stage[column_index]
+
+            clean_latent = clean_latents_list[
+                stage_index
+            ][column_index::column_size]
+
+            noisy_latent = noisy_latents_list[
+                stage_index
+            ][column_index::column_size]
+
+            start_sigma = self.scheduler.start_sigmas[
+                stage_index
+            ]
+            end_sigma = self.scheduler.end_sigmas[
+                stage_index
+            ]
+
+            # ----------------------------------------------
+            # Construct the connected stage start.
+            # ----------------------------------------------
+            if stage_index == 0:
+                # The complete path begins at the observed
+                # noisy low-resolution audio latent.
+                start_point = noisy_latent
+            else:
+                previous_clean_latent = clean_latents_list[
+                    stage_index - 1
+                ][column_index::column_size]
+
+                temporal_length = (
+                    previous_clean_latent.shape[2]
+                )
+
+                previous_clean_latent = rearrange(
+                    previous_clean_latent,
+                    "b c t h w -> (b t) c h w",
+                )
+
+                previous_clean_latent = F.interpolate(
+                    previous_clean_latent,
+                    size=(
+                        previous_clean_latent.shape[-2] * 2,
+                        previous_clean_latent.shape[-1] * 2,
+                    ),
+                    mode="nearest",
+                )
+
+                previous_clean_latent = rearrange(
+                    previous_clean_latent,
+                    "(b t) c h w -> b c t h w",
+                    t=temporal_length,
+                )
+
+                # Same structure as original PF:
+                # current-resolution noisy information
+                # plus previous-resolution clean structure.
+                start_point = (
+                    start_sigma * noisy_latent
+                    + (1 - start_sigma)
+                    * previous_clean_latent
+                )
+
+            # ----------------------------------------------
+            # Construct the connected stage endpoint.
+            # ----------------------------------------------
+            if stage_index == stages - 1:
+                # Only the final/high-resolution stage ends
+                # at the completely clean audio latent.
+                end_point = clean_latent
+            else:
+                # Earlier stages end at partially cleaned
+                # latent states.
+                end_point = (
+                    end_sigma * noisy_latent
+                    + (1 - end_sigma) * clean_latent
+                )
+
+            # Sample a local position inside this PF stage.
+            u = compute_density_for_timestep_sampling(
+                weighting_scheme="random",
+                batch_size=batch_size,
+                logit_mean=0.0,
+                logit_std=1.0,
+                mode_scale=1.29,
+            )
+
+            indices = (
+                u * training_steps
+            ).long()
+
+            indices = indices.clamp(
+                0,
+                training_steps - 1,
+            )
+
+            timesteps = self.scheduler.timesteps_per_stage[
+                stage_index
+            ][indices].to(device=device)
+
+            ratios = self.scheduler.sigmas_per_stage[
+                stage_index
+            ][indices].to(device=device)
+
+            while ratios.ndim < start_point.ndim:
+                ratios = ratios.unsqueeze(-1)
+
+            denoising_input = (
+                ratios * start_point
+                + (1 - ratios) * end_point
+            )
+
+            target = start_point - end_point
+
+            denoising_inputs_list.append(
+                [denoising_input.to(dtype)]
+            )
+            ratios_list.append(ratios.to(dtype))
+            timesteps_list.append(timesteps.to(dtype))
+            targets_list.append(target.to(dtype))
+
+        return (
+            denoising_inputs_list,
+            ratios_list,
+            timesteps_list,
+            targets_list,
+        )
+
+    @torch.no_grad()
+
+==================================================
+SCHEDULER IMPLEMENTATION
+==================================================
+from dataclasses import dataclass
+from typing import Optional, Tuple, Union, List
+import math
+import numpy as np
+import torch
+
+from diffusers.configuration_utils import ConfigMixin, register_to_config
+from diffusers.utils import BaseOutput, logging
+from diffusers.utils.torch_utils import randn_tensor
+from diffusers.schedulers.scheduling_utils import SchedulerMixin
+
+
+@dataclass
+class FlowMatchEulerDiscreteSchedulerOutput(BaseOutput):
+    """
+    Output class for the scheduler's `step` function output.
+
+    Args:
+        prev_sample (`torch.FloatTensor` of shape `(batch_size, num_channels, height, width)` for images):
+            Computed sample `(x_{t-1})` of previous timestep. `prev_sample` should be used as next model input in the
+            denoising loop.
+    """
+
+    prev_sample: torch.FloatTensor
+
+
+class PyramidFlowMatchEulerDiscreteScheduler(SchedulerMixin, ConfigMixin):
+    """
+    Euler scheduler.
+
+    This model inherits from [`SchedulerMixin`] and [`ConfigMixin`]. Check the superclass documentation for the generic
+    methods the library implements for all schedulers such as loading and saving.
+
+    Args:
+        num_train_timesteps (`int`, defaults to 1000):
+            The number of diffusion steps to train the model.
+        timestep_spacing (`str`, defaults to `"linspace"`):
+            The way the timesteps should be scaled. Refer to Table 2 of the [Common Diffusion Noise Schedules and
+            Sample Steps are Flawed](https://huggingface.co/papers/2305.08891) for more information.
+        shift (`float`, defaults to 1.0):
+            The shift value for the timestep schedule.
+    """
+
+    _compatibles = []
+    order = 1
+
+    @register_to_config
+    def __init__(
+        self,
+        num_train_timesteps: int = 1000,
+        shift: float = 1.0,     # Following Stable diffusion 3, 
+        stages: int = 3,
+        stage_range: List = [0, 1/3, 2/3, 1],
+        gamma: float = 1/3,
+    ):
+        
+        self.timestep_ratios = {}           # The timestep ratio for each stage
+        self.timesteps_per_stage = {}       # The  detailed timesteps per stage
+        self.sigmas_per_stage = {}
+        self.start_sigmas = {}           
+        self.end_sigmas = {}
+        self.ori_start_sigmas = {}
+
+        # self.init_sigmas()
+        self.init_sigmas_for_each_stage()
+        self.sigma_min = self.sigmas[-1].item()
+        self.sigma_max = self.sigmas[0].item()
+        self.gamma = gamma
+
+    def init_sigmas(self):
+        """
+            initialize the global timesteps and sigmas
+        """
+        num_train_timesteps = self.config.num_train_timesteps
+        shift = self.config.shift
+
+        timesteps = np.linspace(1, num_train_timesteps, num_train_timesteps, dtype=np.float32)[::-1].copy()
+        timesteps = torch.from_numpy(timesteps).to(dtype=torch.float32)
+
+        sigmas = timesteps / num_train_timesteps
+        sigmas = shift * sigmas / (1 + (shift - 1) * sigmas)
+
+        self.timesteps = sigmas * num_train_timesteps
+
+        self._step_index = None
+        self._begin_index = None
+
+        self.sigmas = sigmas.to("cpu")  # to avoid too much CPU/GPU communication
+
+    def init_sigmas_for_each_stage(self):
+        """
+            Init the timesteps for each stage
+        """
+        self.init_sigmas()
+
+        stage_distance = []
+        stages = self.config.stages
+        training_steps = self.config.num_train_timesteps
+        stage_range = self.config.stage_range
+
+        # Init the start and end point of each stage
+        for i_s in range(stages):
+            # To decide the start and ends point
+            start_indice = int(stage_range[i_s] * training_steps)
+            start_indice = max(start_indice, 0)
+            end_indice = int(stage_range[i_s+1] * training_steps)
+            end_indice = min(end_indice, training_steps)
+            start_sigma = self.sigmas[start_indice].item()
+            end_sigma = self.sigmas[end_indice].item() if end_indice < training_steps else 0.0
+            self.ori_start_sigmas[i_s] = start_sigma
+
+            if i_s != 0:
+                ori_sigma = 1 - start_sigma
+                gamma = self.config.gamma
+                corrected_sigma = (1 / (math.sqrt(1 + (1 / gamma)) * (1 - ori_sigma) + ori_sigma)) * ori_sigma
+                # corrected_sigma = 1 / (2 - ori_sigma) * ori_sigma
+                start_sigma = 1 - corrected_sigma
+
+            stage_distance.append(start_sigma - end_sigma)
+            self.start_sigmas[i_s] = start_sigma
+            self.end_sigmas[i_s] = end_sigma
+
+        # Determine the ratio of each stage according to flow length
+        tot_distance = sum(stage_distance)
+        for i_s in range(stages):
+            if i_s == 0:
+                start_ratio = 0.0
+            else:
+                start_ratio = sum(stage_distance[:i_s]) / tot_distance
+            if i_s == stages - 1:
+                end_ratio = 1.0
+            else:
+                end_ratio = sum(stage_distance[:i_s+1]) / tot_distance
+
+            self.timestep_ratios[i_s] = (start_ratio, end_ratio)
+
+        # Determine the timesteps and sigmas for each stage
+        for i_s in range(stages):
+            timestep_ratio = self.timestep_ratios[i_s]
+            timestep_max = self.timesteps[int(timestep_ratio[0] * training_steps)]
+            timestep_min = self.timesteps[min(int(timestep_ratio[1] * training_steps), training_steps - 1)]
+            timesteps = np.linspace(
+                timestep_max, timestep_min, training_steps + 1,
+            )
+            self.timesteps_per_stage[i_s] = timesteps[:-1] if isinstance(timesteps, torch.Tensor) else torch.from_numpy(timesteps[:-1])
+            stage_sigmas = np.linspace(
+                1, 0, training_steps + 1,
+            )
+            self.sigmas_per_stage[i_s] = torch.from_numpy(stage_sigmas[:-1])
+
+    @property
+    def step_index(self):
+        """
+        The index counter for current timestep. It will increase 1 after each scheduler step.
+        """
+        return self._step_index
+
+    @property
+    def begin_index(self):
+        """
+        The index for the first timestep. It should be set from pipeline with `set_begin_index` method.
+        """
+        return self._begin_index
+
+    # Copied from diffusers.schedulers.scheduling_dpmsolver_multistep.DPMSolverMultistepScheduler.set_begin_index
+    def set_begin_index(self, begin_index: int = 0):
+        """
+        Sets the begin index for the scheduler. This function should be run from pipeline before the inference.
+
+        Args:
+            begin_index (`int`):
+                The begin index for the scheduler.
+        """
+        self._begin_index = begin_index
+
+    def _sigma_to_t(self, sigma):
+        return sigma * self.config.num_train_timesteps
+
+    def set_timesteps(self, num_inference_steps: int, stage_index: int, device: Union[str, torch.device] = None):
+        """
+            Setting the timesteps and sigmas for each stage 
+        """
+        self.num_inference_steps = num_inference_steps
+        training_steps = self.config.num_train_timesteps     
+        self.init_sigmas()
+
+        stage_timesteps = self.timesteps_per_stage[stage_index]
+        timestep_max = stage_timesteps[0].item()
+        timestep_min = stage_timesteps[-1].item()
+
+        timesteps = np.linspace(
+            timestep_max, timestep_min, num_inference_steps,
+        )
+        self.timesteps = torch.from_numpy(timesteps).to(device=device)
+
+        stage_sigmas = self.sigmas_per_stage[stage_index]
+        sigma_max = stage_sigmas[0].item()
+        sigma_min = stage_sigmas[-1].item()
+
+        ratios = np.linspace(
+            sigma_max, sigma_min, num_inference_steps
+        )
+        sigmas = torch.from_numpy(ratios).to(device=device)
+        self.sigmas = torch.cat([sigmas, torch.zeros(1, device=sigmas.device)])
+
+        self._step_index = None
+
+    def index_for_timestep(self, timestep, schedule_timesteps=None):
+        if schedule_timesteps is None:
+            schedule_timesteps = self.timesteps
+
+        indices = (schedule_timesteps == timestep).nonzero()
+
+        # The sigma index that is taken for the **very** first `step`
+        # is always the second index (or the last index if there is only 1)
+        # This way we can ensure we don't accidentally skip a sigma in
+        # case we start in the middle of the denoising schedule (e.g. for image-to-image)
+        pos = 1 if len(indices) > 1 else 0
+
+        return indices[pos].item()
+
+    def _init_step_index(self, timestep):
+        if self.begin_index is None:
+            if isinstance(timestep, torch.Tensor):
+                timestep = timestep.to(self.timesteps.device)
+            self._step_index = self.index_for_timestep(timestep)
+        else:
+            self._step_index = self._begin_index
+
+    def step(
+        self,
+        model_output: torch.FloatTensor,
+        timestep: Union[float, torch.FloatTensor],
+        sample: torch.FloatTensor,
+        generator: Optional[torch.Generator] = None,
+        return_dict: bool = True,
+    ) -> Union[FlowMatchEulerDiscreteSchedulerOutput, Tuple]:
+        """
+        Predict the sample from the previous timestep by reversing the SDE. This function propagates the diffusion
+        process from the learned model outputs (most often the predicted noise).
+
+        Args:
+            model_output (`torch.FloatTensor`):
+                The direct output from learned diffusion model.
+            timestep (`float`):
+                The current discrete timestep in the diffusion chain.
+            sample (`torch.FloatTensor`):
+                A current instance of a sample created by the diffusion process.
+            generator (`torch.Generator`, *optional*):
+                A random number generator.
+            return_dict (`bool`):
+                Whether or not to return a [`~schedulers.scheduling_euler_discrete.EulerDiscreteSchedulerOutput`] or
+                tuple.
+
+        Returns:
+            [`~schedulers.scheduling_euler_discrete.EulerDiscreteSchedulerOutput`] or `tuple`:
+                If return_dict is `True`, [`~schedulers.scheduling_euler_discrete.EulerDiscreteSchedulerOutput`] is
+                returned, otherwise a tuple is returned where the first element is the sample tensor.
+        """
+
+        if (
+            isinstance(timestep, int)
+            or isinstance(timestep, torch.IntTensor)
+            or isinstance(timestep, torch.LongTensor)
+        ):
+            raise ValueError(
+                (
+                    "Passing integer indices (e.g. from `enumerate(timesteps)`) as timesteps to"
+                    " `EulerDiscreteScheduler.step()` is not supported. Make sure to pass"
+                    " one of the `scheduler.timesteps` as a timestep."
+                ),
+            )
+
+        if self.step_index is None:
+            self._step_index = 0
+
+        # Upcast to avoid precision issues when computing prev_sample
+        sample = sample.to(torch.float32)
+
+        sigma = self.sigmas[self.step_index]
+        sigma_next = self.sigmas[self.step_index + 1]
+
+        prev_sample = sample + (sigma_next - sigma) * model_output
+
+        # Cast sample back to model compatible dtype
+        prev_sample = prev_sample.to(model_output.dtype)
+
+        # upon completion increase step index by one
+        self._step_index += 1
+
+        if not return_dict:
+            return (prev_sample,)
+
+        return FlowMatchEulerDiscreteSchedulerOutput(prev_sample=prev_sample)
+
+    def __len__(self):
+        return self.config.num_train_timesteps
+
+==================================================
+CONNECTED NOISE-100 INFERENCE
+==================================================
+import copy
+import json
+import os
+import sys
+from pathlib import Path
+
+import torch
+import torch.nn.functional as F
+from einops import rearrange
+
+
+repo_root = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(repo_root))
+
+from pyramid_dit import PyramidDiTForAudioGeneration
+
+
+NUM_INFERENCE_STEPS = int(
+    os.environ.get("BARK_DENOISE_STEPS", "8")
+)
+
+MAX_SAMPLES = int(
+    os.environ.get("BARK_MAX_SAMPLES", "1")
+)
+
+MODEL_DTYPE = "bf16"
+SAMPLE_RATIOS = [1, 1, 1]
+STAGES = [1, 2, 4]
+
+JSONL_PATH = (
+    repo_root
+    / "finetune_data/bark/debug/"
+    "bark_denoising_connected_noise100_one_sample.jsonl"
+)
+
+CHECKPOINT_PATH = (
+    repo_root
+    / "audio_checkpoints_bark_denoising_"
+    "connected_noise100_one_sample/latest.pt"
+)
+
+OUTPUT_DIR = (
+    repo_root
+    / "finetune_data/bark/"
+    f"predicted_clean_bark_latents_connected_noise100_"
+    f"{NUM_INFERENCE_STEPS}steps"
+)
+
+
+def resolve_path(value):
+    path = Path(value)
+
+    if not path.is_absolute():
+        path = repo_root / path
+
+    return path
+
+
+def load_packed_tensor(path_value):
+    path = resolve_path(path_value)
+
+    obj = torch.load(path, map_location="cpu")
+
+    if torch.is_tensor(obj):
+        packed = obj
+        mask = torch.ones_like(packed)
+        metadata = {}
+    elif isinstance(obj, dict):
+        packed = None
+
+        for key in (
+            "packed_audio",
+            "pred_packed_audio",
+            "latent",
+            "tensor",
+        ):
+            if key in obj:
+                packed = obj[key]
+                break
+
+        if packed is None:
+            raise KeyError(
+                f"Could not find packed tensor in {path}. "
+                f"Available keys: {list(obj.keys())}"
+            )
+
+        mask = obj.get(
+            "packed_audio_mask",
+            torch.ones_like(packed),
+        )
+
+        metadata = {
+            key: value
+            for key, value in obj.items()
+            if key not in {
+                "packed_audio",
+                "pred_packed_audio",
+                "packed_audio_mask",
+            }
+        }
+    else:
+        raise TypeError(
+            f"Unsupported packed object type: {type(obj)}"
+        )
+
+    if packed.ndim == 4:
+        packed = packed.unsqueeze(0)
+
+    if mask.ndim == 4:
+        mask = mask.unsqueeze(0)
+
+    return (
+        packed.float(),
+        mask.float(),
+        metadata,
+    )
+
+
+def upsample_to(x, reference):
+    """
+    Spatially upsample [B,C,T,H,W] to match reference H,W.
+    Temporal length and channel count are unchanged.
+    """
+
+    temporal_length = x.shape[2]
+
+    x_2d = rearrange(
+        x,
+        "b c t h w -> (b t) c h w",
+    )
+
+    x_2d = F.interpolate(
+        x_2d,
+        size=reference.shape[-2:],
+        mode="nearest",
+    )
+
+    return rearrange(
+        x_2d,
+        "(b t) c h w -> b c t h w",
+        t=temporal_length,
+    )
+
+
+def mse(a, b):
+    return torch.mean((a.float() - b.float()) ** 2).item()
+
+
+def masked_mse(a, b, mask):
+    error = (a.float() - b.float()) ** 2
+
+    mask = mask.float()
+
+    if mask.shape != error.shape:
+        mask = mask.expand_as(error)
+
+    return (
+        (error * mask).sum()
+        / mask.sum().clamp(min=1.0)
+    ).item()
+
+
+def rms(x):
+    return torch.sqrt(
+        torch.mean(x.float() ** 2)
+    ).item()
+
+
+def load_rows():
+    rows = []
+
+    with JSONL_PATH.open("r", encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                rows.append(json.loads(line))
+
+    # The diagnostic JSONL contains the same row three times
+    # to make one complete training batch. Predict each
+    # sample only once.
+    unique_rows = []
+    seen_ids = set()
+
+    for row in rows:
+        sample_id = row["sample_id"]
+
+        if sample_id in seen_ids:
+            continue
+
+        seen_ids.add(sample_id)
+        unique_rows.append(row)
+
+    if MAX_SAMPLES > 0:
+        unique_rows = unique_rows[:MAX_SAMPLES]
+
+    return unique_rows
+
+
+def main():
+    if NUM_INFERENCE_STEPS < 1:
+        raise ValueError(
+            "BARK_DENOISE_STEPS must be at least 1."
+        )
+
+    if not CHECKPOINT_PATH.exists():
+        raise FileNotFoundError(
+            f"Checkpoint not found: {CHECKPOINT_PATH}"
+        )
+
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    rows = load_rows()
+
+    print(f"[INFO] Unique prediction rows: {len(rows)}")
+    print(
+        f"[INFO] Connected inference steps per stage: "
+        f"{NUM_INFERENCE_STEPS}"
+    )
+    print(f"[INFO] Checkpoint: {CHECKPOINT_PATH}")
+    print(f"[INFO] Output directory: {OUTPUT_DIR}")
+
+    device = torch.device(
+        "cuda" if torch.cuda.is_available() else "cpu"
+    )
+
+    print(f"[INFO] Device: {device}")
+
+    model = PyramidDiTForAudioGeneration(
+        model_path=str(repo_root / "pyramid_flow_model"),
+        model_dtype=MODEL_DTYPE,
+        model_name="pyramid_flux",
+        use_gradient_checkpointing=False,
+        load_text_encoder=True,
+        use_video_encoder=False,
+        use_temporal_causal=True,
+        sample_ratios=SAMPLE_RATIOS,
+        stages=STAGES,
+    )
+
+    checkpoint = torch.load(
+        CHECKPOINT_PATH,
+        map_location="cpu",
+    )
+
+    model.dit.load_state_dict(checkpoint["dit"])
+
+    print(
+        f"[INFO] Loaded checkpoint step: "
+        f"{checkpoint.get('global_step')}"
+    )
+
+    model.dit.to(device)
+    model.dit.eval()
+
+    if model.text_encoder is not None:
+        model.text_encoder.to(device)
+        model.text_encoder.eval()
+
+    # One independent local Euler scheduler per stage.
+    stage_schedulers = []
+
+    for stage_index in range(len(STAGES)):
+        scheduler = copy.deepcopy(model.scheduler)
+
+        scheduler.set_timesteps(
+            num_inference_steps=NUM_INFERENCE_STEPS,
+            stage_index=stage_index,
+            device=device,
+        )
+
+        stage_schedulers.append(scheduler)
+
+    start_sigmas = model.scheduler.start_sigmas
+    end_sigmas = model.scheduler.end_sigmas
+
+    print(f"[INFO] Global start sigmas: {start_sigmas}")
+    print(f"[INFO] Global end sigmas: {end_sigmas}")
+
+    for row in rows:
+        sample_id = row["sample_id"]
+
+        noisy_full, noisy_mask, noisy_metadata = (
+            load_packed_tensor(
+                row["noisy_packed_audio_latent"]
+            )
+        )
+
+        clean_full, clean_mask, _ = load_packed_tensor(
+            row["clean_packed_audio_latent"]
+        )
+
+        noisy_full = noisy_full.to(
+            device=device,
+            dtype=model.dtype,
+        )
+
+        clean_full_device = clean_full.to(
+            device=device,
+            dtype=model.dtype,
+        )
+
+        # Pyramid order:
+        # 0 = low, 1 = medium, 2 = high.
+        noisy_pyramid = model.get_pyramid_latent(
+            noisy_full,
+            len(model.stages) - 1,
+        )
+
+        clean_pyramid = model.get_pyramid_latent(
+            clean_full_device,
+            len(model.stages) - 1,
+        )
+
+        prompt = row.get(
+            "text",
+            "Denoise the dog bark audio and recover "
+            "the clean sound.",
+        )
+
+        # Keep the known working three-group DiT interface.
+        text_batch = [prompt] * len(STAGES)
+
+        rand_idx = torch.zeros(
+            len(STAGES),
+            device=device,
+            dtype=torch.bool,
+        )
+
+        (
+            prompt_embeds,
+            prompt_attention_mask,
+            pooled_prompt_embeds,
+        ) = model.get_text_embeddings(
+            text_batch,
+            rand_idx,
+            device,
+        )
+
+        # These placeholders preserve the three-stage grouped
+        # input format used during training. Only the active
+        # stage output is used at each point.
+        stage_placeholders = [
+            latent.clone()
+            for latent in noisy_pyramid
+        ]
+
+        print()
+        print(f"[INFO] Predicting: {sample_id}")
+
+        for stage_index, latent in enumerate(noisy_pyramid):
+            print(
+                f"[DEBUG] noisy stage {stage_index}: "
+                f"shape={tuple(latent.shape)}, "
+                f"mean={latent.float().mean().item():.6f}, "
+                f"std={latent.float().std().item():.6f}"
+            )
+
+        def integrate_stage(stage_index, start_latent):
+            scheduler = stage_schedulers[stage_index]
+
+            # Reset in case more than one sample is predicted.
+            scheduler._step_index = None
+
+            current = start_latent.clone()
+
+            for step_index in range(NUM_INFERENCE_STEPS):
+                sample_list = []
+
+                for group_index in range(len(STAGES)):
+                    if group_index == stage_index:
+                        sample_list.append([current])
+                    else:
+                        sample_list.append(
+                            [stage_placeholders[group_index]]
+                        )
+
+                timestep_values = []
+
+                for group_index, group_scheduler in enumerate(
+                    stage_schedulers
+                ):
+                    if group_index == stage_index:
+                        timestep = group_scheduler.timesteps[
+                            step_index
+                        ]
+                    else:
+                        # Valid placeholder timestep. Its output
+                        # is ignored.
+                        timestep = group_scheduler.timesteps[0]
+
+                    timestep_values.append(
+                        timestep.reshape(1)
+                    )
+
+                timesteps = torch.cat(
+                    timestep_values,
+                    dim=0,
+                ).to(
+                    device=device,
+                    dtype=model.dtype,
+                )
+
+                model_outputs = model.dit(
+                    sample=sample_list,
+                    timestep_ratio=timesteps,
+                    encoder_hidden_states=prompt_embeds,
+                    encoder_attention_mask=(
+                        prompt_attention_mask
+                    ),
+                    pooled_projections=(
+                        pooled_prompt_embeds
+                    ),
+                )
+
+                if len(model_outputs) != len(STAGES):
+                    raise RuntimeError(
+                        "Unexpected DiT output count: "
+                        f"{len(model_outputs)}"
+                    )
+
+                predicted_velocity = model_outputs[

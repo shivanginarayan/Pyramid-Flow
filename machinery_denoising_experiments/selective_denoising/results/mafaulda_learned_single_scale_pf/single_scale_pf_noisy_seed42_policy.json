@@ -1,0 +1,75 @@
+{
+  "selected_policy": "fixed_noisy",
+  "cv_results": [
+    {
+      "policy": "fixed_noisy",
+      "fraction_denoised": 0.0,
+      "accuracy": 0.6111111111111112,
+      "macro_f1": 0.6062500000000001,
+      "fault_recall": 0.7222222222222222,
+      "n_fault": 18,
+      "fault_correct": 13,
+      "false_alarms": 9,
+      "n_nonfault": 18,
+      "confusion_matrix": [
+        [
+          9,
+          9
+        ],
+        [
+          5,
+          13
+        ]
+      ]
+    },
+    {
+      "policy": "fixed_denoised",
+      "fraction_denoised": 1.0,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333,
+      "fault_recall": 0.0,
+      "n_fault": 18,
+      "fault_correct": 0,
+      "false_alarms": 0,
+      "n_nonfault": 18,
+      "confusion_matrix": [
+        [
+          18,
+          0
+        ],
+        [
+          18,
+          0
+        ]
+      ]
+    },
+    {
+      "policy": "learned",
+      "fraction_denoised": 0.3333333333333333,
+      "accuracy": 0.5277777777777778,
+      "macro_f1": 0.5092221331194867,
+      "fault_recall": 0.3333333333333333,
+      "n_fault": 18,
+      "fault_correct": 6,
+      "false_alarms": 5,
+      "n_nonfault": 18,
+      "confusion_matrix": [
+        [
+          13,
+          5
+        ],
+        [
+          12,
+          6
+        ]
+      ]
+    }
+  ],
+  "validation_pairs": 36,
+  "validation_sources": 12,
+  "classifier_checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/third_dataset_mafaulda/classifiers/noisy_seed_42.pt",
+  "forest_seed": 42,
+  "denoiser_steps": 8,
+  "selection": "highest group-CV macro-F1 with fault recall within 0.02 of best fixed; ties prefer less denoising",
+  "caveat": "CV is grouped by source clip, but validation selected the existing model checkpoints; test was previously inspected"
+}

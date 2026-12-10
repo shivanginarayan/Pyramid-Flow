@@ -1,0 +1,7 @@
+{
+  "checkpoints": 15,
+  "sequences": 120,
+  "frames": 2880,
+  "max_checkpoint_metric_difference": 8.326672684688674e-17,
+  "max_iou_recompute_difference": 9.102458253806844e-08
+}

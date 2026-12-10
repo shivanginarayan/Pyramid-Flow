@@ -1,0 +1,15 @@
+detector,method,source_auc,target_auc,pauc
+cosine_1nn,average_noisy_flowse,0.556,0.5484500000000001,0.5100328947368421
+cosine_1nn,average_noisy_single_scale_pf,0.5716,0.5499,0.515
+cosine_1nn,average_noisy_three_stage_pf,0.57925,0.55565,0.5184868421052632
+cosine_1nn,flowse,0.5105,0.49920000000000003,0.49921052631578944
+cosine_1nn,noisy,0.5714,0.5652999999999999,0.5242105263157895
+cosine_1nn,single_scale_pf,0.5741,0.5385,0.5135526315789474
+cosine_1nn,three_stage_pf,0.5756,0.5297,0.5063157894736842
+diagonal_gaussian,average_noisy_flowse,0.53365,0.5408,0.5147039473684211
+diagonal_gaussian,average_noisy_single_scale_pf,0.54265,0.54865,0.5054605263157895
+diagonal_gaussian,average_noisy_three_stage_pf,0.53535,0.5470999999999999,0.4992434210526316
+diagonal_gaussian,flowse,0.5192,0.5142,0.5010526315789474
+diagonal_gaussian,noisy,0.5394,0.541,0.5067105263157895
+diagonal_gaussian,single_scale_pf,0.5428999999999999,0.5507,0.5067105263157895
+diagonal_gaussian,three_stage_pf,0.5252,0.5452,0.4980263157894737

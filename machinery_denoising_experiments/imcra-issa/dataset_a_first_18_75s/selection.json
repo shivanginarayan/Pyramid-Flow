@@ -1,0 +1,69 @@
+{
+  "source_dataset": "Jung et al., Mendeley Data v6, DOI 10.17632/ztmf3m7h5x.6",
+  "selection_status": "Our declared approximation; authors' exact start and end points are unknown",
+  "selection_rule": "First 18.75 seconds from each 60-second no-load acoustic recording",
+  "sample_rate_hz": 51200,
+  "output_format": "32-bit floating-point WAV, original Pa values without normalization",
+  "items": [
+    {
+      "source": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/imcra-issa/dataset_a_acoustic/0Nm_Normal.mat",
+      "source_sha256": "2b3ff16a9fb43fa929988484e1e390d31e1da0241c90b0d1279eb8ef29010066",
+      "source_samples": 3072000,
+      "source_duration_seconds": 60.0,
+      "source_first_timestamp_seconds": 8.495581663655046e-06,
+      "selected_start_sample_inclusive": 0,
+      "selected_end_sample_exclusive": 960000,
+      "selected_duration_seconds": 18.75,
+      "output": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/imcra-issa/dataset_a_first_18_75s/0Nm_Normal.wav",
+      "output_sha256": "be88c0fa0e65bb4077d52ed269989da32d4d1201314bb06a832cf0322befa783"
+    },
+    {
+      "source": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/imcra-issa/dataset_a_acoustic/0Nm_BPFI_03.mat",
+      "source_sha256": "d5bdb08a3ca0e4d05d670ad3dce2cda22a67beebd6548b7fe332929ae9c30f24",
+      "source_samples": 3072000,
+      "source_duration_seconds": 60.0,
+      "source_first_timestamp_seconds": 3.3228867718962586e-06,
+      "selected_start_sample_inclusive": 0,
+      "selected_end_sample_exclusive": 960000,
+      "selected_duration_seconds": 18.75,
+      "output": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/imcra-issa/dataset_a_first_18_75s/0Nm_BPFI_03.wav",
+      "output_sha256": "9e36ca94f97fedbe9e54280f51673774a24d4bf213e55a1817f17297006a84fa"
+    },
+    {
+      "source": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/imcra-issa/dataset_a_acoustic/0Nm_BPFI_10.mat",
+      "source_sha256": "15f62152a69011ceaec4f518d287b67a5f15d0198be5d65076b38618db5184a7",
+      "source_samples": 3072000,
+      "source_duration_seconds": 60.0,
+      "source_first_timestamp_seconds": 2.2777462221867915e-06,
+      "selected_start_sample_inclusive": 0,
+      "selected_end_sample_exclusive": 960000,
+      "selected_duration_seconds": 18.75,
+      "output": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/imcra-issa/dataset_a_first_18_75s/0Nm_BPFI_10.wav",
+      "output_sha256": "85d0307a4a94da05ed129d2f638e5ea3c04d973bd9c7821dd373135156309371"
+    },
+    {
+      "source": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/imcra-issa/dataset_a_acoustic/0Nm_BPFO_03.mat",
+      "source_sha256": "30c769bda061f714b01f51e2e8e7d876e4c5d311480335bb9d97876cc6eb106b",
+      "source_samples": 3072000,
+      "source_duration_seconds": 60.0,
+      "source_first_timestamp_seconds": 1.2285781825751134e-05,
+      "selected_start_sample_inclusive": 0,
+      "selected_end_sample_exclusive": 960000,
+      "selected_duration_seconds": 18.75,
+      "output": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/imcra-issa/dataset_a_first_18_75s/0Nm_BPFO_03.wav",
+      "output_sha256": "5cbf45b50948b5ca172f28cf6cdf06bd4f056bc98c5e510fe333aec7d1f7ce36"
+    },
+    {
+      "source": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/imcra-issa/dataset_a_acoustic/0Nm_BPFO_10.mat",
+      "source_sha256": "db846869053997bacd23773a8a077251183b2ebae0cc3844d1fde8cfe9f97849",
+      "source_samples": 3072000,
+      "source_duration_seconds": 60.0,
+      "source_first_timestamp_seconds": 9.082543336344955e-06,
+      "selected_start_sample_inclusive": 0,
+      "selected_end_sample_exclusive": 960000,
+      "selected_duration_seconds": 18.75,
+      "output": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/imcra-issa/dataset_a_first_18_75s/0Nm_BPFO_10.wav",
+      "output_sha256": "0317ee93d1f5df16e734d4bb89777d44a452b0ebda7d9ee5fcb75fc2dbf424cf"
+    }
+  ]
+}

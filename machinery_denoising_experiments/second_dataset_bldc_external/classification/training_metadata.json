@@ -1,0 +1,74 @@
+[
+  {
+    "seed": 7,
+    "epoch": 48,
+    "validation_macro_f1": 1.0,
+    "validation_loss": 0.009571913629770279,
+    "train_source_ids": [
+      7,
+      9,
+      10,
+      11,
+      13,
+      14,
+      29,
+      31,
+      32,
+      33
+    ],
+    "validation_source_ids": [
+      8,
+      12,
+      30,
+      34
+    ]
+  },
+  {
+    "seed": 42,
+    "epoch": 50,
+    "validation_macro_f1": 1.0,
+    "validation_loss": 0.007301616482436657,
+    "train_source_ids": [
+      7,
+      9,
+      10,
+      11,
+      13,
+      14,
+      29,
+      31,
+      32,
+      33
+    ],
+    "validation_source_ids": [
+      8,
+      12,
+      30,
+      34
+    ]
+  },
+  {
+    "seed": 123,
+    "epoch": 50,
+    "validation_macro_f1": 1.0,
+    "validation_loss": 0.007614738307893276,
+    "train_source_ids": [
+      7,
+      9,
+      10,
+      11,
+      13,
+      14,
+      29,
+      31,
+      32,
+      33
+    ],
+    "validation_source_ids": [
+      8,
+      12,
+      30,
+      34
+    ]
+  }
+]

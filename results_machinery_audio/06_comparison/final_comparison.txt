@@ -1,0 +1,20 @@
+MACHINERY AUDIO DENOISING
+FINAL TEST COMPARISON
+
+Same 159 test samples.
+Same TorchAudio normalized log-mel evaluation frontend.
+Same normalization statistics.
+
+Notes:
+- "50-epoch CNN denoiser" is our earlier learned baseline.
+- "Paper-style autoencoder" follows the literature architecture/training protocol
+  adapted to our IDMT + DataSEC benchmark.
+- Lower denoised MSE is better.
+- Error reduction is relative reduction from the same noisy baseline.
+
+                 Method   N Noisy MSE Denoised MSE Error reduction %  Samples improved Percent improved
+   Spectral subtraction 159     2.762        2.427            12.132                82           51.572
+       Iterative Wiener 159     2.762       12.448          -350.748                23           14.465
+  50-epoch CNN denoiser 159     2.762        0.559            79.751               156           98.113
+Paper-style autoencoder 159     2.762        1.555            43.679               103           64.780
+         Pyramidal Flow 159     2.762        0.472            82.909               159          100.000

@@ -1,0 +1,29 @@
+{
+  "method": "3-step complete run then optionally restart at 8 steps",
+  "selection": "lowest validation mean calls satisfying fixed-8 broken recall and macro-F1 within 0.01",
+  "threshold": 0.9702979999999999,
+  "fallback": null,
+  "validation_sources": 54,
+  "validation_pairs": 158,
+  "fixed_8_validation": {
+    "accuracy": 0.879746835443038,
+    "macro_f1": 0.8771963452814516,
+    "broken_recall": 0.8947368421052632,
+    "mean_steps": 8.0,
+    "rerun_fraction": 0.0,
+    "mean_mse": 0.42220417044679576,
+    "estimated_model_ms": 208.6680945969788
+  },
+  "selected_validation": {
+    "accuracy": 0.8860759493670886,
+    "macro_f1": 0.8840869577711682,
+    "broken_recall": 0.8947368421052632,
+    "mean_steps": 4.215189873417722,
+    "rerun_fraction": 0.1518987341772152,
+    "mean_mse": 0.38805858092971995,
+    "estimated_model_ms": 111.05212001601541,
+    "threshold": 0.9702979999999999,
+    "feasible": true
+  },
+  "caveat": "IDMT test set was already inspected during earlier method development; exploratory only"
+}

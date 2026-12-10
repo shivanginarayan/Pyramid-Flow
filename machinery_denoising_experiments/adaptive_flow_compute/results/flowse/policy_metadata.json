@@ -1,0 +1,30 @@
+{
+  "model": "flowse",
+  "budgets": [
+    1,
+    2,
+    3,
+    4,
+    8,
+    12,
+    24
+  ],
+  "tolerance": 0.05,
+  "neighbors": 7,
+  "features": "noisy normalized log-Mel only",
+  "validation_pairs": 158,
+  "test_pairs": 159,
+  "validation_target_budgets": {
+    "2": 119,
+    "1": 14,
+    "3": 21,
+    "8": 4
+  },
+  "test_selected_budgets": {
+    "2": 148,
+    "3": 7,
+    "1": 4
+  },
+  "checkpoint": "existing trained model; no retraining",
+  "test_oracle": "retrospective bound only; never used for budget choice"
+}

@@ -1,0 +1,7 @@
+detector,metric,difference,ci_low,ci_high,bootstrap_draws,n_sources,seed
+clean_normal_1nn,accuracy,0.0,0.0,0.0,2000,55,42
+clean_normal_1nn,broken_recall,0.0,0.0,0.0,2000,55,42
+guide_clean,accuracy,0.018867924528301883,-0.006329113924050558,0.045461972667855045,2000,55,42
+guide_clean,broken_recall,0.05263157894736836,0.0,0.10526315789473684,2000,55,42
+unseen_noisy_cnn,accuracy,0.0,0.0,0.0,2000,55,42
+unseen_noisy_cnn,broken_recall,0.0,0.0,0.0,2000,55,42

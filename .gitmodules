@@ -1,0 +1,19 @@
+[submodule "machinery_denoising_experiments/annomaly_detection_fischer/FISHER"]
+	path = machinery_denoising_experiments/annomaly_detection_fischer/FISHER
+	url = https://github.com/jianganbai/FISHER.git
+
+[submodule "machinery_denoising_experiments/annomaly_detection_local_density/anomaly-score-normalization"]
+	path = machinery_denoising_experiments/annomaly_detection_local_density/anomaly-score-normalization
+	url = https://github.com/merlresearch/anomaly-score-normalization.git
+
+[submodule "machinery_denoising_experiments/single_scale_flow_comparison/flowse/official"]
+	path = machinery_denoising_experiments/single_scale_flow_comparison/flowse/official
+	url = https://github.com/Honee-W/FlowSE.git
+
+[submodule "machinery_denoising_experiments/annomaly_detection_unsupervised/AEGAN-AD"]
+	path = machinery_denoising_experiments/annomaly_detection_unsupervised/AEGAN-AD
+	url = https://github.com/jianganbai/AEGAN-AD.git
+
+[submodule "machinery_denoising_experiments/annomaly_detection_dcase_asd_toolkit/dcase-asd-toolkit"]
+	path = machinery_denoising_experiments/annomaly_detection_dcase_asd_toolkit/dcase-asd-toolkit
+	url = https://github.com/TakuyaFujimura/dcase-asd-toolkit.git

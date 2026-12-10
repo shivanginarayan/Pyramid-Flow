@@ -1,0 +1,8 @@
+{
+  "checkpoint_sha256": "76bbf712a141a4f42873622da0815d16efe2c21252e9db03d6ba59715fc8a639",
+  "manifest_sha256": "10662507692a30f5d6e730826af73762f9397e30c867ce9c5c47857f392b4880",
+  "samples": 1200,
+  "steps_per_stage": null,
+  "steps": 24,
+  "device": "NVIDIA A100 80GB PCIe"
+}

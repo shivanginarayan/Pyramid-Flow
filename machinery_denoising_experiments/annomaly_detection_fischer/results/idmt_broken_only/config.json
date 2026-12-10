@@ -1,0 +1,10 @@
+{
+  "representation": "Frozen public FISHER-tiny HuggingFace checkpoint jiangab/FISHER-tiny-0723",
+  "checkpoint_sha256": "cafbbf94ee1858decdf88f8f4a272e200f638561153d02f93f255995d47ba7c8",
+  "scoring_adapter": "Our cosine 1-NN score on FISHER embeddings; this detector is not supplied by the FISHER paper",
+  "reference": "453 normal train mixtures (good + heavy load)",
+  "calibration": "101 normal validation mixtures; 95th-percentile threshold",
+  "test": "159 test mixtures (102 normal, 57 broken)",
+  "sample_rate": 44100,
+  "limitation": "IDMT adaptation; machine/session independence and generalization are unestablished."
+}

@@ -1,0 +1,47 @@
+Exact PF normalization:
+mean = 0.8941417349158404
+std  = 2.0910261968923516
+
+Counts:
+pair manifest: 159
+mel manifest : 159
+PF results   : 159
+
+Common pair IDs: 159
+
+======================================
+MEAN BASELINE MSE
+======================================
+stored_tensor_mse            2.761666278
+torchaudio_wav_mse           2.761666278
+librosa_wav_mse              2.761666278
+pf_results_baseline_mse      2.761666250
+
+======================================
+MEAN ABSOLUTE DIFFERENCES
+======================================
+stored_vs_pf_diff            0.000000109
+torchaudio_vs_stored_diff    0.000000000
+librosa_vs_stored_diff       0.000000000
+
+======================================
+MAX ABSOLUTE DIFFERENCES
+======================================
+stored_vs_pf_diff            0.000001268
+torchaudio_vs_stored_diff    0.000000000
+librosa_vs_stored_diff       0.000000000
+
+First 10 rows:
+ pair_id  stored_tensor_mse  torchaudio_wav_mse  librosa_wav_mse  pf_results_baseline_mse  stored_vs_pf_diff  torchaudio_vs_stored_diff  librosa_vs_stored_diff
+     906           0.579405            0.579405         0.579405                 0.579405      -1.498338e-08                        0.0                     0.0
+     907           1.289925            1.289925         1.289925                 1.289925      -7.061326e-09                        0.0                     0.0
+     908           2.570796            2.570796         2.570796                 2.570796       1.239266e-07                        0.0                     0.0
+     909           0.633399            0.633399         0.633399                 0.633399      -5.938087e-08                        0.0                     0.0
+     910           1.294702            1.294702         1.294702                 1.294702       5.162380e-08                        0.0                     0.0
+     911           2.347951            2.347951         2.347951                 2.347950       5.756899e-08                        0.0                     0.0
+     912           0.706112            0.706112         0.706112                 0.706112      -6.849652e-08                        0.0                     0.0
+     913           1.525021            1.525021         1.525021                 1.525021       6.523873e-08                        0.0                     0.0
+     914           2.913766            2.913766         2.913766                 2.913766      -8.703466e-08                        0.0                     0.0
+     915           0.736387            0.736387         0.736387                 0.736387       1.538770e-08                        0.0                     0.0
+
+Saved: /Users/920002990/Pyramid-Flow/machinery_denoising_experiments/baseline_mse_audit.csv

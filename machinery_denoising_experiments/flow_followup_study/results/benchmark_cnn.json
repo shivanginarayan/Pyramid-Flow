@@ -1,0 +1,10 @@
+{
+  "method": "cnn",
+  "device": "NVIDIA A100 80GB PCIe",
+  "clips": 30,
+  "warmups": 3,
+  "mean_ms": 0.3279189348220825,
+  "median_ms": 0.3266560137271881,
+  "peak_allocated_gib": 0.028205394744873047,
+  "note": "Original precisions retained; PF memory includes frozen text encoder. Same ordered 30 clips. Loading, transfers and I/O excluded."
+}

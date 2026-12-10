@@ -1,0 +1,7 @@
+{
+  "checkpoint": "machinery_denoising_experiments/cnn_tcn_classifier/runs/clean_seed42/best.pt",
+  "checkpoint_epoch": 35,
+  "seed": 42,
+  "n": 159,
+  "note": "Same frozen classifier for all methods; mixture-level results contain repeated clean sources."
+}

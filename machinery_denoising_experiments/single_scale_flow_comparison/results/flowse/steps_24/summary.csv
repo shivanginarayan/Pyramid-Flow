@@ -1,0 +1,2 @@
+method,n,noisy_mse,denoised_mse,error_reduction_pct,samples_improved
+flowse_idmt_adapted,159,2.761666232684873,0.11607322813767307,95.7969856471458,159

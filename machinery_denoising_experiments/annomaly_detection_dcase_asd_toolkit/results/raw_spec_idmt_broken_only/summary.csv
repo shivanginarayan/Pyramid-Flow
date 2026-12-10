@@ -1,0 +1,10 @@
+modality,normal_condition,n_normal,n_broken,auroc
+clean,good,48,57,1.0
+clean,heavyload,54,57,1.0
+clean,both,102,57,1.0
+noisy,good,48,57,0.9462719298245614
+noisy,heavyload,54,57,0.958414554905783
+noisy,both,102,57,0.9527003783969729
+pf,good,48,57,1.0
+pf,heavyload,54,57,1.0
+pf,both,102,57,1.0

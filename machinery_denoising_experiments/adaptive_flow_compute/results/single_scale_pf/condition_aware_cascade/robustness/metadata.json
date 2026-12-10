@@ -1,0 +1,38 @@
+{
+  "checkpoints": {
+    "clean_router_cnn": {
+      "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/2d_cnn_classifier/runs/original_clean_seed42_job_49988/best.pt",
+      "training_input": "clean",
+      "seed": 42,
+      "epoch": 50
+    },
+    "noisy_all_711": {
+      "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/2d_cnn_classifier/runs/noisy_seed42_job_49995/best.pt",
+      "training_input": "noisy",
+      "seed": 42,
+      "epoch": 16
+    },
+    "noisy_one_seed7": {
+      "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/2d_cnn_classifier/seed_sensitivity/seed_7_job_49998/best.pt",
+      "training_input": "noisy_one_per_source",
+      "seed": 7,
+      "epoch": 42
+    },
+    "noisy_one_seed42": {
+      "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/2d_cnn_classifier/seed_sensitivity/seed_42_job_49999/best.pt",
+      "training_input": "noisy_one_per_source",
+      "seed": 42,
+      "epoch": 27
+    },
+    "noisy_one_seed123": {
+      "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/2d_cnn_classifier/seed_sensitivity/seed_123_job_49997/best.pt",
+      "training_input": "noisy_one_per_source",
+      "seed": 123,
+      "epoch": 14
+    }
+  },
+  "bootstrap_samples": 2000,
+  "bootstrap_seed": 42,
+  "bootstrap": "paired source-clip clusters, stratified by condition",
+  "limitation": "already inspected test; source clips are not independent motors or sessions"
+}

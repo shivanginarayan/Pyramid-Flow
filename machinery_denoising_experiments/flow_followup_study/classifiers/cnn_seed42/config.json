@@ -1,0 +1,16 @@
+{
+  "kind": "cnn",
+  "seed": 42,
+  "classes": [
+    "good",
+    "broken",
+    "heavyload"
+  ],
+  "train_count": 711,
+  "validation_count": 158,
+  "lr": 0.0003,
+  "batch_size": 32,
+  "epochs": 500,
+  "patience": 10,
+  "selection": "validation macro-F1 then lower cross-entropy"
+}

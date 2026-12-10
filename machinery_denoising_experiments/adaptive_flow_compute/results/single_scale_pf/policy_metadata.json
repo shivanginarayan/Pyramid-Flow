@@ -1,0 +1,30 @@
+{
+  "model": "single_scale_pf",
+  "budgets": [
+    1,
+    2,
+    3,
+    4,
+    8,
+    12,
+    24
+  ],
+  "tolerance": 0.05,
+  "neighbors": 7,
+  "features": "noisy normalized log-Mel only",
+  "validation_pairs": 158,
+  "test_pairs": 159,
+  "validation_target_budgets": {
+    "3": 75,
+    "1": 60,
+    "4": 17,
+    "8": 6
+  },
+  "test_selected_budgets": {
+    "3": 82,
+    "1": 62,
+    "4": 15
+  },
+  "checkpoint": "existing trained model; no retraining",
+  "test_oracle": "retrospective bound only; never used for budget choice"
+}

@@ -128,3 +128,64 @@ assets/*.mov
 assets/*.mkv
 assets/*.webm
 
+# Local model weights, checkpoints, and serialized training tensors
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+
+# Keep PowerPoint presentations local
+*.ppt
+*.pptx
+*.pptm
+*.pps
+*.ppsx
+*.pot
+*.potx
+
+# Downloaded datasets and generated signal/feature arrays (keep metadata)
+/datasets/
+/finetune_data/
+*.wav
+*.flac
+*.mp3
+*.ogg
+*.m4a
+*.npy
+*.npz
+*.mat
+*.h5
+*.hdf5
+*.joblib
+*.pkl
+*.pickle
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# Local caches, backup copies, and scheduler output
+*.nbc
+*.nbi
+*.out
+*.err
+*.before_*
+/backups/
+/env_backups/
+/debug_audio_forward.txt
+/scheduler.step*
+
+# Downloaded research papers and generated presentation files
+/Research papers/
+/machinery_denoising_experiments/research papers/
+/machinery_denoising_experiments/overleaf_images/source_papers/
+/machinery_denoising_experiments/ppt/
+/machinery_denoising_experiments/paper_presentation/*_version/
+/machinery_denoising_experiments/paper_presentation/previews/
+/machinery_denoising_experiments/paper_presentation/presentation_preview.pdf
+/machinery_denoising_experiments/paper_presentation/slide_overview.png
+

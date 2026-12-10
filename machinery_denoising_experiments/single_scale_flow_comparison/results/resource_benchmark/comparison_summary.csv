@@ -1,0 +1,4 @@
+model,parameters,train_epochs_completed,train_job_seconds,full_test_job_seconds,benchmark_samples,warmups,model_evaluations_per_clip,gpu,benchmark_mean_ms_per_clip,benchmark_median_ms_per_clip,peak_cuda_allocated_gib,peak_cuda_reserved_gib,denoised_logmel_mse,clean_trained_cnn_accuracy
+three_stage_pf,1972059200,10,1278,108,30,3,24,NVIDIA A100 80GB PCIe,488.72710876464845,488.6067199707031,12.923221588134766,13.193359375,0.47199953408361234,0.8176100628930818
+single_scale_pf,1972059200,10,1363,121,30,3,24,NVIDIA A100 80GB PCIe,628.2758158365885,628.284912109375,12.923069477081299,13.1875,0.41442821118629203,0.9433962264150944
+flowse,335880352,21,1360,77,30,3,24,NVIDIA A100 80GB PCIe,396.5820271809896,396.57574462890625,1.289168357849121,1.310546875,0.11607322813767303,0.9937106918238994

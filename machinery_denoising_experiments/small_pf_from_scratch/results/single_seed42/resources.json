@@ -1,0 +1,10 @@
+{
+  "device": "NVIDIA A100 80GB PCIe",
+  "timed_clips": 30,
+  "warmup_clips": 3,
+  "mean_ms": 236.61458892822264,
+  "peak_allocated_gib": 10.118927478790283,
+  "transformer_parameters": 162271296,
+  "precision": "float32 weights, bfloat16 autocast",
+  "measurement": "resident GPU input to output; excludes loading and file I/O"
+}

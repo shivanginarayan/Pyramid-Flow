@@ -1,0 +1,505 @@
+========== ORIGINAL VIDEO PF TRAINING ==========
+   224	        for key in checkpoint:
+   225	            if key.startswith('vae') or key.startswith('text_encoder'):
+   226	                continue
+   227	            if key.startswith('dit'):
+   228	                new_key = key.split('.')
+   229	                new_key = '.'.join(new_key[1:])
+   230	                dit_checkpoint[new_key] = checkpoint[key]
+   231	            else:
+   232	                dit_checkpoint[key] = checkpoint[key]
+   233	
+   234	        load_result = self.dit.load_state_dict(dit_checkpoint, strict=True)
+   235	        print(f"Load checkpoint from {checkpoint_path}, load result: {load_result}")
+   236	
+   237	    def load_vae_checkpoint(self, vae_checkpoint_path, model_key='model'):
+   238	        checkpoint = torch.load(vae_checkpoint_path, map_location='cpu')
+   239	        checkpoint = checkpoint[model_key]
+   240	        loaded_checkpoint = OrderedDict()
+   241	        
+   242	        for key in checkpoint.keys():
+   243	            if key.startswith('vae.'):
+   244	                new_key = key.split('.')
+   245	                new_key = '.'.join(new_key[1:])
+   246	                loaded_checkpoint[new_key] = checkpoint[key]
+   247	
+   248	        load_result = self.vae.load_state_dict(loaded_checkpoint)
+   249	        print(f"Load the VAE from {vae_checkpoint_path}, load result: {load_result}")
+   250	
+   251	    @torch.no_grad()
+   252	    def add_pyramid_noise(
+   253	        self, 
+   254	        latents_list,
+   255	        sample_ratios=[1, 1, 1],
+   256	    ):
+   257	        """
+   258	        add the noise for each pyramidal stage
+   259	            noting that, this method is a general strategy for pyramid-flow, it 
+   260	            can be used for both image and video training.
+   261	            You can also use this method to train pyramid-flow with full-sequence 
+   262	            diffusion in video generation (without using temporal pyramid and autoregressive modeling)
+   263	
+   264	        Params:
+   265	            latent_list: [low_res, mid_res, high_res] The vae latents of all stages
+   266	            sample_ratios: The proportion of each stage in the training batch
+   267	        """
+   268	        noise = torch.randn_like(latents_list[-1])
+   269	        device = noise.device
+   270	        dtype = latents_list[-1].dtype
+   271	        t = noise.shape[2]
+   272	
+   273	        stages = len(self.stages)
+   274	        tot_samples = noise.shape[0]
+   275	        assert tot_samples % (int(sum(sample_ratios))) == 0
+   276	        assert stages == len(sample_ratios)
+   277	        
+   278	        height, width = noise.shape[-2], noise.shape[-1]
+   279	        noise_list = [noise]
+   280	        cur_noise = noise
+   281	        for i_s in range(stages-1):
+   282	            height //= 2;width //= 2
+   283	            cur_noise = rearrange(cur_noise, 'b c t h w -> (b t) c h w')
+   284	            cur_noise = F.interpolate(cur_noise, size=(height, width), mode='bilinear') * 2
+   285	            cur_noise = rearrange(cur_noise, '(b t) c h w -> b c t h w', t=t)
+   286	            noise_list.append(cur_noise)
+   287	
+   288	        noise_list = list(reversed(noise_list))   # make sure from low res to high res
+   289	        
+   290	        # To calculate the padding batchsize and column size
+   291	        batch_size = tot_samples // int(sum(sample_ratios))
+   292	        column_size = int(sum(sample_ratios))
+   293	        
+   294	        column_to_stage = {}
+   295	        i_sum = 0
+   296	        for i_s, column_num in enumerate(sample_ratios):
+   297	            for index in range(i_sum, i_sum + column_num):
+   298	                column_to_stage[index] = i_s
+   299	            i_sum += column_num
+   300	
+   301	        noisy_latents_list = []
+   302	        ratios_list = []
+   303	        targets_list = []
+   304	        timesteps_list = []
+   305	        training_steps = self.scheduler.config.num_train_timesteps
+   306	
+   307	        # from low resolution to high resolution
+   308	        for index in range(column_size):
+   309	            i_s = column_to_stage[index]
+   310	            clean_latent = latents_list[i_s][index::column_size]   # [bs, c, t, h, w]
+   311	            last_clean_latent = None if i_s == 0 else latents_list[i_s-1][index::column_size]
+   312	            start_sigma = self.scheduler.start_sigmas[i_s]
+   313	            end_sigma = self.scheduler.end_sigmas[i_s]
+   314	            
+   315	            if i_s == 0:
+   316	                start_point = noise_list[i_s][index::column_size]
+   317	            else:
+   318	                # Get the upsampled latent
+   319	                last_clean_latent = rearrange(last_clean_latent, 'b c t h w -> (b t) c h w')
+   320	                last_clean_latent = F.interpolate(last_clean_latent, size=(last_clean_latent.shape[-2] * 2, last_clean_latent.shape[-1] * 2), mode='nearest')
+   321	                last_clean_latent = rearrange(last_clean_latent, '(b t) c h w -> b c t h w', t=t)
+   322	                start_point = start_sigma * noise_list[i_s][index::column_size] + (1 - start_sigma) * last_clean_latent
+   323	            
+   324	            if i_s == stages - 1:
+   325	                end_point = clean_latent
+   326	            else:
+   327	                end_point = end_sigma * noise_list[i_s][index::column_size] + (1 - end_sigma) * clean_latent
+   328	
+   329	            # To sample a timestep
+   330	            u = compute_density_for_timestep_sampling(
+   331	                weighting_scheme='random',
+   332	                batch_size=batch_size,
+   333	                logit_mean=0.0,
+   334	                logit_std=1.0,
+   335	                mode_scale=1.29,
+   336	            )
+   337	
+   338	            indices = (u * training_steps).long()   # Totally 1000 training steps per stage
+   339	            indices = indices.clamp(0, training_steps-1)
+   340	            timesteps = self.scheduler.timesteps_per_stage[i_s][indices].to(device=device)
+   341	            ratios = self.scheduler.sigmas_per_stage[i_s][indices].to(device=device)
+   342	
+   343	            while len(ratios.shape) < start_point.ndim:
+   344	                ratios = ratios.unsqueeze(-1)
+   345	
+   346	            # interpolate the latent
+   347	            noisy_latents = ratios * start_point + (1 - ratios) * end_point
+   348	
+   349	            last_cond_noisy_sigma = torch.rand(size=(batch_size,), device=device) * self.corrupt_ratio
+   350	
+   351	            # [stage1_latent, stage2_latent, ..., stagen_latent], which will be concat after patching
+   352	            noisy_latents_list.append([noisy_latents.to(dtype)])
+   353	            ratios_list.append(ratios.to(dtype))
+   354	            timesteps_list.append(timesteps.to(dtype))
+   355	            targets_list.append(start_point - end_point)     # The standard rectified flow matching objective
+   356	
+   357	        return noisy_latents_list, ratios_list, timesteps_list, targets_list
+   358	
+   359	    def sample_stage_length(self, num_stages, max_units=None):
+   360	        max_units_in_training = 1 + ((self.max_temporal_length - 1) // self.frame_per_unit)
+   361	        cur_rank = get_rank()
+   362	
+   363	        self.accumulate_steps = self.accumulate_steps + 1
+   364	        total_turns =  max_units_in_training // self.video_sync_group
+   365	        update_turn = self.accumulate_steps % total_turns
+   366	
+   367	        # # uniformly sampling each position
+   368	        cur_highres_unit = max(int((cur_rank % self.video_sync_group + 1) + update_turn * self.video_sync_group), 1)
+   369	        cur_mid_res_unit = max(1 + max_units_in_training - cur_highres_unit, 1)
+   370	        cur_low_res_unit = cur_mid_res_unit
+   371	
+   372	        if max_units is not None:
+   373	            cur_highres_unit = min(cur_highres_unit, max_units)
+   374	            cur_mid_res_unit = min(cur_mid_res_unit, max_units)
+   375	            cur_low_res_unit = min(cur_low_res_unit, max_units)
+   376	
+   377	        length_list = [cur_low_res_unit, cur_mid_res_unit, cur_highres_unit]
+   378	        
+   379	        assert len(length_list) == num_stages
+   380	
+   381	        return length_list
+   382	
+   383	    @torch.no_grad()
+   384	    def add_pyramid_noise_with_temporal_pyramid(
+   385	        self, 
+   386	        latents_list,
+   387	        sample_ratios=[1, 1, 1],
+   388	    ):
+   389	        """
+   390	        add the noise for each pyramidal stage, used for AR video training with temporal pyramid
+
+========== ADAPTED AUDIO TRAINING ==========
+   224	    def get_pyramid_latent(self, x, stage_num):
+   225	        """
+   226	        Exact same spatial pyramid construction as the existing video pipeline.
+   227	        Input is already a PF-shaped latent tensor: [B, C, T, H, W]
+   228	        Output is [low_res, mid_res, high_res]
+   229	        """
+   230	        latent_list = [x]
+   231	
+   232	        temp, height, width = x.shape[-3], x.shape[-2], x.shape[-1]
+   233	        for _ in range(stage_num):
+   234	            height //= 2
+   235	            width //= 2
+   236	            x = rearrange(x, "b c t h w -> (b t) c h w")
+   237	            x = F.interpolate(x, size=(height, width), mode="bilinear")
+   238	            x = rearrange(x, "(b t) c h w -> b c t h w", t=temp)
+   239	            latent_list.append(x)
+   240	
+   241	        latent_list = list(reversed(latent_list))
+   242	        return latent_list
+   243	
+   244	    @torch.no_grad()
+   245	    def add_pyramid_noise(self, latents_list, sample_ratios=[1, 1, 1]):
+   246	        """
+   247	        Copied as closely as possible from the current video pipeline.
+   248	        This is the existing PF rectified-flow training target construction.
+   249	        """
+   250	        noise = torch.randn_like(latents_list[-1])
+   251	        device = noise.device
+   252	        dtype = latents_list[-1].dtype
+   253	        t = noise.shape[2]
+   254	
+   255	        stages = len(self.stages)
+   256	        tot_samples = noise.shape[0]
+   257	        assert tot_samples % int(sum(sample_ratios)) == 0
+   258	        assert stages == len(sample_ratios)
+   259	
+   260	        height, width = noise.shape[-2], noise.shape[-1]
+   261	        noise_list = [noise]
+   262	        cur_noise = noise
+   263	        for _ in range(stages - 1):
+   264	            height //= 2
+   265	            width //= 2
+   266	            cur_noise = rearrange(cur_noise, "b c t h w -> (b t) c h w")
+   267	            cur_noise = F.interpolate(cur_noise, size=(height, width), mode="bilinear") * 2
+   268	            cur_noise = rearrange(cur_noise, "(b t) c h w -> b c t h w", t=t)
+   269	            noise_list.append(cur_noise)
+   270	
+   271	        noise_list = list(reversed(noise_list))
+   272	
+   273	        batch_size = tot_samples // int(sum(sample_ratios))
+   274	        column_size = int(sum(sample_ratios))
+   275	
+   276	        column_to_stage = {}
+   277	        i_sum = 0
+   278	        for i_s, column_num in enumerate(sample_ratios):
+   279	            for index in range(i_sum, i_sum + column_num):
+   280	                column_to_stage[index] = i_s
+   281	            i_sum += column_num
+   282	
+   283	        noisy_latents_list = []
+   284	        ratios_list = []
+   285	        targets_list = []
+   286	        timesteps_list = []
+   287	        training_steps = self.scheduler.config.num_train_timesteps
+   288	
+   289	        for index in range(column_size):
+   290	            i_s = column_to_stage[index]
+   291	            clean_latent = latents_list[i_s][index::column_size]
+   292	            last_clean_latent = None if i_s == 0 else latents_list[i_s - 1][index::column_size]
+   293	            start_sigma = self.scheduler.start_sigmas[i_s]
+   294	            end_sigma = self.scheduler.end_sigmas[i_s]
+   295	
+   296	            if i_s == 0:
+   297	                start_point = noise_list[i_s][index::column_size]
+   298	            else:
+   299	                last_clean_latent = rearrange(last_clean_latent, "b c t h w -> (b t) c h w")
+   300	                last_clean_latent = F.interpolate(
+   301	                    last_clean_latent,
+   302	                    size=(last_clean_latent.shape[-2] * 2, last_clean_latent.shape[-1] * 2),
+   303	                    mode="nearest",
+   304	                )
+   305	                last_clean_latent = rearrange(last_clean_latent, "(b t) c h w -> b c t h w", t=t)
+   306	                start_point = start_sigma * noise_list[i_s][index::column_size] + (1 - start_sigma) * last_clean_latent
+   307	
+   308	            if i_s == stages - 1:
+   309	                end_point = clean_latent
+   310	            else:
+   311	                end_point = end_sigma * noise_list[i_s][index::column_size] + (1 - end_sigma) * clean_latent
+   312	
+   313	            u = compute_density_for_timestep_sampling(
+   314	                weighting_scheme="random",
+   315	                batch_size=batch_size,
+   316	                logit_mean=0.0,
+   317	                logit_std=1.0,
+   318	                mode_scale=1.29,
+   319	            )
+   320	
+   321	            indices = (u * training_steps).long()
+   322	            indices = indices.clamp(0, training_steps - 1)
+   323	            timesteps = self.scheduler.timesteps_per_stage[i_s][indices].to(device=device)
+   324	            ratios = self.scheduler.sigmas_per_stage[i_s][indices].to(device=device)
+   325	
+   326	            while len(ratios.shape) < start_point.ndim:
+   327	                ratios = ratios.unsqueeze(-1)
+   328	
+   329	            noisy_latents = ratios * start_point + (1 - ratios) * end_point
+   330	
+   331	            noisy_latents_list.append([noisy_latents.to(dtype)])
+   332	            ratios_list.append(ratios.to(dtype))
+   333	            timesteps_list.append(timesteps.to(dtype))
+   334	            targets_list.append(start_point - end_point)
+   335	
+   336	        return noisy_latents_list, ratios_list, timesteps_list, targets_list
+   337	
+   338	    @torch.no_grad()
+   339	    def add_pyramid_denoising_path(
+   340	        self,
+   341	        clean_latents_list,
+   342	        noisy_latents_list,
+   343	        sample_ratios=[1, 1, 1],
+   344	    ):
+   345	        """
+   346	        Connected coarse-to-fine denoising path.
+   347	
+   348	        This follows the spatial Pyramid Flow start/end
+   349	        construction, but replaces random Gaussian noise with
+   350	        the observed noisy-audio latent pyramid.
+   351	
+   352	        Stage 0:
+   353	            noisy low resolution
+   354	            -> partially cleaned low resolution
+   355	
+   356	        Later stages:
+   357	            noisy current resolution
+   358	            + upsampled clean previous resolution
+   359	            -> partially/finally cleaned current resolution
+   360	
+   361	        The final stage ends at the clean high-resolution latent.
+   362	
+   363	        The flow target keeps the original PF sign:
+   364	            target = start_point - end_point
+   365	        """
+   366	
+   367	        device = clean_latents_list[-1].device
+   368	        dtype = clean_latents_list[-1].dtype
+   369	
+   370	        stages = len(self.stages)
+   371	        tot_samples = clean_latents_list[-1].shape[0]
+   372	
+   373	        if len(clean_latents_list) != stages:
+   374	            raise ValueError(
+   375	                "Clean pyramid stage count mismatch: "
+   376	                f"expected={stages}, "
+   377	                f"got={len(clean_latents_list)}"
+   378	            )
+   379	
+   380	        if len(noisy_latents_list) != stages:
+   381	            raise ValueError(
+   382	                "Noisy pyramid stage count mismatch: "
+   383	                f"expected={stages}, "
+   384	                f"got={len(noisy_latents_list)}"
+   385	            )
+   386	
+   387	        if tot_samples % int(sum(sample_ratios)) != 0:
+   388	            raise ValueError(
+   389	                "Repeated batch size must be divisible by "
+   390	                "sum(sample_ratios): "
+   391	                f"batch={tot_samples}, "
+   392	                f"sample_ratios={sample_ratios}"
+   393	            )
+   394	
+   395	        if stages != len(sample_ratios):
+   396	            raise ValueError(
+   397	                "Stage/sample-ratio mismatch: "
+   398	                f"stages={stages}, "
+   399	                f"sample_ratios={sample_ratios}"
+   400	            )
+   401	
+   402	        batch_size = (
+   403	            tot_samples // int(sum(sample_ratios))
+   404	        )
+   405	        column_size = int(sum(sample_ratios))
+   406	
+   407	        column_to_stage = {}
+   408	        running_column = 0
+   409	
+   410	        for stage_index, column_count in enumerate(
+   411	            sample_ratios
+   412	        ):
+   413	            for column_index in range(
+   414	                running_column,
+   415	                running_column + column_count,
+   416	            ):
+   417	                column_to_stage[column_index] = stage_index
+   418	
+   419	            running_column += column_count
+   420	
+   421	        denoising_inputs_list = []
+   422	        ratios_list = []
+   423	        targets_list = []
+   424	        timesteps_list = []
+   425	
+   426	        training_steps = (
+   427	            self.scheduler.config.num_train_timesteps
+   428	        )
+   429	
+   430	        for column_index in range(column_size):
+   431	            stage_index = column_to_stage[column_index]
+   432	
+   433	            clean_latent = clean_latents_list[
+   434	                stage_index
+   435	            ][column_index::column_size]
+   436	
+   437	            noisy_latent = noisy_latents_list[
+   438	                stage_index
+   439	            ][column_index::column_size]
+   440	
+   441	            start_sigma = self.scheduler.start_sigmas[
+   442	                stage_index
+   443	            ]
+   444	            end_sigma = self.scheduler.end_sigmas[
+   445	                stage_index
+   446	            ]
+   447	
+   448	            # ----------------------------------------------
+   449	            # Construct the connected stage start.
+   450	            # ----------------------------------------------
+   451	            if stage_index == 0:
+   452	                # The complete path begins at the observed
+   453	                # noisy low-resolution audio latent.
+   454	                start_point = noisy_latent
+   455	            else:
+   456	                previous_clean_latent = clean_latents_list[
+   457	                    stage_index - 1
+   458	                ][column_index::column_size]
+   459	
+   460	                temporal_length = (
+   461	                    previous_clean_latent.shape[2]
+   462	                )
+   463	
+   464	                previous_clean_latent = rearrange(
+   465	                    previous_clean_latent,
+   466	                    "b c t h w -> (b t) c h w",
+   467	                )
+   468	
+   469	                previous_clean_latent = F.interpolate(
+   470	                    previous_clean_latent,
+   471	                    size=(
+   472	                        previous_clean_latent.shape[-2] * 2,
+   473	                        previous_clean_latent.shape[-1] * 2,
+   474	                    ),
+   475	                    mode="nearest",
+   476	                )
+   477	
+   478	                previous_clean_latent = rearrange(
+   479	                    previous_clean_latent,
+   480	                    "(b t) c h w -> b c t h w",
+   481	                    t=temporal_length,
+   482	                )
+   483	
+   484	                # Same structure as original PF:
+   485	                # current-resolution noisy information
+   486	                # plus previous-resolution clean structure.
+   487	                start_point = (
+   488	                    start_sigma * noisy_latent
+   489	                    + (1 - start_sigma)
+   490	                    * previous_clean_latent
+   491	                )
+   492	
+   493	            # ----------------------------------------------
+   494	            # Construct the connected stage endpoint.
+   495	            # ----------------------------------------------
+   496	            if stage_index == stages - 1:
+   497	                # Only the final/high-resolution stage ends
+   498	                # at the completely clean audio latent.
+   499	                end_point = clean_latent
+   500	            else:
+   501	                # Earlier stages end at partially cleaned
+   502	                # latent states.
+   503	                end_point = (
+   504	                    end_sigma * noisy_latent
+   505	                    + (1 - end_sigma) * clean_latent
+   506	                )
+   507	
+   508	            # Sample a local position inside this PF stage.
+   509	            u = compute_density_for_timestep_sampling(
+   510	                weighting_scheme="random",
+   511	                batch_size=batch_size,
+   512	                logit_mean=0.0,
+   513	                logit_std=1.0,
+   514	                mode_scale=1.29,
+   515	            )
+   516	
+   517	            indices = (
+   518	                u * training_steps
+   519	            ).long()
+   520	
+   521	            indices = indices.clamp(
+   522	                0,
+   523	                training_steps - 1,
+   524	            )
+   525	
+   526	            timesteps = self.scheduler.timesteps_per_stage[
+   527	                stage_index
+   528	            ][indices].to(device=device)
+   529	
+   530	            ratios = self.scheduler.sigmas_per_stage[
+   531	                stage_index
+   532	            ][indices].to(device=device)
+   533	
+   534	            while ratios.ndim < start_point.ndim:
+   535	                ratios = ratios.unsqueeze(-1)
+   536	
+   537	            denoising_input = (
+   538	                ratios * start_point
+   539	                + (1 - ratios) * end_point
+   540	            )
+   541	
+   542	            target = start_point - end_point
+   543	
+   544	            denoising_inputs_list.append(
+   545	                [denoising_input.to(dtype)]
+   546	            )
+   547	            ratios_list.append(ratios.to(dtype))
+   548	            timesteps_list.append(timesteps.to(dtype))
+   549	            targets_list.append(target.to(dtype))
+   550	
+   551	        return (
+   552	            denoising_inputs_list,
+   553	            ratios_list,
+   554	            timesteps_list,
+   555	            targets_list,
+   556	        )
+   557	
+   558	    @torch.no_grad()

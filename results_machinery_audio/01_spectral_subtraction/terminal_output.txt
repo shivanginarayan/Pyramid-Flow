@@ -1,0 +1,18 @@
+[01_spectral_subtraction] 20/159
+[01_spectral_subtraction] 40/159
+[01_spectral_subtraction] 60/159
+[01_spectral_subtraction] 80/159
+[01_spectral_subtraction] 100/159
+[01_spectral_subtraction] 120/159
+[01_spectral_subtraction] 140/159
+[01_spectral_subtraction] 159/159
+Method: 01_spectral_subtraction
+N: 159
+Mean noisy normalized log-mel MSE: 2.761666
+Mean denoised normalized log-mel MSE: 2.426611
+Relative MSE reduction: 12.13%
+Samples improved: 82/159
+Mean noisy waveform SNR: 0.189 dB
+Mean denoised waveform SNR: -2.092 dB
+Mean SNR improvement: -2.281 dB
+Mean runtime/sample: 0.090668 s

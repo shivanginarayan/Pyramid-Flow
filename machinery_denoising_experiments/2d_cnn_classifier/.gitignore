@@ -1,0 +1,9 @@
+__pycache__/
+runs/
+pf_predictions/
+cnn_train_*.out
+cnn_train_*.err
+cnn_pf_eval_*.out
+cnn_pf_eval_*.err
+cnn_noisy_*.out
+cnn_noisy_*.err

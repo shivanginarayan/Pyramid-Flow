@@ -1,0 +1,61 @@
+% Upload the all_figures folder to your Overleaf project root.
+% Requires graphicx and the manuscript's existing b1/b4/b5 citations.
+% Pick relevant blocks; these are not an instruction to include every original.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{all_figures/original_pyramidal_flow.pdf}
+\caption{Original PF spatial-pyramid illustration, reproduced from
+Jin et al.~\cite{b5}, Fig.~2.}
+\label{fig:original_pf}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{all_figures/adapted_pyramidal_flow.pdf}
+\caption{Our PF adaptation based on \cite{b5}. One pretrained transformer is
+shared across three spatial stages. The diagram identifies our direct-Mel
+interfaces and changes to the observed-noisy denoising path.}
+\label{fig:adapted_pf}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{all_figures/original_flowse.pdf}
+\caption{Original FlowSE architecture, reproduced from
+Wang et al.~\cite{b4}, Fig.~1.}
+\label{fig:original_flowse}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{all_figures/adapted_flowse.pdf}
+\caption{Our FlowSE adaptation based on \cite{b4}. Noisy machinery log-Mel
+spectrograms condition the Gaussian-to-clean flow. The output feeds the
+classifier directly without a vocoder.}
+\label{fig:adapted_flowse}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\columnwidth]{all_figures/original_cnn_tcn.pdf}
+\caption{Original CNN--TCN architecture, reproduced from
+Liu et al.~\cite{b1}, Fig.~4.}
+\label{fig:original_cnn_tcn}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{all_figures/adapted_cnn_tcn.pdf}
+\caption{Our CNN--TCN implementation based on \cite{b1}, with log-Mel inputs,
+three condition outputs, and documented local temporal-block choices.}
+\label{fig:adapted_cnn_tcn}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{all_figures/adapted_end_to_end.pdf}
+\caption{Our denoising and condition-classification pipeline. PF and FlowSE
+are alternative denoisers; direct noisy-input classification is a comparison.}
+\label{fig:pipeline}
+\end{figure}

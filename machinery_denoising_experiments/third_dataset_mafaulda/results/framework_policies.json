@@ -1,0 +1,68 @@
+[
+  {
+    "classifier": "clean",
+    "seed": 7,
+    "threshold": 0.0,
+    "temperature": 54.584335142080576,
+    "quantile": 0.505752682685852,
+    "calibration_sources": 12,
+    "rank": 12,
+    "fixed8_temperature": 54.585500966784565,
+    "fixed8_quantile": 0.5052675008773804
+  },
+  {
+    "classifier": "clean",
+    "seed": 42,
+    "threshold": 0.0,
+    "temperature": 54.59789378097186,
+    "quantile": 0.5160723924636841,
+    "calibration_sources": 12,
+    "rank": 12,
+    "fixed8_temperature": 54.59620471215181,
+    "fixed8_quantile": 0.5175424814224243
+  },
+  {
+    "classifier": "clean",
+    "seed": 123,
+    "threshold": 0.0,
+    "temperature": 54.52388502212206,
+    "quantile": 0.5015759468078613,
+    "calibration_sources": 12,
+    "rank": 12,
+    "fixed8_temperature": 54.58872445208792,
+    "fixed8_quantile": 0.5014994144439697
+  },
+  {
+    "classifier": "noisy",
+    "seed": 7,
+    "threshold": null,
+    "temperature": 54.56800690897561,
+    "quantile": 0.5008150935173035,
+    "calibration_sources": 12,
+    "rank": 12,
+    "fixed8_temperature": 54.56800690897561,
+    "fixed8_quantile": 0.5008150935173035
+  },
+  {
+    "classifier": "noisy",
+    "seed": 42,
+    "threshold": 0.0,
+    "temperature": 54.593520583191264,
+    "quantile": 0.5016697645187378,
+    "calibration_sources": 12,
+    "rank": 12,
+    "fixed8_temperature": 54.50777401187489,
+    "fixed8_quantile": 0.50194251537323
+  },
+  {
+    "classifier": "noisy",
+    "seed": 123,
+    "threshold": 0.0,
+    "temperature": 54.50222804340041,
+    "quantile": 0.5014432668685913,
+    "calibration_sources": 12,
+    "rank": 12,
+    "fixed8_temperature": 54.58525099892389,
+    "fixed8_quantile": 0.5014172792434692
+  }
+]

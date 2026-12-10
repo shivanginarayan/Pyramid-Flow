@@ -1,0 +1,57 @@
+epoch 001 train=1.129822 val=0.909768
+epoch 002 train=0.865578 val=0.839074
+epoch 003 train=0.796783 val=0.804892
+epoch 004 train=0.776812 val=0.788762
+epoch 005 train=0.788153 val=0.784049
+epoch 006 train=0.773098 val=0.793751
+epoch 007 train=0.727718 val=0.732780
+epoch 008 train=0.712243 val=0.755527
+epoch 009 train=0.701307 val=0.709818
+epoch 010 train=0.682186 val=0.705276
+epoch 011 train=0.673063 val=0.694188
+epoch 012 train=0.674100 val=0.702647
+epoch 013 train=0.665764 val=0.728420
+epoch 014 train=0.662339 val=0.679395
+epoch 015 train=0.656544 val=0.713588
+epoch 016 train=0.671100 val=0.695241
+epoch 017 train=0.630960 val=0.646503
+epoch 018 train=0.610859 val=0.636811
+epoch 019 train=0.596913 val=0.646145
+epoch 020 train=0.593911 val=0.648971
+epoch 021 train=0.588858 val=0.637446
+epoch 022 train=0.580594 val=0.666051
+epoch 023 train=0.583947 val=0.625716
+epoch 024 train=0.590216 val=0.657581
+epoch 025 train=0.572125 val=0.609460
+epoch 026 train=0.564666 val=0.669307
+epoch 027 train=0.567443 val=0.613072
+epoch 028 train=0.578026 val=0.603783
+epoch 029 train=0.561989 val=0.621462
+epoch 030 train=0.554318 val=0.601804
+epoch 031 train=0.545534 val=0.596283
+epoch 032 train=0.559910 val=0.646109
+epoch 033 train=0.559893 val=0.599592
+epoch 034 train=0.559172 val=0.593437
+epoch 035 train=0.542292 val=0.613822
+epoch 036 train=0.543339 val=0.591349
+epoch 037 train=0.533466 val=0.584490
+epoch 038 train=0.527377 val=0.593697
+epoch 039 train=0.540085 val=0.611830
+epoch 040 train=0.535336 val=0.585757
+epoch 041 train=0.525395 val=0.583493
+epoch 042 train=0.524256 val=0.583178
+epoch 043 train=0.527311 val=0.594711
+epoch 044 train=0.518452 val=0.579758
+epoch 045 train=0.518231 val=0.572361
+epoch 046 train=0.517409 val=0.575436
+epoch 047 train=0.518196 val=0.578047
+epoch 048 train=0.524161 val=0.568306
+epoch 049 train=0.511702 val=0.574548
+epoch 050 train=0.510736 val=0.571365
+
+TEST
+N: 159
+Noisy MSE: 2.761666
+AE MSE: 0.559209
+Relative reduction: 79.75%
+Improved: 156/159

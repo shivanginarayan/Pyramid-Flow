@@ -241,6 +241,11 @@ class PyramidFluxTransformer(ModelMixin, ConfigMixin):
             Merge the input video with different resolutions into one sequence
             Sample: From low resolution to high resolution
         """
+        print("\n[DEBUG merge_input] number of stage groups:", len(sample))
+        for i, stage_inputs in enumerate(sample):
+            for j, x in enumerate(stage_inputs):
+                print(f"[DEBUG merge_input] sample[{i}][{j}] shape before x_embedder: {tuple(x.shape)}")
+
         if isinstance(sample[0], list):
             device = sample[0][-1].device
             pad_batch_size = sample[0][-1].shape[0]
@@ -288,6 +293,7 @@ class PyramidFluxTransformer(ModelMixin, ConfigMixin):
 
             video_tokens = torch.cat(video_tokens, dim=1)
             video_tokens = self.x_embedder(video_tokens)
+            print("[DEBUG merge_input] video_tokens after x_embedder:", tuple(video_tokens.shape))
             hidden_states.append(video_tokens)
             hidden_length.append(video_tokens.shape[1])
 
@@ -400,6 +406,14 @@ class PyramidFluxTransformer(ModelMixin, ConfigMixin):
         temb = self.time_text_embed(timestep_ratio, pooled_projections)
         encoder_hidden_states = self.context_embedder(encoder_hidden_states)
         encoder_hidden_length = encoder_hidden_states.shape[1]
+
+        print("\n[DEBUG model] encoder_hidden_states shape:", tuple(encoder_hidden_states.shape))
+        print("[DEBUG model] encoder_attention_mask shape:", tuple(encoder_attention_mask.shape))
+        print("[DEBUG model] pooled_projections shape:", tuple(pooled_projections.shape))
+
+        for i, stage_inputs in enumerate(sample):
+            for j, x in enumerate(stage_inputs):
+                print(f"[DEBUG model] sample[{i}][{j}] shape: {tuple(x.shape)}, dtype={x.dtype}, device={x.device}")
 
         # Get the input sequence
         hidden_states, hidden_length, temps, heights, widths, trainable_token_list, encoder_attention_mask, attention_mask, \

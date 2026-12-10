@@ -1,0 +1,10 @@
+modality,anomaly_condition,n_normal,n_anomaly,auroc
+clean,broken,16,19,1.0
+clean,heavyload,16,20,1.0
+clean,both,16,39,1.0
+noisy,broken,16,19,1.0
+noisy,heavyload,16,20,1.0
+noisy,both,16,39,1.0
+pf,broken,16,19,1.0
+pf,heavyload,16,20,1.0
+pf,both,16,39,1.0

@@ -1,0 +1,11 @@
+method,reference,mixtures,recordings,mixture_auroc,source_auroc,reference_recordings
+clean,clean,48,16,0.21875,0.21875,6
+clean,noisy,48,16,0.140625,0.140625,6
+flowse_steps_24,clean,48,16,0.6041666666666666,0.65625,6
+flowse_steps_24,noisy,48,16,0.6128472222222222,0.640625,6
+noisy,clean,48,16,0.7586805555555556,0.828125,6
+noisy,noisy,48,16,0.49826388888888895,0.640625,6
+single_scale_pf_steps_24,clean,48,16,0.6649305555555556,0.734375,6
+single_scale_pf_steps_24,noisy,48,16,0.3125,0.265625,6
+three_stage_pf_steps_8,clean,48,16,0.65625,0.703125,6
+three_stage_pf_steps_8,noisy,48,16,0.23437499999999997,0.15625,6

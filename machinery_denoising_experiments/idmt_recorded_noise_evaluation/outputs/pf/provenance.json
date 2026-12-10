@@ -1,0 +1,8 @@
+{
+  "model": "pf",
+  "manifest_sha256": "4c2b373d685e42a5372b7b770f786d4c46ed608b8e943f289ed8ac5461935ecd",
+  "checkpoint": "/Users/920002990/Pyramid-Flow/audio_checkpoints_idmt_directmel_full/best.pt",
+  "checkpoint_sha256": "68721149c72ee0aa0cc6603b59419d07fdfdb39618490598a5fc1f7dad3b9612",
+  "model_evaluations": 24,
+  "n": 2021
+}

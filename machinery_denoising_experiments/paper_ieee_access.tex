@@ -1,0 +1,270 @@
+\documentclass{ieeeaccess}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\begin{document}
+
+% Replace these author and affiliation placeholders before submission.
+\title{Pyramidal Flow Denoising for Condition Assessment in Noisy Electric Motor Recordings}
+\author{\uppercase{Author Name}\authorrefmark{1}}
+\address[1]{Department and Institution, City, Country (e-mail: author@example.com)}
+\corresp{Corresponding author: Author Name (e-mail: author@example.com).}
+\markboth{Author Name: Pyramidal Flow Denoising for Condition Assessment}{Author Name: Pyramidal Flow Denoising for Condition Assessment}
+
+\begin{abstract}
+Workshop noise can mask machinery sounds used for condition monitoring. We adapted a pretrained Pyramidal Flow (PF) transformer to denoise three-second IDMT-ISA electric-motor clips mixed with DataSEC workshop noise at $-6$, $0$, and $+6$ dB. The dataset contained 1,028 noisy--clean pairs: 711 training, 158 validation, and 159 test pairs derived from 55 held-out clean test clips. PF was fine-tuned on normalized log-Mel spectrograms through a three-stage coarse-to-fine pyramid without an audio variational autoencoder. On the test set, mean log-Mel mean squared error fell from 2.762 to 0.472, and all 159 mixtures improved on that metric. A condition CNN trained only on distinct clean clips achieved 36.48\% accuracy on noisy inputs and 81.76\% on PF outputs. An adapted ASDKit spectrogram nearest-neighbor detector improved from 0.953 to 1.000 mixture-level AUROC and from 83.02\% to 98.74\% accuracy. The effects were not universal: CNNs trained on representative noisy clips did not benefit, and a detector using frozen FISHER embeddings performed worse after PF. Separate exploratory bearing-data and IMCRA--ISSA reproduction experiments are also reported. Conclusions are limited to the tested synthetic mixtures and source recordings.
+\end{abstract}
+
+\begin{keywords}
+Anomalous sound detection, condition monitoring, denoising, electric motors, flow matching, machinery acoustics, Pyramidal Flow.
+\end{keywords}
+\titlepgskip=-15pt
+\maketitle
+
+\section{Introduction}
+\label{sec:introduction}
+\PARstart{C}{ondition} monitoring helps identify machinery problems before they lead to equipment failure or unplanned downtime. Acoustic monitoring uses microphones to record sounds linked to operating conditions and possible faults. Nearby equipment can mask those sounds, making condition assessment harder. Denoising may help, but a signal that is closer to a clean reference need not lead to a better diagnostic decision.
+
+Classical approaches include spectral subtraction and Wiener filtering. Liu \emph{et al.} studied IMCRA--ISSA for rotating machinery \cite{b1}. Learned approaches include the denoising autoencoder of Kim and Kim \cite{b2} and the induction-motor autoencoder of Tran \emph{et al.} \cite{b3}. Flow matching offers another approach. FlowSE applied conditional flow matching to speech enhancement \cite{b4}, but speech results do not establish performance on machinery sounds. Pyramidal Flow Matching was introduced for video generation and processes representations in coarse-to-fine stages \cite{b5}.
+
+We adapted the pretrained PF transformer to normalized log-Mel spectrograms of electric-motor recordings. Clean IDMT-ISA clips \cite{b6} were mixed with independently recorded DataSEC workshop noises \cite{b7}. We first compared reconstruction with signal-processing and learned denoisers. We then tested whether denoising helped three-class condition CNNs and broken-versus-normal anomaly detectors. These tests distinguish a CNN trained on clean audio from one trained on representative noisy audio. We also report exploratory IMCRA--ISSA reproductions and a separate experiment on public bearing recordings. None of these experiments tests generalization to a new physical IDMT motor: in the selected dataset, each condition is linked to a different engine group.
+
+\section{Methods}
+\subsection{IDMT--DataSEC Dataset Construction}
+We selected 357 clean, three-second IDMT-ISA Electric Engine clips: 248 for training, 54 for validation, and 55 for testing. They represented good, broken, and heavy-load operating states. Source clips were split before noise mixing. We used DataSEC recordings of air compressors, drills, grinders, jackhammers, and saws. For each clean clip, a noise category was assigned in a repeating sequence; a recording and three-second crop within that category were then selected with a fixed seed. The same crop was mixed at target SNRs of $-6$, $0$, and $+6$ dB. Noise recording files and clean source clips were separated across splits.
+
+Mixing produced 1,071 pairs. When needed to avoid clipping, the same gain was applied to the clean target, scaled noise, and mixture, preserving the target SNR. Comparing the saved manifests shows that 43 pairs were excluded from the final PF set; every excluded pair had a recorded common gain below 0.25. The exact filtering script was not retained, so this threshold is inferred from the records. The final set had 711 training, 158 validation, and 159 test pairs. The test pairs came from 55 distinct clean clips.
+
+\subsection{Audio Representation and PF Adaptation}
+IDMT clips were mono at 44.1 kHz. We used TorchAudio to compute power Mel spectrograms with a 2,048-sample FFT, 512-sample hop, and 128 Mel bands, followed by $\log(\mathrm{mel}+10^{-6})$. A single mean and standard deviation, estimated from distinct clean training clips, normalized the log-Mel values. Each spectrogram had shape $128\times259$.
+
+We padded each spectrogram to $128\times288$ and applied factor-four pixel unshuffle, producing 16 channels of size $32\times72$. This rearranged values without removing them; a mask identified padding. PF processed coarse, middle, and fine resolutions of the same paired example through its three stages. We fine-tuned the pretrained transformer to predict the clean representation from the noisy representation using a flow-matching objective. The text condition was fixed to ``machinery audio,'' and the text encoder was not trained. No audio variational autoencoder was used.
+
+PF used the 711 training pairs and a validation-selected checkpoint. Training used 10 epochs, AdamW, learning rate $10^{-5}$, batch size 3, and bfloat16. Incomplete batches were dropped, so 156 of 158 validation pairs contributed to each epoch's checkpoint-selection loss. Inference used eight Euler steps per stage. The 159 test pairs were not used for training or checkpoint selection.
+
+\subsection{Planned Comparison with Non-Pyramidal Flow Matching}
+To assess the contribution of PF's coarse-to-fine stages, a future experiment will compare PF with a non-pyramidal flow-matching model on the same IDMT--DataSEC train, validation, and test splits. The comparison will use the same log-Mel representation and evaluation measures. The exact baseline architecture and compute budget will be specified before running the experiment; no results from this comparison are reported here.
+
+\subsection{Denoising Baselines and Reconstruction Measures}
+Four baselines were evaluated on the same 159 test pairs. Spectral subtraction and iterative Wiener filtering processed waveforms using \emph{pyroomacoustics}. Spectral subtraction used a 2,048-point FFT. The Wiener baseline used 2,048-sample frames, LPC order 20, and two iterations. These library settings are not exact reproductions of machinery-specific published algorithms.
+
+A small 2D CNN denoiser used five convolutional layers with channel sequence $1,32,64,64,32,1$, $3\times3$ kernels, and an input-to-output residual connection. It was trained on the same normalized log-Mel pairs as PF with MSE loss, Adam at $10^{-3}$, batch size 16, a 50-epoch limit, and early-stopping patience eight. Its best-validation-loss checkpoint was evaluated. A separate paper-style waveform autoencoder used one-dimensional convolutional encoder and decoder layers, paired waveform training, a 10-epoch limit, and validation-loss checkpoint selection. It was our adaptation rather than the original authors' released model.
+
+All output representations were compared with clean targets using mean squared error (MSE) in the same normalized log-Mel space. A mixture was counted as improved if its output MSE was below its noisy-input MSE. This count does not imply improved waveform SNR or improved diagnostic classification. When a waveform was needed from PF, inverse Mel conversion was combined with the noisy recording's STFT phase; PF did not predict phase.
+
+\subsection{Condition Classification}
+A separate 2D CNN classified good, broken, and heavy-load conditions. It used three convolutional blocks with 16, 32, and 64 channels, global average pooling, and a three-class head. Architecture and training settings were held constant across classifier comparisons: batch size 16, Adam at $10^{-3}$, at most 50 epochs, and patience eight. Validation macro-F1 selected the checkpoint, with validation loss breaking ties.
+
+One CNN was trained on 248 distinct clean clips and validated on 54 clean clips. Another was trained on all 711 noisy mixtures and validated on 158 noisy mixtures. A one-variant-per-source control selected one existing $-6$, $0$, or $+6$ dB training mixture per clean source, giving 248 training and 54 validation examples. This control was repeated with seeds 7, 42, and 123. Each seed changed variant selection and CNN training randomness. Every frozen CNN was evaluated on the same 159 held-out mixture IDs, using clean references, noisy inputs, and denoised outputs. Accuracy and macro-F1 were recorded.
+
+\subsection{ASDKit Anomaly Detection}
+We adapted ASDKit's \texttt{raw\_spec} recipe \cite{b8} to IDMT. Good and heavy-load clips were normal; broken clips were anomalous. The fixed spectrogram frontend and cosine one-nearest-neighbor score used no trained neural-network weights. The reference had 453 normal training mixtures from 161 distinct clean source clips. The test set had 102 normal and 57 broken mixtures. Clean, noisy, and PF-reconstructed waveforms were processed with the same feature recipe. Each input type had its own normal-reference scores and a cutoff at the 95th percentile of 101 normal validation-mixture scores. No broken or test label set a cutoff. AUROC measured ranking; accuracy measured decisions at those cutoffs. Source-level AUROC was calculated after averaging the noise-variant scores of each clean test source clip.
+
+\subsection{Additional Anomaly Analyses}
+We tested three further approaches on the same IDMT broken-versus-normal split. Local-density ratio normalization \cite{b9}, with $K=1$, was applied to ASDKit raw-spectrogram nearest-neighbor scores; this is score normalization, not a new trained detector. We also extracted frozen embeddings with a released FISHER checkpoint \cite{b10} and added our own cosine one-nearest-neighbor normal-reference detector. FISHER did not provide an IDMT anomaly-label head. Both approaches used separate normal reference and validation-calibration sets for each clean, noisy, and PF input type.
+
+Finally, we adapted the published AEGAN-AD network classes \cite{b11}. A generator and discriminator were trained for 60 epochs on 161 distinct clean normal IDMT training clips. Necessary IDMT choices included a 16-frame patch stride, batch size 64, and generic electric-engine configuration; these differ from the authors' DCASE experiment. One final-epoch network was evaluated on all three input types. We fixed two scores before testing: generator reconstruction error and discriminator-feature nearest-neighbor distance. Accuracy cutoffs came from normal validation clips only. Because the reference and training protocols differ, performance across detector families is descriptive rather than an architecture-only comparison.
+
+\subsection{Exploratory IMCRA--ISSA Analyses}
+We implemented local OSA, MCRA--OSA, and IMCRA--ISSA waveform denoisers motivated by Liu \emph{et al.} \cite{b1}. The published paper does not fully specify all transform and adaptation settings; these are documented reproductions, not author-code results. We evaluated them on the existing 159 IDMT test mixtures. PF waveform comparisons used inverse Mel and noisy phase. Waveform SNR was measured against the paired clean target, and segmental SNR used nonoverlapping 1,024-sample evaluation segments. This segment choice was ours; it is not the denoiser analysis frame.
+
+\subsection{Separate Bearing Data A Protocol}
+We also used five public 60-second acoustic bearing recordings from one test rig, here called Data A \cite{b12}. The original 51.2-kHz audio was resampled to 44.1 kHz for the PF frontend and split into nonoverlapping three-second clips. For each condition, clips 0--12 were training, clip 13 a guard, clips 14--16 validation, clip 17 a guard, and clips 18--19 test. Independently drawn white Gaussian noise was added at $-20,-15,-10,-5,0,+5,+10,+15,$ and $+20$ dB, producing 585 training, 135 validation, and 90 test pairs from 65, 15, and 10 distinct clean clips. A separate PF model was fine-tuned from the pretrained checkpoint with the IDMT PF settings; the IDMT-fine-tuned checkpoint was not reused.
+
+On the same 90 test mixtures, we evaluated an earlier local IMCRA--ISSA reproduction and two later source-informed sensitivity variants. The latter used IMCRA details from Cohen \cite{b13}, a 2,048-point Hann STFT, and a 512-sample hop. Liu \emph{et al.} reported $\alpha=5$, spectral floor $\beta=0.0001$, and an adaptive relation $\alpha=\alpha_0-\mathrm{SNR}/s$, but did not provide enough detail for our exact adaptation. We interpreted $\alpha_0=5$, assumed $s=5$ and a frame-SNR calculation, and also evaluated fixed $\alpha=5$ as a sensitivity variant. These later variants were explored after earlier test results were known. Our three-second excerpts, sample rate, white-noise realizations, and local implementation do not reproduce the published 18.75-second experiment.
+
+\section{Results}
+\subsection{IDMT Reconstruction}
+Table~\ref{tab:denoise} shows the main 159-mixture comparison. PF had the lowest mean normalized log-Mel MSE, 0.472, versus 2.762 for the noisy input. Its 82.91\% reduction was larger than the 79.75\% reduction of the 2D CNN denoiser, the strongest non-PF baseline by this measure. Every PF output improved in log-Mel MSE, while the iterative Wiener setting increased mean error.
+
+\begin{table}[t]
+\centering\small
+\caption{IDMT denoising on 159 test mixtures. Lower MSE is better. Error change is relative to noisy input.}
+\label{tab:denoise}
+\begin{tabular}{lccc}\hline
+Method & MSE & Error change & Improved \\ \hline
+Noisy input & 2.762 & -- & -- \\
+Spectral subtraction & 2.427 & $-12.13\%$ & 82/159 \\
+Iterative Wiener & 12.448 & $+350.75\%$ & 23/159 \\
+2D CNN denoiser & 0.559 & $-79.75\%$ & 156/159 \\
+Paper-style autoencoder & 1.555 & $-43.68\%$ & 103/159 \\
+\textbf{PF} & \textbf{0.472} & \textbf{$-82.91\%$} & \textbf{159/159} \\ \hline
+\end{tabular}
+\end{table}
+
+PF decreased MSE in every tested input-SNR, operating-state, and workshop-noise group. Table~\ref{tab:groups} reports the group means; these groups have different sizes.
+\begin{table}[t]
+\centering\small
+\caption{PF normalized log-Mel MSE by test subgroup.}
+\label{tab:groups}
+\begin{tabular}{lccc}\hline
+Group & $n$ & Noisy MSE & PF MSE \\ \hline
+$-6$ dB & 50 & 4.127 & 0.768 \\
+$0$ dB & 54 & 2.719 & 0.405 \\
+$+6$ dB & 55 & 1.562 & 0.269 \\ \hline
+Good & 48 & 1.553 & 0.371 \\
+Broken & 57 & 0.868 & 0.224 \\
+Heavy load & 54 & 5.835 & 0.824 \\ \hline
+Air compressor & 33 & 2.629 & 0.585 \\
+Drill & 32 & 2.646 & 0.388 \\
+Grinder & 33 & 3.438 & 0.477 \\
+Jackhammer & 29 & 2.028 & 0.405 \\
+Saw & 32 & 2.981 & 0.496 \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Clean-Trained Condition CNN}
+The distinct clean source split contained 73/86/89 good/broken/heavy-load training clips, 16/19/19 validation clips, and 16/19/20 test clips. Its total was 248/54/55 unique clips. After noise mixing and filtering, the 159 paired test examples included 48 good, 57 broken, and 54 heavy-load mixtures.
+
+Table~\ref{tab:clean_cnn} uses one frozen CNN trained only on distinct clean clips. It correctly classified 155/159 clean references, 58/159 noisy mixtures, and 130/159 PF outputs. On PF outputs the class-level correct counts were 34/48 good, 45/57 broken, and 51/54 heavy load. PF improved accuracy over noisy input but remained below the clean reference.
+\begin{table}[t]
+\centering\small
+\caption{Condition CNN trained only on 248 distinct clean source clips.}
+\label{tab:clean_cnn}
+\begin{tabular}{lcc}\hline
+Test input & Accuracy & Macro-F1 \\ \hline
+Clean reference & 97.48\% & 0.975 \\
+Noisy input & 36.48\% & 0.189 \\
+Spectral subtraction & 23.27\% & 0.239 \\
+Iterative Wiener & 33.96\% & 0.169 \\
+2D CNN denoiser & 53.46\% & 0.471 \\
+Paper-style autoencoder & 18.24\% & 0.159 \\
+\textbf{PF} & \textbf{81.76\%} & \textbf{0.812} \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Noise-Trained Condition CNNs}
+Table~\ref{tab:noisy_cnn} reports the CNN trained on all 711 noisy training pairs. Noisy input was already classified with 99.37\% accuracy; PF output was slightly lower at 98.11\%. This comparison uses the same architecture as the clean-trained experiment but a different training distribution.
+\begin{table}[t]
+\centering\small
+\caption{Condition CNN trained on all 711 noisy training mixtures.}
+\label{tab:noisy_cnn}
+\begin{tabular}{lcc}\hline
+Test input & Accuracy & Macro-F1 \\ \hline
+Clean reference & 100.00\% & 1.000 \\
+Noisy input & 99.37\% & 0.994 \\
+Spectral subtraction & 30.82\% & 0.241 \\
+Iterative Wiener & 33.96\% & 0.169 \\
+2D CNN denoiser & 94.34\% & 0.942 \\
+Paper-style autoencoder & 47.80\% & 0.433 \\
+PF & 98.11\% & 0.982 \\ \hline
+\end{tabular}
+\end{table}
+
+For the one-variant-per-source control, the seed-42 CNN used 248 noisy training and 54 noisy validation examples. Its clean/noisy/PF accuracies were 98.11\%/97.48\%/81.76\%. On PF, it correctly identified 45/48 good, 31/57 broken, and 54/54 heavy-load examples. Table~\ref{tab:seeds} gives all three seeds and the mean and sample standard deviation. Noisy-input accuracy exceeded PF-input accuracy in each run; both variant selection and training randomness changed with seed.
+\begin{table}[t]
+\centering\small
+\caption{One noisy training variant per source: accuracy on the same 159 test mixture IDs.}
+\label{tab:seeds}
+\begin{tabular}{lccc}\hline
+Seed & Clean & Noisy & PF \\ \hline
+7 & 99.37\% & 100.00\% & 97.48\% \\
+42 & 98.11\% & 97.48\% & 81.76\% \\
+123 & 99.37\% & 98.11\% & 94.34\% \\ \hline
+Mean & 98.95\% & 98.53\% & 91.19\% \\
+Sample SD (points) & 0.73 & 1.31 & 8.32 \\ \hline
+\end{tabular}
+\end{table}
+The corresponding mean macro-F1 values across seeds were 0.990 for clean, 0.985 for noisy, and 0.909 for PF. Three seeds do not support a generalization confidence interval for independent machines.
+
+\subsection{ASDKit Broken-Versus-Normal Detection}
+Table~\ref{tab:asdkit} shows the adapted ASDKit raw-spectrogram nearest-neighbor result. Good and heavy load were normal. For the 159 mixture-level tests, PF increased AUROC from 0.953 to 1.000 and cutoff-based accuracy from 83.02\% to 98.74\%. Clean-control AUROC was also 1.000, although its separately calibrated cutoff produced more false alarms. When scores were averaged across each source clip's noise variants, both noisy and PF inputs had source-level AUROC of 1.000. The mixture-level AUROC increase is therefore not evidence of a source-level ranking gain.
+\begin{table}[t]
+\centering\small
+\caption{ASDKit on 159 test mixtures: 102 normal and 57 broken.}
+\label{tab:asdkit}
+\begin{tabular}{lcccc}\hline
+Input & AUROC & Accuracy & Broken found & False alarms \\ \hline
+Clean & 1.000 & 87.42\% & 57/57 & 20/102 \\
+Noisy & 0.953 & 83.02\% & 34/57 & 4/102 \\
+PF & 1.000 & 98.74\% & 57/57 & 2/102 \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Additional Anomaly-Scoring Results}
+Table~\ref{tab:extra_asd} reports all three additional analyses. Local-density normalization slightly changed the ASDKit score; its PF accuracy of 98.11\% did not exceed the raw-score PF accuracy of 98.74\%. The adapted AEGAN-AD scores improved after PF. FISHER behaved differently: its mixture-level AUROC fell from 0.828 on noisy input to 0.355 on PF output, and only 1/57 broken PF examples crossed the calibrated cutoff. FISHER source-level AUROC similarly fell from 0.844 to 0.352. These findings show that lower reconstruction error need not help every representation.
+\begin{table*}[t]
+\centering\small
+\caption{Additional IDMT anomaly analyses on 159 test mixtures. Accuracy uses normal-validation cutoffs. Local density and FISHER use our IDMT scoring adapters; AEGAN-AD was trained and adapted for IDMT.}
+\label{tab:extra_asd}
+\begin{tabular}{llcccc}\hline
+Method or score & Input & AUROC & Accuracy & Broken found & False alarms \\ \hline
+Local-density ratio, $K=1$ & Clean & 1.000 & 67.92\% & 57/57 & 51/102 \\
+ & Noisy & 0.957 & 85.53\% & 39/57 & 5/102 \\
+ & PF & 1.000 & 98.11\% & 57/57 & 3/102 \\ \hline
+Frozen FISHER + our 1-NN & Clean & 1.000 & 58.49\% & 57/57 & 66/102 \\
+ & Noisy & 0.828 & 66.67\% & 13/57 & 9/102 \\
+ & PF & 0.355 & 62.89\% & 1/57 & 3/102 \\ \hline
+AEGAN-AD generator & Clean & 1.000 & 96.86\% & 57/57 & 5/102 \\
+ & Noisy & 0.434 & 60.38\% & 0/57 & 6/102 \\
+ & PF & 0.993 & 94.97\% & 50/57 & 1/102 \\ \hline
+AEGAN-AD discriminator 1-NN & Clean & 1.000 & 98.11\% & 57/57 & 3/102 \\
+ & Noisy & 0.848 & 74.84\% & 22/57 & 5/102 \\
+ & PF & 0.984 & 86.16\% & 37/57 & 2/102 \\ \hline
+\end{tabular}
+\end{table*}
+For local-density scores, source-level AUROC was 1.000 for both noisy and PF. For AEGAN-AD, source-level noisy/PF AUROC was 0.500/1.000 for the generator and 0.882/0.975 for the discriminator. These results are exploratory because all test source clips came from the same selected engine groups.
+
+\subsection{IMCRA--ISSA Reproductions on IDMT}
+Table~\ref{tab:idmt_imcra} evaluates local waveform implementations on the same 159 IDMT mixtures. PF waveform reconstruction had the highest mean waveform SNR and lowest log-Mel MSE in this table. Its waveform-derived MSE of 0.519 differs from the direct PF spectrogram MSE of 0.472 because inversion and noisy phase alter the signal. These results support comparisons among the tested local implementations, not superiority over Liu \emph{et al.}'s unverified original implementation.
+\begin{table*}[t]
+\centering\small
+\caption{Exploratory same-test IDMT waveform comparison. Higher SNR and lower MSE are better. OSA, MCRA--OSA, and IMCRA--ISSA are our reproductions.}
+\label{tab:idmt_imcra}
+\begin{tabular}{lccc}\hline
+Output & Waveform SNR (dB) & Segmental SNR (dB) & Log-Mel MSE \\ \hline
+Noisy input & 0.189 & 1.927 & 2.762 \\
+Spectral subtraction & -2.092 & -1.717 & 2.427 \\
+OSA reproduction & -1.019 & -0.750 & 3.087 \\
+MCRA--OSA reproduction & -0.423 & -0.283 & 10.235 \\
+IMCRA--ISSA reproduction & -0.736 & -0.454 & 4.716 \\
+PF + inverse Mel + noisy phase & 5.263 & 5.393 & 0.519 \\ \hline
+\end{tabular}
+\end{table*}
+
+\subsection{Separate Bearing Data A Results}
+The independently trained Data A PF run reduced direct log-Mel MSE from 2.908 to 0.233 on 90 test mixtures, with 88/90 improved. Table~\ref{tab:data_a} compares waveform outputs on those same mixtures. PF reconstruction had higher SNR than our adaptive IMCRA--ISSA reproduction on all 90, but higher SNR than the unprocessed noisy waveform on only 58/90. The direct PF MSE of 0.233 and reconstructed-waveform MSE of 0.237 measure different outputs. The source-informed IMCRA variants were exploratory and neither matched the published experiment's protocol.
+\begin{table*}[t]
+\centering\small
+\caption{Bearing Data A: our 90 three-second, 44.1-kHz white-noise test mixtures. These are not Liu \emph{et al.}'s published excerpts or author-code results.}
+\label{tab:data_a}
+\begin{tabular}{lccc}\hline
+Output & Waveform SNR (dB) & Segmental SNR (dB) & Log-Mel MSE \\ \hline
+Noisy input & 0.000 & -0.141 & 2.908 \\
+Earlier local IMCRA--ISSA reproduction & -1.600 & -1.571 & 3.365 \\
+Paper-informed adaptive $\alpha$, assumed $s=5$ & -0.980 & -0.802 & 4.593 \\
+Paper-informed fixed $\alpha=5$ sensitivity & -1.123 & -0.955 & 4.369 \\
+PF + inverse Mel + noisy phase & 4.383 & 4.517 & 0.237 \\ \hline
+\end{tabular}
+\end{table*}
+
+\section{Discussion}
+PF gave the lowest log-Mel reconstruction error in the main IDMT comparison and recovered information useful to a CNN trained only on clean clips. Denoising was less useful when the CNN had already seen representative noise. The anomaly analyses likewise depended on the detector: ASDKit, local-density scoring, and adapted AEGAN-AD improved after PF, while frozen FISHER embeddings with our nearest-neighbor adapter deteriorated. Thus, reconstruction error and diagnostic usefulness are related but not interchangeable.
+
+The study has important limits. The 159 IDMT test mixtures come from only 55 distinct clean source clips, so mixture-level observations are correlated. Each selected operating state is associated with a different engine group, confounding motor identity with condition. Workshop noise was externally mixed rather than recorded with the operating motor. PF's waveform scores depend on inverse Mel conversion and noisy phase. The bearing Data A test uses later portions of the same five recordings as training and differs from the published IMCRA--ISSA protocol. Independent motors and sessions, naturally noisy recordings, and more training seeds are needed to test generalization.
+
+\section{Conclusion}
+Three-stage PF fine-tuning reduced normalized log-Mel reconstruction error on the tested electric-motor mixtures and helped selected clean-trained condition and anomaly detectors. It did not improve noise-trained CNNs and harmed the tested FISHER-based detector. Denoising should therefore be evaluated with both a reconstruction metric and the downstream detector intended for use.
+
+\appendices
+\section{Earlier Pilot Protocols}
+Before the distinct-clean CNN protocol, a clean CNN was trained on repeated clean waveforms indexed by noisy mixture rows. That pilot yielded 100.00\% accuracy on clean references, 35.85\% on noisy mixtures, and 92.45\% on PF outputs. Because the same clean source was repeated in training, the distinct-clean result in Table~\ref{tab:clean_cnn} is the main comparison.
+
+An initial ASDKit pilot used 24 good test mixtures from eight held-out clean source clips as its normal reference and scored the remaining 24 good, 57 broken, and 54 heavy-load mixtures. Broken-versus-good AUROC was 0.905 for noisy and 1.000 for PF. This pilot used held-out test material to construct the reference, so it is not the main ASDKit protocol. A later good-only training-reference experiment used 219 good training mixtures and treated heavy load as an operating-state shift. Noisy/PF AUROC was 0.968/1.000 for broken versus good, 0.963/0.999 for heavy load versus good, and 0.965/1.000 for the combined shift. The final main protocol treats good and heavy load as normal and evaluates broken as anomalous.
+
+\begin{thebibliography}{00}
+\bibitem{b1} Y. Liu, Z. Xu, Y. He, P. Guo, and K. Mu, ``Acoustic fault diagnosis method for rotating machinery based on improved spectral subtraction and CNN-TCN model,'' \emph{Measurement}, vol. 256, Art. no. 118482, 2025, doi: 10.1016/j.measurement.2025.118482.
+\bibitem{b2} S.-M. Kim and Y. S. Kim, ``Enhancing Sound-Based Anomaly Detection Using Deep Denoising Autoencoder,'' \emph{IEEE Access}, vol. 12, pp. 84323--84332, 2024, doi: 10.1109/ACCESS.2024.3414435.
+\bibitem{b3} T. Tran, S. Bader, and J. Lundgren, ``Denoising Induction Motor Sounds Using an Autoencoder,'' in \emph{Proc. IEEE Sensors Applications Symposium}, 2023, pp. 1--6, doi: 10.1109/SAS58821.2023.10254150.
+\bibitem{b4} Z. Wang \emph{et al.}, ``FlowSE: Efficient and High-Quality Speech Enhancement via Flow Matching,'' in \emph{Proc. Interspeech}, 2025, pp. 4858--4862, doi: 10.21437/Interspeech.2025-1745.
+\bibitem{b5} Y. Jin \emph{et al.}, ``Pyramidal Flow Matching for Efficient Video Generative Modeling,'' in \emph{Proc. ICLR}, 2025.
+\bibitem{b6} S. Grollmisch, J. Abe{\ss}er, J. Liebetrau, and H. Lukashevich, ``IDMT-ISA-Electric-Engine Dataset,'' Zenodo, 2019, doi: 10.5281/zenodo.7551261.
+\bibitem{b7} L. Fredianelli \emph{et al.}, ``Environmental Noise Dataset for Sound Event Classification and Detection,'' \emph{Scientific Data}, vol. 12, Art. no. 1712, 2025, doi: 10.1038/s41597-025-05991-w.
+\bibitem{b8} T. Fujimura, K. Wilkinghoff, K. Imoto, and T. Toda, ``ASDKit: A Toolkit for Comprehensive Evaluation of Anomalous Sound Detection Methods,'' arXiv:2507.10264, 2025.
+\bibitem{b9} K. Wilkinghoff, H. Yang, J. Ebbers, F. G. Germain, G. Wichern, and J. Le Roux, ``Local Density-Based Anomaly Score Normalization for Domain Generalization,'' \emph{IEEE Transactions on Audio, Speech and Language Processing}, vol. 33, pp. 4642--4652, 2025, doi: 10.1109/TASLPRO.2025.3629236.
+\bibitem{b10} P. Fan \emph{et al.}, ``FISHER: A Foundation Model for Multi-Modal Industrial Signal Comprehensive Representation,'' arXiv:2507.16696, 2025.
+\bibitem{b11} A. Jiang, W.-Q. Zhang, Y. Deng, P. Fan, and J. Liu, ``Unsupervised Anomaly Detection and Localization of Machine Audio: A GAN-Based Approach,'' in \emph{Proc. IEEE ICASSP}, 2023, doi: 10.1109/ICASSP49357.2023.10096813.
+\bibitem{b12} W. Jung, S.-H. Kim, S. Yun, J. Bae, and Y.-H. Park, ``Vibration, Acoustic, Temperature, and Motor Current Dataset of Rotating Machine Under Varying Load Conditions for Fault Diagnosis,'' Mendeley Data, ver. 6, 2023, doi: 10.17632/ztmf3m7h5x.6.
+\bibitem{b13} I. Cohen, ``Noise Spectrum Estimation in Adverse Environments: Improved Minima Controlled Recursive Averaging,'' \emph{IEEE Transactions on Speech and Audio Processing}, vol. 11, no. 5, pp. 466--475, 2003, doi: 10.1109/TSA.2003.811544.
+\end{thebibliography}
+\end{document}

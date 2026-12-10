@@ -1,0 +1,33 @@
+Method: 02_iterative_wiener
+N: 159
+Mean noisy normalized log-mel MSE: 2.761666
+Mean denoised normalized log-mel MSE: 12.448152
+Relative MSE reduction: -350.75%
+Samples improved: 23/159
+Mean noisy waveform SNR: 0.189 dB
+Mean denoised waveform SNR: -0.059 dB
+Mean SNR improvement: -0.247 dB
+Mean runtime/sample: 0.765734 s
+
+By snr_db:
+         n  noisy_mse  denoised_mse  snr_gain
+snr_db                                       
+-6.0    50   4.126836     14.640483  5.937361
+ 0.0    54   2.719250     12.756172 -0.055650
+ 6.0    55   1.562248     10.152704 -6.058085
+
+By motor_state:
+              n  noisy_mse  denoised_mse  snr_gain
+motor_state                                       
+broken       57   0.867638     15.214019  0.006235
+good         48   1.553308     15.649256 -0.119921
+heavyload    54   5.835014      6.683200 -0.628349
+
+By noise_class:
+                 n  noisy_mse  denoised_mse  snr_gain
+noise_class                                          
+air compressor  33   2.629203     13.519804 -0.069365
+drill           32   2.646423     13.074226 -0.243511
+grinder         33   3.437948     10.185066 -0.055383
+jackhammer      29   2.028490     14.376223 -0.677091
+saw             32   2.980538     11.303429 -0.243344

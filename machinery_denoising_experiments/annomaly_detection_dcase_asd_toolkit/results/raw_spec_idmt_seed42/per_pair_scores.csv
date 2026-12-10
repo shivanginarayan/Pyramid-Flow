@@ -1,0 +1,478 @@
+pair_id,clean_source_path,state,snr_db_requested,noise_class,role,modality,anomaly_score
+906,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_89.wav,good,6.0,air compressor,evaluation,clean,0.01380325631883083
+907,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_89.wav,good,0.0,air compressor,evaluation,clean,0.01380325631883083
+908,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_89.wav,good,-6.0,air compressor,evaluation,clean,0.01380325631883083
+909,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_90.wav,good,6.0,drill,reference,clean,1.8250120749944284e-08
+910,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_90.wav,good,0.0,drill,reference,clean,1.8250120749944284e-08
+911,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_90.wav,good,-6.0,drill,reference,clean,1.0536712127723509e-08
+912,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_91.wav,good,6.0,grinder,evaluation,clean,0.01695367944734764
+913,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_91.wav,good,0.0,grinder,evaluation,clean,0.01695367944734764
+914,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_91.wav,good,-6.0,grinder,evaluation,clean,0.01695367944734764
+915,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_92.wav,good,6.0,jackhammer,reference,clean,1.8250120749944284e-08
+916,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_92.wav,good,0.0,jackhammer,reference,clean,1.8250120749944284e-08
+917,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_92.wav,good,-6.0,jackhammer,reference,clean,1.8250120749944284e-08
+918,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_93.wav,good,6.0,saw,reference,clean,1.0536712127723509e-08
+919,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_93.wav,good,0.0,saw,reference,clean,1.0536712127723509e-08
+920,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_93.wav,good,-6.0,saw,reference,clean,1.0536712127723509e-08
+921,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_94.wav,good,6.0,air compressor,reference,clean,1.8250120749944284e-08
+922,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_94.wav,good,0.0,air compressor,reference,clean,1.8250120749944284e-08
+923,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_94.wav,good,-6.0,air compressor,reference,clean,1.8250120749944284e-08
+924,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_95.wav,good,6.0,drill,evaluation,clean,0.010219237210604823
+925,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_95.wav,good,0.0,drill,evaluation,clean,0.010219237210604823
+926,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_95.wav,good,-6.0,drill,evaluation,clean,0.010219234006665651
+927,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_96.wav,good,6.0,grinder,reference,clean,1.0536712127723509e-08
+928,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_96.wav,good,0.0,grinder,reference,clean,1.0536712127723509e-08
+929,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_96.wav,good,-6.0,grinder,reference,clean,1.0536712127723509e-08
+930,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_97.wav,good,6.0,jackhammer,evaluation,clean,0.012389836636559633
+931,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_97.wav,good,0.0,jackhammer,evaluation,clean,0.012389836636559633
+932,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_97.wav,good,-6.0,jackhammer,evaluation,clean,0.012389836636559633
+933,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_98.wav,good,6.0,saw,reference,clean,2.1073424255447017e-08
+934,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_98.wav,good,0.0,saw,reference,clean,2.1073424255447017e-08
+935,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_98.wav,good,-6.0,saw,reference,clean,2.1073424255447017e-08
+936,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_99.wav,good,6.0,air compressor,evaluation,clean,0.01065076080564668
+937,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_99.wav,good,0.0,air compressor,evaluation,clean,0.01065076080564668
+938,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_99.wav,good,-6.0,air compressor,evaluation,clean,0.010650889576702975
+939,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_100.wav,good,6.0,drill,reference,clean,0.0
+940,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_100.wav,good,0.0,drill,reference,clean,0.0
+941,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_100.wav,good,-6.0,drill,reference,clean,0.0
+942,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_101.wav,good,6.0,grinder,reference,clean,1.0536712127723509e-08
+943,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_101.wav,good,0.0,grinder,reference,clean,1.0536712127723509e-08
+944,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_101.wav,good,-6.0,grinder,reference,clean,1.0536712127723509e-08
+945,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_102.wav,good,6.0,jackhammer,evaluation,clean,0.019458083107155272
+946,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_102.wav,good,0.0,jackhammer,evaluation,clean,0.019458083107155272
+947,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_102.wav,good,-6.0,jackhammer,evaluation,clean,0.019457635881944865
+948,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_103.wav,good,6.0,saw,evaluation,clean,0.01952575964052858
+949,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_103.wav,good,0.0,saw,evaluation,clean,0.01952575964052858
+950,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_103.wav,good,-6.0,saw,evaluation,clean,0.01952575964052858
+951,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_104.wav,good,6.0,air compressor,evaluation,clean,0.055841649934578616
+952,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_104.wav,good,0.0,air compressor,evaluation,clean,0.055841649934578616
+953,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_104.wav,good,-6.0,air compressor,evaluation,clean,0.055841649934578616
+954,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_105.wav,broken,6.0,drill,evaluation,clean,0.5797133406563109
+955,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_105.wav,broken,0.0,drill,evaluation,clean,0.5797133406563109
+956,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_105.wav,broken,-6.0,drill,evaluation,clean,0.5797133406563109
+957,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_106.wav,broken,6.0,grinder,evaluation,clean,0.5790762935998647
+958,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_106.wav,broken,0.0,grinder,evaluation,clean,0.5790762935998647
+959,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_106.wav,broken,-6.0,grinder,evaluation,clean,0.5790762935998647
+960,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_107.wav,broken,6.0,jackhammer,evaluation,clean,0.5793422308237837
+961,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_107.wav,broken,0.0,jackhammer,evaluation,clean,0.5793422308237837
+962,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_107.wav,broken,-6.0,jackhammer,evaluation,clean,0.57934225654461
+963,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_108.wav,broken,6.0,saw,evaluation,clean,0.5796222372410826
+964,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_108.wav,broken,0.0,saw,evaluation,clean,0.5796222372410826
+965,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_108.wav,broken,-6.0,saw,evaluation,clean,0.5796222372410826
+966,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_109.wav,broken,6.0,air compressor,evaluation,clean,0.5800742460692726
+967,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_109.wav,broken,0.0,air compressor,evaluation,clean,0.5800742460692726
+968,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_109.wav,broken,-6.0,air compressor,evaluation,clean,0.5800742460692726
+969,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_110.wav,broken,6.0,drill,evaluation,clean,0.5804179316952136
+970,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_110.wav,broken,0.0,drill,evaluation,clean,0.5804179316952136
+971,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_110.wav,broken,-6.0,drill,evaluation,clean,0.5804179316952136
+972,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_111.wav,broken,6.0,grinder,evaluation,clean,0.5805550101712152
+973,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_111.wav,broken,0.0,grinder,evaluation,clean,0.5805550101712152
+974,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_111.wav,broken,-6.0,grinder,evaluation,clean,0.5805550101712152
+975,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_112.wav,broken,6.0,jackhammer,evaluation,clean,0.5798772855953327
+976,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_112.wav,broken,0.0,jackhammer,evaluation,clean,0.5798772342011421
+977,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_112.wav,broken,-6.0,jackhammer,evaluation,clean,0.5798767973503386
+978,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_113.wav,broken,6.0,saw,evaluation,clean,0.5804666316326194
+979,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_113.wav,broken,0.0,saw,evaluation,clean,0.5804666316326194
+980,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_113.wav,broken,-6.0,saw,evaluation,clean,0.5804666316326194
+981,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_114.wav,broken,6.0,air compressor,evaluation,clean,0.5803594196191082
+982,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_114.wav,broken,0.0,air compressor,evaluation,clean,0.5803594196191082
+983,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_114.wav,broken,-6.0,air compressor,evaluation,clean,0.5803594196191082
+984,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_115.wav,broken,6.0,drill,evaluation,clean,0.5812877540222456
+985,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_115.wav,broken,0.0,drill,evaluation,clean,0.5812877540222456
+986,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_115.wav,broken,-6.0,drill,evaluation,clean,0.5812877540222456
+987,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_116.wav,broken,6.0,grinder,evaluation,clean,0.5810535591178645
+988,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_116.wav,broken,0.0,grinder,evaluation,clean,0.5810535591178645
+989,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_116.wav,broken,-6.0,grinder,evaluation,clean,0.5810535591178645
+990,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_117.wav,broken,6.0,jackhammer,evaluation,clean,0.5810758699034188
+991,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_117.wav,broken,0.0,jackhammer,evaluation,clean,0.5810758699034188
+992,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_117.wav,broken,-6.0,jackhammer,evaluation,clean,0.5810758699034188
+993,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_118.wav,broken,6.0,saw,evaluation,clean,0.5806391408161241
+994,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_118.wav,broken,0.0,saw,evaluation,clean,0.5806391408161241
+995,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_118.wav,broken,-6.0,saw,evaluation,clean,0.5806391408161241
+996,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_119.wav,broken,6.0,air compressor,evaluation,clean,0.5800035730613619
+997,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_119.wav,broken,0.0,air compressor,evaluation,clean,0.5800035730613619
+998,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_119.wav,broken,-6.0,air compressor,evaluation,clean,0.5800035730613619
+999,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_120.wav,broken,6.0,drill,evaluation,clean,0.5801777609595679
+1000,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_120.wav,broken,0.0,drill,evaluation,clean,0.5801777609595679
+1001,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_120.wav,broken,-6.0,drill,evaluation,clean,0.5801777609595679
+1002,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_121.wav,broken,6.0,grinder,evaluation,clean,0.580412309246407
+1003,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_121.wav,broken,0.0,grinder,evaluation,clean,0.580412309246407
+1004,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_121.wav,broken,-6.0,grinder,evaluation,clean,0.580412309246407
+1005,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_122.wav,broken,6.0,jackhammer,evaluation,clean,0.5803515371114778
+1006,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_122.wav,broken,0.0,jackhammer,evaluation,clean,0.5803515371114778
+1007,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_122.wav,broken,-6.0,jackhammer,evaluation,clean,0.5803514600831877
+1008,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_123.wav,broken,6.0,saw,evaluation,clean,0.579354936772906
+1009,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_123.wav,broken,0.0,saw,evaluation,clean,0.579354936772906
+1010,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_123.wav,broken,-6.0,saw,evaluation,clean,0.579354936772906
+1011,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_108.wav,heavyload,6.0,air compressor,evaluation,clean,0.5083697269523592
+1012,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_108.wav,heavyload,0.0,air compressor,evaluation,clean,0.5083696976406972
+1013,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_108.wav,heavyload,-6.0,air compressor,evaluation,clean,0.5083697562640195
+1014,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_109.wav,heavyload,6.0,drill,evaluation,clean,0.5074145885528764
+1015,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_109.wav,heavyload,0.0,drill,evaluation,clean,0.5074147941206893
+1017,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_110.wav,heavyload,6.0,grinder,evaluation,clean,0.5060640016947859
+1018,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_110.wav,heavyload,0.0,grinder,evaluation,clean,0.5060641489208184
+1019,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_110.wav,heavyload,-6.0,grinder,evaluation,clean,0.5060640311399959
+1020,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_111.wav,heavyload,6.0,jackhammer,evaluation,clean,0.5048221573835715
+1021,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_111.wav,heavyload,0.0,jackhammer,evaluation,clean,0.5048219212423568
+1022,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_111.wav,heavyload,-6.0,jackhammer,evaluation,clean,0.5048219802776709
+1023,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_112.wav,heavyload,6.0,saw,evaluation,clean,0.5033867694055728
+1024,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_112.wav,heavyload,0.0,saw,evaluation,clean,0.5033867398037586
+1025,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_112.wav,heavyload,-6.0,saw,evaluation,clean,0.5033866509983055
+1026,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_113.wav,heavyload,6.0,air compressor,evaluation,clean,0.5031266502685019
+1027,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_113.wav,heavyload,0.0,air compressor,evaluation,clean,0.5031266502685019
+1028,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_113.wav,heavyload,-6.0,air compressor,evaluation,clean,0.5031266502685019
+1029,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_114.wav,heavyload,6.0,drill,evaluation,clean,0.5028540693303717
+1030,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_114.wav,heavyload,0.0,drill,evaluation,clean,0.5028538322649387
+1031,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_114.wav,heavyload,-6.0,drill,evaluation,clean,0.5028540396971987
+1032,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_115.wav,heavyload,6.0,grinder,evaluation,clean,0.5024144765089373
+1033,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_115.wav,heavyload,0.0,grinder,evaluation,clean,0.5024143875316295
+1034,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_115.wav,heavyload,-6.0,grinder,evaluation,clean,0.5024144171907339
+1035,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_116.wav,heavyload,6.0,jackhammer,evaluation,clean,0.5019843837638177
+1036,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_116.wav,heavyload,0.0,jackhammer,evaluation,clean,0.5019841462876699
+1038,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_117.wav,heavyload,6.0,saw,evaluation,clean,0.5005819093539922
+1039,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_117.wav,heavyload,0.0,saw,evaluation,clean,0.5005818498186322
+1040,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_117.wav,heavyload,-6.0,saw,evaluation,clean,0.5005816712125098
+1041,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_118.wav,heavyload,6.0,air compressor,evaluation,clean,0.5071634399479816
+1042,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_118.wav,heavyload,0.0,air compressor,evaluation,clean,0.5071634399479816
+1043,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_118.wav,heavyload,-6.0,air compressor,evaluation,clean,0.5071633811852204
+1044,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_119.wav,heavyload,6.0,drill,evaluation,clean,0.5076676382171158
+1045,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_119.wav,heavyload,0.0,drill,evaluation,clean,0.5076677849780861
+1046,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_119.wav,heavyload,-6.0,drill,evaluation,clean,0.507667726273703
+1047,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_120.wav,heavyload,6.0,grinder,evaluation,clean,0.5024651316980987
+1048,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_120.wav,heavyload,0.0,grinder,evaluation,clean,0.5024651020419879
+1049,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_120.wav,heavyload,-6.0,grinder,evaluation,clean,0.5024653689469224
+1050,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_121.wav,heavyload,6.0,jackhammer,evaluation,clean,0.5023987272799978
+1051,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_121.wav,heavyload,0.0,jackhammer,evaluation,clean,0.5023986086398649
+1053,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_122.wav,heavyload,6.0,saw,evaluation,clean,0.5035793811572099
+1054,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_122.wav,heavyload,0.0,saw,evaluation,clean,0.503579351566718
+1056,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_123.wav,heavyload,6.0,air compressor,evaluation,clean,0.5030739586570505
+1057,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_123.wav,heavyload,0.0,air compressor,evaluation,clean,0.5030741067581274
+1058,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_123.wav,heavyload,-6.0,air compressor,evaluation,clean,0.5030738994166075
+1059,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_124.wav,heavyload,6.0,drill,evaluation,clean,0.5038683973185918
+1060,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_124.wav,heavyload,0.0,drill,evaluation,clean,0.503868781774181
+1061,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_124.wav,heavyload,-6.0,drill,evaluation,clean,0.5038681015833235
+1062,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_125.wav,heavyload,6.0,grinder,evaluation,clean,0.5041247345166745
+1063,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_125.wav,heavyload,0.0,grinder,evaluation,clean,0.5041246458412248
+1064,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_125.wav,heavyload,-6.0,grinder,evaluation,clean,0.5041245867242498
+1065,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_126.wav,heavyload,6.0,jackhammer,evaluation,clean,0.5064819216782799
+1068,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_127.wav,heavyload,6.0,saw,evaluation,clean,0.5078874092604637
+1069,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_127.wav,heavyload,0.0,saw,evaluation,clean,0.50788743859996
+1070,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_127.wav,heavyload,-6.0,saw,evaluation,clean,0.5078874972789476
+906,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_89.wav,good,6.0,air compressor,evaluation,noisy,0.12572428852922224
+907,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_89.wav,good,0.0,air compressor,evaluation,noisy,0.18012427030464528
+908,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_89.wav,good,-6.0,air compressor,evaluation,noisy,0.23743381832970667
+909,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_90.wav,good,6.0,drill,reference,noisy,2.9802322387695312e-08
+910,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_90.wav,good,0.0,drill,reference,noisy,1.971238338250362e-08
+911,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_90.wav,good,-6.0,drill,reference,noisy,1.8250120749944284e-08
+912,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_91.wav,good,6.0,grinder,evaluation,noisy,0.056205202185175766
+913,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_91.wav,good,0.0,grinder,evaluation,noisy,0.07190423894214382
+914,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_91.wav,good,-6.0,grinder,evaluation,noisy,0.08017746648283483
+915,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_92.wav,good,6.0,jackhammer,reference,noisy,2.1073424255447017e-08
+916,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_92.wav,good,0.0,jackhammer,reference,noisy,2.8855974571462102e-08
+917,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_92.wav,good,-6.0,jackhammer,reference,noisy,2.5809568279517847e-08
+918,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_93.wav,good,6.0,saw,reference,noisy,2.5809568279517847e-08
+919,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_93.wav,good,0.0,saw,reference,noisy,1.0536712127723509e-08
+920,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_93.wav,good,-6.0,saw,reference,noisy,1.0536712127723509e-08
+921,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_94.wav,good,6.0,air compressor,reference,noisy,2.356080457693621e-08
+922,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_94.wav,good,0.0,air compressor,reference,noisy,1.8250120749944284e-08
+923,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_94.wav,good,-6.0,air compressor,reference,noisy,2.356080457693621e-08
+924,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_95.wav,good,6.0,drill,evaluation,noisy,0.14194948270467658
+925,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_95.wav,good,0.0,drill,evaluation,noisy,0.2032054778376801
+926,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_95.wav,good,-6.0,drill,evaluation,noisy,0.23241321162899278
+927,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_96.wav,good,6.0,grinder,reference,noisy,2.9802322387695312e-08
+928,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_96.wav,good,0.0,grinder,reference,noisy,2.7877519926234643e-08
+929,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_96.wav,good,-6.0,grinder,reference,noisy,1.4901161193847656e-08
+930,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_97.wav,good,6.0,jackhammer,evaluation,noisy,0.04993761779266377
+931,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_97.wav,good,0.0,jackhammer,evaluation,noisy,0.0708239977688356
+932,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_97.wav,good,-6.0,jackhammer,evaluation,noisy,0.09007547391181318
+933,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_98.wav,good,6.0,saw,reference,noisy,2.9802322387695312e-08
+934,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_98.wav,good,0.0,saw,reference,noisy,2.5809568279517847e-08
+935,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_98.wav,good,-6.0,saw,reference,noisy,2.7877519926234643e-08
+936,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_99.wav,good,6.0,air compressor,evaluation,noisy,0.13686815000838298
+937,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_99.wav,good,0.0,air compressor,evaluation,noisy,0.21204256301643454
+938,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_99.wav,good,-6.0,air compressor,evaluation,noisy,0.3134128945601292
+939,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_100.wav,good,6.0,drill,reference,noisy,2.1073424255447017e-08
+940,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_100.wav,good,0.0,drill,reference,noisy,2.5809568279517847e-08
+941,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_100.wav,good,-6.0,drill,reference,noisy,3.161013638317052e-08
+942,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_101.wav,good,6.0,grinder,reference,noisy,2.47107803102985e-08
+943,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_101.wav,good,0.0,grinder,reference,noisy,1.8250120749944284e-08
+944,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_101.wav,good,-6.0,grinder,reference,noisy,1.4901161193847656e-08
+945,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_102.wav,good,6.0,jackhammer,evaluation,noisy,0.16346693933527334
+946,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_102.wav,good,0.0,jackhammer,evaluation,noisy,0.24424963996766963
+947,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_102.wav,good,-6.0,jackhammer,evaluation,noisy,0.3113653565165005
+948,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_103.wav,good,6.0,saw,evaluation,noisy,0.11635663412053969
+949,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_103.wav,good,0.0,saw,evaluation,noisy,0.17997993638885634
+950,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_103.wav,good,-6.0,saw,evaluation,noisy,0.2212019153650009
+951,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_104.wav,good,6.0,air compressor,evaluation,noisy,0.14851515395136444
+952,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_104.wav,good,0.0,air compressor,evaluation,noisy,0.20248210477641787
+953,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_104.wav,good,-6.0,air compressor,evaluation,noisy,0.2318061639167206
+954,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_105.wav,broken,6.0,drill,evaluation,noisy,0.38303602271332776
+955,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_105.wav,broken,0.0,drill,evaluation,noisy,0.3145230020160797
+956,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_105.wav,broken,-6.0,drill,evaluation,noisy,0.2625404241634702
+957,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_106.wav,broken,6.0,grinder,evaluation,noisy,0.33890449692310975
+958,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_106.wav,broken,0.0,grinder,evaluation,noisy,0.2382769818783584
+959,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_106.wav,broken,-6.0,grinder,evaluation,noisy,0.15321871556113018
+960,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_107.wav,broken,6.0,jackhammer,evaluation,noisy,0.3890295826725052
+961,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_107.wav,broken,0.0,jackhammer,evaluation,noisy,0.3390811936986834
+962,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_107.wav,broken,-6.0,jackhammer,evaluation,noisy,0.30606194580663604
+963,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_108.wav,broken,6.0,saw,evaluation,noisy,0.3741705184467811
+964,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_108.wav,broken,0.0,saw,evaluation,noisy,0.32489850128259057
+965,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_108.wav,broken,-6.0,saw,evaluation,noisy,0.29796074288886304
+966,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_109.wav,broken,6.0,air compressor,evaluation,noisy,0.3871344826694435
+967,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_109.wav,broken,0.0,air compressor,evaluation,noisy,0.317943746347561
+968,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_109.wav,broken,-6.0,air compressor,evaluation,noisy,0.24717227053355914
+969,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_110.wav,broken,6.0,drill,evaluation,noisy,0.3750264635285225
+970,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_110.wav,broken,0.0,drill,evaluation,noisy,0.29682778936749565
+971,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_110.wav,broken,-6.0,drill,evaluation,noisy,0.21535666534616707
+972,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_111.wav,broken,6.0,grinder,evaluation,noisy,0.3544697609945612
+973,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_111.wav,broken,0.0,grinder,evaluation,noisy,0.25167773965818646
+974,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_111.wav,broken,-6.0,grinder,evaluation,noisy,0.16395924361516304
+975,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_112.wav,broken,6.0,jackhammer,evaluation,noisy,0.3833293150953797
+976,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_112.wav,broken,0.0,jackhammer,evaluation,noisy,0.3229595689063777
+977,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_112.wav,broken,-6.0,jackhammer,evaluation,noisy,0.26736103077814344
+978,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_113.wav,broken,6.0,saw,evaluation,noisy,0.36562556975882715
+979,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_113.wav,broken,0.0,saw,evaluation,noisy,0.2871789264125603
+980,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_113.wav,broken,-6.0,saw,evaluation,noisy,0.22870476549064106
+981,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_114.wav,broken,6.0,air compressor,evaluation,noisy,0.3878540367549306
+982,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_114.wav,broken,0.0,air compressor,evaluation,noisy,0.3195922009971487
+983,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_114.wav,broken,-6.0,air compressor,evaluation,noisy,0.24923439066486694
+984,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_115.wav,broken,6.0,drill,evaluation,noisy,0.3835211636610942
+985,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_115.wav,broken,0.0,drill,evaluation,noisy,0.3078637845261279
+986,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_115.wav,broken,-6.0,drill,evaluation,noisy,0.22490706411916384
+987,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_116.wav,broken,6.0,grinder,evaluation,noisy,0.3376560720101681
+988,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_116.wav,broken,0.0,grinder,evaluation,noisy,0.23502550450877396
+989,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_116.wav,broken,-6.0,grinder,evaluation,noisy,0.14946441176050754
+990,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_117.wav,broken,6.0,jackhammer,evaluation,noisy,0.38625448468144813
+991,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_117.wav,broken,0.0,jackhammer,evaluation,noisy,0.317132892511933
+992,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_117.wav,broken,-6.0,jackhammer,evaluation,noisy,0.24360589022233167
+993,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_118.wav,broken,6.0,saw,evaluation,noisy,0.3718863605719405
+994,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_118.wav,broken,0.0,saw,evaluation,noisy,0.2987775198778729
+995,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_118.wav,broken,-6.0,saw,evaluation,noisy,0.24340173680201843
+996,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_119.wav,broken,6.0,air compressor,evaluation,noisy,0.4005561672477325
+997,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_119.wav,broken,0.0,air compressor,evaluation,noisy,0.3541552410900691
+998,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_119.wav,broken,-6.0,air compressor,evaluation,noisy,0.30736416295600144
+999,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_120.wav,broken,6.0,drill,evaluation,noisy,0.3531998230143381
+1000,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_120.wav,broken,0.0,drill,evaluation,noisy,0.2594851506979013
+1001,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_120.wav,broken,-6.0,drill,evaluation,noisy,0.18692061194541834
+1002,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_121.wav,broken,6.0,grinder,evaluation,noisy,0.33785844109349733
+1003,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_121.wav,broken,0.0,grinder,evaluation,noisy,0.23579177208560093
+1004,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_121.wav,broken,-6.0,grinder,evaluation,noisy,0.15036950024950738
+1005,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_122.wav,broken,6.0,jackhammer,evaluation,noisy,0.3843079376644718
+1006,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_122.wav,broken,0.0,jackhammer,evaluation,noisy,0.32599488898816814
+1007,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_122.wav,broken,-6.0,jackhammer,evaluation,noisy,0.28176221299632165
+1008,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_123.wav,broken,6.0,saw,evaluation,noisy,0.3715827731351928
+1009,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_123.wav,broken,0.0,saw,evaluation,noisy,0.297615495530003
+1010,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_123.wav,broken,-6.0,saw,evaluation,noisy,0.2397950116691196
+1011,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_108.wav,heavyload,6.0,air compressor,evaluation,noisy,0.49108290473111854
+1012,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_108.wav,heavyload,0.0,air compressor,evaluation,noisy,0.46017405762079844
+1013,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_108.wav,heavyload,-6.0,air compressor,evaluation,noisy,0.4343043681563825
+1014,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_109.wav,heavyload,6.0,drill,evaluation,noisy,0.40090607749678936
+1015,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_109.wav,heavyload,0.0,drill,evaluation,noisy,0.30611272187413996
+1017,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_110.wav,heavyload,6.0,grinder,evaluation,noisy,0.3680689964699233
+1018,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_110.wav,heavyload,0.0,grinder,evaluation,noisy,0.2630505482094568
+1019,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_110.wav,heavyload,-6.0,grinder,evaluation,noisy,0.18553074214468068
+1020,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_111.wav,heavyload,6.0,jackhammer,evaluation,noisy,0.39917697725272794
+1021,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_111.wav,heavyload,0.0,jackhammer,evaluation,noisy,0.2833880905691733
+1022,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_111.wav,heavyload,-6.0,jackhammer,evaluation,noisy,0.1834622683366962
+1023,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_112.wav,heavyload,6.0,saw,evaluation,noisy,0.3645044672905485
+1024,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_112.wav,heavyload,0.0,saw,evaluation,noisy,0.2867052256957148
+1025,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_112.wav,heavyload,-6.0,saw,evaluation,noisy,0.27087198800778745
+1026,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_113.wav,heavyload,6.0,air compressor,evaluation,noisy,0.42838779166663804
+1027,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_113.wav,heavyload,0.0,air compressor,evaluation,noisy,0.357478611513032
+1028,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_113.wav,heavyload,-6.0,air compressor,evaluation,noisy,0.30862692159716537
+1029,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_114.wav,heavyload,6.0,drill,evaluation,noisy,0.3570669945117318
+1030,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_114.wav,heavyload,0.0,drill,evaluation,noisy,0.3089983014658814
+1031,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_114.wav,heavyload,-6.0,drill,evaluation,noisy,0.2645043969987737
+1032,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_115.wav,heavyload,6.0,grinder,evaluation,noisy,0.35177674652941854
+1033,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_115.wav,heavyload,0.0,grinder,evaluation,noisy,0.301731231901439
+1034,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_115.wav,heavyload,-6.0,grinder,evaluation,noisy,0.2619979422548527
+1035,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_116.wav,heavyload,6.0,jackhammer,evaluation,noisy,0.3740867381899423
+1036,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_116.wav,heavyload,0.0,jackhammer,evaluation,noisy,0.3407167534222569
+1038,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_117.wav,heavyload,6.0,saw,evaluation,noisy,0.358757982065542
+1039,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_117.wav,heavyload,0.0,saw,evaluation,noisy,0.29488568368116047
+1040,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_117.wav,heavyload,-6.0,saw,evaluation,noisy,0.238713817688301
+1041,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_118.wav,heavyload,6.0,air compressor,evaluation,noisy,0.400219596993551
+1042,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_118.wav,heavyload,0.0,air compressor,evaluation,noisy,0.28011676516465817
+1043,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_118.wav,heavyload,-6.0,air compressor,evaluation,noisy,0.17904105209468232
+1044,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_119.wav,heavyload,6.0,drill,evaluation,noisy,0.42245284878292505
+1045,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_119.wav,heavyload,0.0,drill,evaluation,noisy,0.3372642466340431
+1046,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_119.wav,heavyload,-6.0,drill,evaluation,noisy,0.2565423425986988
+1047,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_120.wav,heavyload,6.0,grinder,evaluation,noisy,0.3625781731337335
+1048,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_120.wav,heavyload,0.0,grinder,evaluation,noisy,0.3069024881299966
+1049,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_120.wav,heavyload,-6.0,grinder,evaluation,noisy,0.2690632253453206
+1050,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_121.wav,heavyload,6.0,jackhammer,evaluation,noisy,0.3334496327510441
+1051,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_121.wav,heavyload,0.0,jackhammer,evaluation,noisy,0.28813372716698776
+1053,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_122.wav,heavyload,6.0,saw,evaluation,noisy,0.3916156414288439
+1054,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_122.wav,heavyload,0.0,saw,evaluation,noisy,0.32256033166734216
+1056,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_123.wav,heavyload,6.0,air compressor,evaluation,noisy,0.3981557485662467
+1057,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_123.wav,heavyload,0.0,air compressor,evaluation,noisy,0.32465105076136147
+1058,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_123.wav,heavyload,-6.0,air compressor,evaluation,noisy,0.28145213281016834
+1059,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_124.wav,heavyload,6.0,drill,evaluation,noisy,0.41102375749736997
+1060,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_124.wav,heavyload,0.0,drill,evaluation,noisy,0.31780484823282273
+1061,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_124.wav,heavyload,-6.0,drill,evaluation,noisy,0.23608547553426842
+1062,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_125.wav,heavyload,6.0,grinder,evaluation,noisy,0.3369779885500911
+1063,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_125.wav,heavyload,0.0,grinder,evaluation,noisy,0.21557683717791326
+1064,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_125.wav,heavyload,-6.0,grinder,evaluation,noisy,0.13575492771655576
+1065,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_126.wav,heavyload,6.0,jackhammer,evaluation,noisy,0.4027270000977614
+1068,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_127.wav,heavyload,6.0,saw,evaluation,noisy,0.359014765933863
+1069,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_127.wav,heavyload,0.0,saw,evaluation,noisy,0.26512137521426815
+1070,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_127.wav,heavyload,-6.0,saw,evaluation,noisy,0.1931372628747567
+906,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_89.wav,good,6.0,air compressor,evaluation,pf,0.09731224983963513
+907,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_89.wav,good,0.0,air compressor,evaluation,pf,0.18067467117092265
+908,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_89.wav,good,-6.0,air compressor,evaluation,pf,0.25629847463480576
+909,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_90.wav,good,6.0,drill,reference,pf,1.0536712127723509e-08
+910,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_90.wav,good,0.0,drill,reference,pf,2.1073424255447017e-08
+911,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_90.wav,good,-6.0,drill,reference,pf,1.8250120749944284e-08
+912,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_91.wav,good,6.0,grinder,evaluation,pf,0.060191511372062176
+913,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_91.wav,good,0.0,grinder,evaluation,pf,0.06087312553430789
+914,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_91.wav,good,-6.0,grinder,evaluation,pf,0.0772884824074176
+915,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_92.wav,good,6.0,jackhammer,reference,pf,1.0536712127723509e-08
+916,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_92.wav,good,0.0,jackhammer,reference,pf,2.1073424255447017e-08
+917,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_92.wav,good,-6.0,jackhammer,reference,pf,2.5809568279517847e-08
+918,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_93.wav,good,6.0,saw,reference,pf,1.4901161193847656e-08
+919,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_93.wav,good,0.0,saw,reference,pf,1.8250120749944284e-08
+920,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_93.wav,good,-6.0,saw,reference,pf,1.0536712127723509e-08
+921,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_94.wav,good,6.0,air compressor,reference,pf,1.4901161193847656e-08
+922,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_94.wav,good,0.0,air compressor,reference,pf,2.1073424255447017e-08
+923,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_94.wav,good,-6.0,air compressor,reference,pf,2.5809568279517847e-08
+924,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_95.wav,good,6.0,drill,evaluation,pf,0.09338003412813047
+925,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_95.wav,good,0.0,drill,evaluation,pf,0.13700942746542005
+926,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_95.wav,good,-6.0,drill,evaluation,pf,0.17558609407649203
+927,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_96.wav,good,6.0,grinder,reference,pf,1.4901161193847656e-08
+928,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_96.wav,good,0.0,grinder,reference,pf,2.1073424255447017e-08
+929,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_96.wav,good,-6.0,grinder,reference,pf,2.1073424255447017e-08
+930,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_97.wav,good,6.0,jackhammer,evaluation,pf,0.04480087268606147
+931,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_97.wav,good,0.0,jackhammer,evaluation,pf,0.06945405221412418
+932,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_97.wav,good,-6.0,jackhammer,evaluation,pf,0.1147660096112085
+933,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_98.wav,good,6.0,saw,reference,pf,1.8250120749944284e-08
+934,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_98.wav,good,0.0,saw,reference,pf,2.1073424255447017e-08
+935,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_98.wav,good,-6.0,saw,reference,pf,2.2351741790771484e-08
+936,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_99.wav,good,6.0,air compressor,evaluation,pf,0.08848739519813595
+937,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_99.wav,good,0.0,air compressor,evaluation,pf,0.13212134233182976
+938,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_99.wav,good,-6.0,air compressor,evaluation,pf,0.2023953298420778
+939,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_100.wav,good,6.0,drill,reference,pf,2.356080457693621e-08
+940,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_100.wav,good,0.0,drill,reference,pf,2.356080457693621e-08
+941,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_100.wav,good,-6.0,drill,reference,pf,2.5809568279517847e-08
+942,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_101.wav,good,6.0,grinder,reference,pf,2.1073424255447017e-08
+943,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_101.wav,good,0.0,grinder,reference,pf,2.1073424255447017e-08
+944,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_101.wav,good,-6.0,grinder,reference,pf,0.0
+945,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_102.wav,good,6.0,jackhammer,evaluation,pf,0.09452081240417005
+946,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_102.wav,good,0.0,jackhammer,evaluation,pf,0.1419227509026911
+947,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_102.wav,good,-6.0,jackhammer,evaluation,pf,0.23711389163395852
+948,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_103.wav,good,6.0,saw,evaluation,pf,0.10674680220367139
+949,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_103.wav,good,0.0,saw,evaluation,pf,0.1844831291040995
+950,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_103.wav,good,-6.0,saw,evaluation,pf,0.2610011154567516
+951,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_104.wav,good,6.0,air compressor,evaluation,pf,0.13243671154077352
+952,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_104.wav,good,0.0,air compressor,evaluation,pf,0.1983150949443625
+953,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine1_good/pure_104.wav,good,-6.0,air compressor,evaluation,pf,0.2704144671404062
+954,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_105.wav,broken,6.0,drill,evaluation,pf,0.5396686131850857
+955,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_105.wav,broken,0.0,drill,evaluation,pf,0.5320539562068575
+956,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_105.wav,broken,-6.0,drill,evaluation,pf,0.5019881536826174
+957,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_106.wav,broken,6.0,grinder,evaluation,pf,0.5404148001872674
+958,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_106.wav,broken,0.0,grinder,evaluation,pf,0.5247932924056404
+959,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_106.wav,broken,-6.0,grinder,evaluation,pf,0.4418846677237838
+960,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_107.wav,broken,6.0,jackhammer,evaluation,pf,0.5346895117752514
+961,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_107.wav,broken,0.0,jackhammer,evaluation,pf,0.5231701751855454
+962,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_107.wav,broken,-6.0,jackhammer,evaluation,pf,0.5051861853185422
+963,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_108.wav,broken,6.0,saw,evaluation,pf,0.5404204527379896
+964,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_108.wav,broken,0.0,saw,evaluation,pf,0.5263317711969829
+965,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_108.wav,broken,-6.0,saw,evaluation,pf,0.49113583606835104
+966,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_109.wav,broken,6.0,air compressor,evaluation,pf,0.5462205785950656
+967,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_109.wav,broken,0.0,air compressor,evaluation,pf,0.5427356466594453
+968,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_109.wav,broken,-6.0,air compressor,evaluation,pf,0.45037485708805625
+969,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_110.wav,broken,6.0,drill,evaluation,pf,0.5450355383896368
+970,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_110.wav,broken,0.0,drill,evaluation,pf,0.5378510227182652
+971,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_110.wav,broken,-6.0,drill,evaluation,pf,0.5274245023711418
+972,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_111.wav,broken,6.0,grinder,evaluation,pf,0.539966902645741
+973,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_111.wav,broken,0.0,grinder,evaluation,pf,0.5307845713478093
+974,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_111.wav,broken,-6.0,grinder,evaluation,pf,0.48959813873414065
+975,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_112.wav,broken,6.0,jackhammer,evaluation,pf,0.5411367452945712
+976,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_112.wav,broken,0.0,jackhammer,evaluation,pf,0.528239273935475
+977,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_112.wav,broken,-6.0,jackhammer,evaluation,pf,0.48987303103308966
+978,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_113.wav,broken,6.0,saw,evaluation,pf,0.5359366080496347
+979,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_113.wav,broken,0.0,saw,evaluation,pf,0.5145477254287759
+980,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_113.wav,broken,-6.0,saw,evaluation,pf,0.4652866049145881
+981,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_114.wav,broken,6.0,air compressor,evaluation,pf,0.5475759373873013
+982,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_114.wav,broken,0.0,air compressor,evaluation,pf,0.5439459151807422
+983,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_114.wav,broken,-6.0,air compressor,evaluation,pf,0.45955585046816266
+984,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_115.wav,broken,6.0,drill,evaluation,pf,0.5429445165262231
+985,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_115.wav,broken,0.0,drill,evaluation,pf,0.530505865312703
+986,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_115.wav,broken,-6.0,drill,evaluation,pf,0.4979207196995111
+987,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_116.wav,broken,6.0,grinder,evaluation,pf,0.5408639523087797
+988,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_116.wav,broken,0.0,grinder,evaluation,pf,0.5218266139185195
+989,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_116.wav,broken,-6.0,grinder,evaluation,pf,0.43250433351848405
+990,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_117.wav,broken,6.0,jackhammer,evaluation,pf,0.5458635513541181
+991,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_117.wav,broken,0.0,jackhammer,evaluation,pf,0.5401912702353601
+992,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_117.wav,broken,-6.0,jackhammer,evaluation,pf,0.49540535029466354
+993,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_118.wav,broken,6.0,saw,evaluation,pf,0.5382074125498169
+994,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_118.wav,broken,0.0,saw,evaluation,pf,0.5205703325638428
+995,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_118.wav,broken,-6.0,saw,evaluation,pf,0.45957700738273916
+996,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_119.wav,broken,6.0,air compressor,evaluation,pf,0.5441211026010725
+997,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_119.wav,broken,0.0,air compressor,evaluation,pf,0.5230649219957804
+998,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_119.wav,broken,-6.0,air compressor,evaluation,pf,0.49182792426183175
+999,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_120.wav,broken,6.0,drill,evaluation,pf,0.5358746016269321
+1000,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_120.wav,broken,0.0,drill,evaluation,pf,0.522247499024432
+1001,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_120.wav,broken,-6.0,drill,evaluation,pf,0.4803782432103219
+1002,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_121.wav,broken,6.0,grinder,evaluation,pf,0.5395253171133343
+1003,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_121.wav,broken,0.0,grinder,evaluation,pf,0.5214825176534544
+1004,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_121.wav,broken,-6.0,grinder,evaluation,pf,0.4353958004723104
+1005,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_122.wav,broken,6.0,jackhammer,evaluation,pf,0.5369447490516733
+1006,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_122.wav,broken,0.0,jackhammer,evaluation,pf,0.5269543375576764
+1007,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_122.wav,broken,-6.0,jackhammer,evaluation,pf,0.5119570694038985
+1008,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_123.wav,broken,6.0,saw,evaluation,pf,0.5436388998423342
+1009,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_123.wav,broken,0.0,saw,evaluation,pf,0.5269355041408194
+1010,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine2_broken/pure_123.wav,broken,-6.0,saw,evaluation,pf,0.4449402106227043
+1011,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_108.wav,heavyload,6.0,air compressor,evaluation,pf,0.3996406602592138
+1012,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_108.wav,heavyload,0.0,air compressor,evaluation,pf,0.36765843486015104
+1013,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_108.wav,heavyload,-6.0,air compressor,evaluation,pf,0.35753367192078483
+1014,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_109.wav,heavyload,6.0,drill,evaluation,pf,0.39072872692026794
+1015,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_109.wav,heavyload,0.0,drill,evaluation,pf,0.3634718323266045
+1017,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_110.wav,heavyload,6.0,grinder,evaluation,pf,0.3821555553632414
+1018,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_110.wav,heavyload,0.0,grinder,evaluation,pf,0.3682849392161943
+1019,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_110.wav,heavyload,-6.0,grinder,evaluation,pf,0.3636567011206985
+1020,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_111.wav,heavyload,6.0,jackhammer,evaluation,pf,0.376442875202582
+1021,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_111.wav,heavyload,0.0,jackhammer,evaluation,pf,0.34407674908907493
+1022,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_111.wav,heavyload,-6.0,jackhammer,evaluation,pf,0.2900385487356035
+1023,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_112.wav,heavyload,6.0,saw,evaluation,pf,0.3696694597500493
+1024,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_112.wav,heavyload,0.0,saw,evaluation,pf,0.34580282077656477
+1025,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_112.wav,heavyload,-6.0,saw,evaluation,pf,0.3357806172105339
+1026,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_113.wav,heavyload,6.0,air compressor,evaluation,pf,0.3856935108231362
+1027,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_113.wav,heavyload,0.0,air compressor,evaluation,pf,0.36026338982036576
+1028,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_113.wav,heavyload,-6.0,air compressor,evaluation,pf,0.312288892488498
+1029,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_114.wav,heavyload,6.0,drill,evaluation,pf,0.38717884090984295
+1030,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_114.wav,heavyload,0.0,drill,evaluation,pf,0.3732353652977375
+1031,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_114.wav,heavyload,-6.0,drill,evaluation,pf,0.3486261019875667
+1032,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_115.wav,heavyload,6.0,grinder,evaluation,pf,0.387112484485444
+1033,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_115.wav,heavyload,0.0,grinder,evaluation,pf,0.37142285259725255
+1034,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_115.wav,heavyload,-6.0,grinder,evaluation,pf,0.3417205398331294
+1035,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_116.wav,heavyload,6.0,jackhammer,evaluation,pf,0.3757793355088031
+1036,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_116.wav,heavyload,0.0,jackhammer,evaluation,pf,0.3594754327502565
+1038,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_117.wav,heavyload,6.0,saw,evaluation,pf,0.3748337257829011
+1039,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_117.wav,heavyload,0.0,saw,evaluation,pf,0.3517339712109022
+1040,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_117.wav,heavyload,-6.0,saw,evaluation,pf,0.3169630825856514
+1041,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_118.wav,heavyload,6.0,air compressor,evaluation,pf,0.3734447294995877
+1042,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_118.wav,heavyload,0.0,air compressor,evaluation,pf,0.33984768525399256
+1043,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_118.wav,heavyload,-6.0,air compressor,evaluation,pf,0.2981997721450838
+1044,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_119.wav,heavyload,6.0,drill,evaluation,pf,0.38863134891726353
+1045,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_119.wav,heavyload,0.0,drill,evaluation,pf,0.3712453833527372
+1046,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_119.wav,heavyload,-6.0,drill,evaluation,pf,0.3469657469946492
+1047,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_120.wav,heavyload,6.0,grinder,evaluation,pf,0.3757473928382662
+1048,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_120.wav,heavyload,0.0,grinder,evaluation,pf,0.3618539643968028
+1049,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_120.wav,heavyload,-6.0,grinder,evaluation,pf,0.36033392555474575
+1050,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_121.wav,heavyload,6.0,jackhammer,evaluation,pf,0.37597836580711
+1051,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_121.wav,heavyload,0.0,jackhammer,evaluation,pf,0.3398079250351171
+1053,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_122.wav,heavyload,6.0,saw,evaluation,pf,0.3866737223911815
+1054,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_122.wav,heavyload,0.0,saw,evaluation,pf,0.36570315952052307
+1056,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_123.wav,heavyload,6.0,air compressor,evaluation,pf,0.36376183008836405
+1057,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_123.wav,heavyload,0.0,air compressor,evaluation,pf,0.31384898134707107
+1058,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_123.wav,heavyload,-6.0,air compressor,evaluation,pf,0.2988819248413526
+1059,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_124.wav,heavyload,6.0,drill,evaluation,pf,0.37773549218786767
+1060,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_124.wav,heavyload,0.0,drill,evaluation,pf,0.3604149077855817
+1061,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_124.wav,heavyload,-6.0,drill,evaluation,pf,0.32250640428453314
+1062,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_125.wav,heavyload,6.0,grinder,evaluation,pf,0.38772333077530075
+1063,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_125.wav,heavyload,0.0,grinder,evaluation,pf,0.37769335866295106
+1064,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_125.wav,heavyload,-6.0,grinder,evaluation,pf,0.37572827748968196
+1065,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_126.wav,heavyload,6.0,jackhammer,evaluation,pf,0.3721171071820774
+1068,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_127.wav,heavyload,6.0,saw,evaluation,pf,0.39479607484850937
+1069,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_127.wav,heavyload,0.0,saw,evaluation,pf,0.38018165346711297
+1070,/Users/920002990/Pyramid-Flow/datasets/idmt_isa_electric_engine/extracted/train_cut/engine3_heavyload/pure_127.wav,heavyload,-6.0,saw,evaluation,pf,0.3488159446682924

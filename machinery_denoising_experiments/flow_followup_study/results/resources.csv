@@ -1,0 +1,4 @@
+method,device,clips,warmups,mean_ms,median_ms,peak_allocated_gib,note
+pf,NVIDIA A100 80GB PCIe,30,3,485.89878234863284,485.8040313720703,12.923098087310791,"Original precisions retained; PF memory includes frozen text encoder. Same ordered 30 clips. Loading, transfers and I/O excluded."
+flowse,NVIDIA A100 80GB PCIe,30,3,398.364741007487,398.40460205078125,1.2862043380737305,"Original precisions retained; PF memory includes frozen text encoder. Same ordered 30 clips. Loading, transfers and I/O excluded."
+cnn,NVIDIA A100 80GB PCIe,30,3,0.3279189348220825,0.3266560137271881,0.028205394744873047,"Original precisions retained; PF memory includes frozen text encoder. Same ordered 30 clips. Loading, transfers and I/O excluded."

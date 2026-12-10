@@ -1,0 +1,160 @@
+pair_id,motor_state,noise_class,snr_db,noisy_mel_mse,output_norm_mel
+906,good,air compressor,6.0,0.5794047713279724,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0906.npy
+907,good,air compressor,0.0,1.2899249792099,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0907.npy
+908,good,air compressor,-6.0,2.570796012878418,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0908.npy
+909,good,drill,6.0,0.6333990693092346,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0909.npy
+910,good,drill,0.0,1.294702172279358,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0910.npy
+911,good,drill,-6.0,2.3479504585266113,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0911.npy
+912,good,grinder,6.0,0.70611172914505,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0912.npy
+913,good,grinder,0.0,1.5250213146209717,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0913.npy
+914,good,grinder,-6.0,2.9137659072875977,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0914.npy
+915,good,jackhammer,6.0,0.7363872528076172,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0915.npy
+916,good,jackhammer,0.0,1.397009253501892,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0916.npy
+917,good,jackhammer,-6.0,2.503633737564087,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0917.npy
+918,good,saw,6.0,0.6746676564216614,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0918.npy
+919,good,saw,0.0,1.4231750965118408,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0919.npy
+920,good,saw,-6.0,2.637622594833374,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0920.npy
+921,good,air compressor,6.0,0.7752983570098877,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0921.npy
+922,good,air compressor,0.0,1.5376930236816406,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0922.npy
+923,good,air compressor,-6.0,2.869694471359253,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0923.npy
+924,good,drill,6.0,0.659211277961731,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0924.npy
+925,good,drill,0.0,1.4488266706466675,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0925.npy
+926,good,drill,-6.0,2.7829947471618652,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0926.npy
+927,good,grinder,6.0,0.7590252161026001,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0927.npy
+928,good,grinder,0.0,1.6775366067886353,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0928.npy
+929,good,grinder,-6.0,3.193694829940796,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0929.npy
+930,good,jackhammer,6.0,0.7255721092224121,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0930.npy
+931,good,jackhammer,0.0,1.3577892780303955,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0931.npy
+932,good,jackhammer,-6.0,2.4178082942962646,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0932.npy
+933,good,saw,6.0,0.5970605611801147,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0933.npy
+934,good,saw,0.0,1.3115755319595337,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0934.npy
+935,good,saw,-6.0,2.5310707092285156,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0935.npy
+936,good,air compressor,6.0,0.40461069345474243,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0936.npy
+937,good,air compressor,0.0,0.7763557434082031,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0937.npy
+938,good,air compressor,-6.0,1.3559025526046753,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0938.npy
+939,good,drill,6.0,0.8342891335487366,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0939.npy
+940,good,drill,0.0,1.6764709949493408,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0940.npy
+941,good,drill,-6.0,3.0500426292419434,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0941.npy
+942,good,grinder,6.0,0.7575721740722656,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0942.npy
+943,good,grinder,0.0,1.634317398071289,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0943.npy
+944,good,grinder,-6.0,3.1005632877349854,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0944.npy
+945,good,jackhammer,6.0,0.42730242013931274,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0945.npy
+946,good,jackhammer,0.0,1.0125739574432373,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0946.npy
+947,good,jackhammer,-6.0,2.0731496810913086,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0947.npy
+948,good,saw,6.0,0.6098782420158386,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0948.npy
+949,good,saw,0.0,1.317577838897705,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0949.npy
+950,good,saw,-6.0,2.5086443424224854,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0950.npy
+951,good,air compressor,6.0,0.7593698501586914,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0951.npy
+952,good,air compressor,0.0,1.5586655139923096,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0952.npy
+953,good,air compressor,-6.0,2.823049545288086,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0953.npy
+954,broken,drill,6.0,0.3295893669128418,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0954.npy
+955,broken,drill,0.0,0.8051428198814392,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0955.npy
+956,broken,drill,-6.0,1.6917999982833862,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0956.npy
+957,broken,grinder,6.0,0.26403874158859253,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0957.npy
+958,broken,grinder,0.0,0.7330053448677063,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0958.npy
+959,broken,grinder,-6.0,1.6614810228347778,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0959.npy
+960,broken,jackhammer,6.0,0.23029014468193054,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0960.npy
+961,broken,jackhammer,0.0,0.6367785334587097,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0961.npy
+962,broken,jackhammer,-6.0,1.4872130155563354,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0962.npy
+963,broken,saw,6.0,0.23015503585338593,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0963.npy
+964,broken,saw,0.0,0.6343593597412109,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0964.npy
+965,broken,saw,-6.0,1.452886939048767,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0965.npy
+966,broken,air compressor,6.0,0.3496519923210144,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0966.npy
+967,broken,air compressor,0.0,0.8259736895561218,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0967.npy
+968,broken,air compressor,-6.0,1.7552207708358765,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0968.npy
+969,broken,drill,6.0,0.2631082236766815,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0969.npy
+970,broken,drill,0.0,0.606416642665863,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0970.npy
+971,broken,drill,-6.0,1.200515866279602,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0971.npy
+972,broken,grinder,6.0,0.30656445026397705,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0972.npy
+973,broken,grinder,0.0,0.7967917919158936,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0973.npy
+974,broken,grinder,-6.0,1.758938193321228,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0974.npy
+975,broken,jackhammer,6.0,0.26914265751838684,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0975.npy
+976,broken,jackhammer,0.0,0.6331718564033508,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0976.npy
+977,broken,jackhammer,-6.0,1.339641809463501,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0977.npy
+978,broken,saw,6.0,0.2771707773208618,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0978.npy
+979,broken,saw,0.0,0.7817396521568298,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0979.npy
+980,broken,saw,-6.0,1.7729620933532715,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0980.npy
+981,broken,air compressor,6.0,0.34635111689567566,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0981.npy
+982,broken,air compressor,0.0,0.8167886137962341,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0982.npy
+983,broken,air compressor,-6.0,1.73395836353302,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0983.npy
+984,broken,drill,6.0,0.3317294418811798,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0984.npy
+985,broken,drill,0.0,0.7403292059898376,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0985.npy
+986,broken,drill,-6.0,1.4902220964431763,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0986.npy
+987,broken,grinder,6.0,0.2696647047996521,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0987.npy
+988,broken,grinder,0.0,0.7581341862678528,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0988.npy
+989,broken,grinder,-6.0,1.7354472875595093,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0989.npy
+990,broken,jackhammer,6.0,0.32848697900772095,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0990.npy
+991,broken,jackhammer,0.0,0.7129695415496826,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0991.npy
+992,broken,jackhammer,-6.0,1.4147758483886719,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0992.npy
+993,broken,saw,6.0,0.27213090658187866,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0993.npy
+994,broken,saw,0.0,0.7659099698066711,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0994.npy
+995,broken,saw,-6.0,1.7491353750228882,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0995.npy
+996,broken,air compressor,6.0,0.1791534125804901,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0996.npy
+997,broken,air compressor,0.0,0.4931205213069916,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0997.npy
+998,broken,air compressor,-6.0,1.1985782384872437,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0998.npy
+999,broken,drill,6.0,0.35769784450531006,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/0999.npy
+1000,broken,drill,0.0,0.9418623447418213,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1000.npy
+1001,broken,drill,-6.0,2.0412940979003906,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1001.npy
+1002,broken,grinder,6.0,0.2680290937423706,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1002.npy
+1003,broken,grinder,0.0,0.755074143409729,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1003.npy
+1004,broken,grinder,-6.0,1.7308424711227417,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1004.npy
+1005,broken,jackhammer,6.0,0.21321755647659302,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1005.npy
+1006,broken,jackhammer,0.0,0.5556337237358093,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1006.npy
+1007,broken,jackhammer,-6.0,1.248155117034912,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1007.npy
+1008,broken,saw,6.0,0.2892838418483734,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1008.npy
+1009,broken,saw,0.0,0.8038061857223511,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1009.npy
+1010,broken,saw,-6.0,1.8198599815368652,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1010.npy
+1011,heavyload,air compressor,6.0,1.4784437417984009,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1011.npy
+1012,heavyload,air compressor,0.0,2.5268044471740723,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1012.npy
+1013,heavyload,air compressor,-6.0,4.203916072845459,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1013.npy
+1014,heavyload,drill,6.0,2.7928757667541504,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1014.npy
+1015,heavyload,drill,0.0,4.643052101135254,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1015.npy
+1017,heavyload,grinder,6.0,4.248062610626221,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1017.npy
+1018,heavyload,grinder,0.0,6.870857238769531,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1018.npy
+1019,heavyload,grinder,-6.0,10.277158737182617,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1019.npy
+1020,heavyload,jackhammer,6.0,3.005141496658325,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1020.npy
+1021,heavyload,jackhammer,0.0,4.8404717445373535,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1021.npy
+1022,heavyload,jackhammer,-6.0,7.305819034576416,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1022.npy
+1023,heavyload,saw,6.0,3.5035200119018555,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1023.npy
+1024,heavyload,saw,0.0,5.729010581970215,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1024.npy
+1025,heavyload,saw,-6.0,8.692313194274902,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1025.npy
+1026,heavyload,air compressor,6.0,2.9304561614990234,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1026.npy
+1027,heavyload,air compressor,0.0,5.097655773162842,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1027.npy
+1028,heavyload,air compressor,-6.0,8.069252014160156,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1028.npy
+1029,heavyload,drill,6.0,4.023978233337402,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1029.npy
+1030,heavyload,drill,0.0,6.408886909484863,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1030.npy
+1031,heavyload,drill,-6.0,9.489433288574219,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1031.npy
+1032,heavyload,grinder,6.0,4.205609321594238,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1032.npy
+1033,heavyload,grinder,0.0,6.8009562492370605,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1033.npy
+1034,heavyload,grinder,-6.0,10.158172607421875,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1034.npy
+1035,heavyload,jackhammer,6.0,3.777509927749634,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1035.npy
+1036,heavyload,jackhammer,0.0,6.2349629402160645,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1036.npy
+1038,heavyload,saw,6.0,4.111692905426025,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1038.npy
+1039,heavyload,saw,0.0,6.736642360687256,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1039.npy
+1040,heavyload,saw,-6.0,10.150761604309082,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1040.npy
+1041,heavyload,air compressor,6.0,3.6884515285491943,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1041.npy
+1042,heavyload,air compressor,0.0,6.109813213348389,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1042.npy
+1043,heavyload,air compressor,-6.0,9.357495307922363,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1043.npy
+1044,heavyload,drill,6.0,2.980870008468628,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1044.npy
+1045,heavyload,drill,0.0,4.885843753814697,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1045.npy
+1046,heavyload,drill,-6.0,7.46329402923584,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1046.npy
+1047,heavyload,grinder,6.0,4.297961235046387,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1047.npy
+1048,heavyload,grinder,0.0,6.902126789093018,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1048.npy
+1049,heavyload,grinder,-6.0,10.281551361083984,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1049.npy
+1050,heavyload,jackhammer,6.0,3.6627957820892334,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1050.npy
+1051,heavyload,jackhammer,0.0,6.045871734619141,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1051.npy
+1053,heavyload,saw,6.0,3.041766881942749,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1053.npy
+1054,heavyload,saw,0.0,5.088008880615234,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1054.npy
+1056,heavyload,air compressor,6.0,3.4632863998413086,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1056.npy
+1057,heavyload,air compressor,0.0,5.8260650634765625,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1057.npy
+1058,heavyload,air compressor,-6.0,9.012487411499023,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1058.npy
+1059,heavyload,drill,6.0,3.22316575050354,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1059.npy
+1060,heavyload,drill,0.0,5.256066799163818,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1060.npy
+1061,heavyload,drill,-6.0,7.990473747253418,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1061.npy
+1062,heavyload,grinder,6.0,4.419304370880127,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1062.npy
+1063,heavyload,grinder,0.0,7.10768985748291,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1063.npy
+1064,heavyload,grinder,-6.0,10.577200889587402,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1064.npy
+1065,heavyload,jackhammer,6.0,2.2329282760620117,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1065.npy
+1068,heavyload,saw,6.0,4.821181297302246,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1068.npy
+1069,heavyload,saw,0.0,7.692482948303223,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1069.npy
+1070,heavyload,saw,-6.0,11.349173545837402,/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/single_scale_flow_comparison/results/single_scale_pf/steps_24/norm_mel/1070.npy

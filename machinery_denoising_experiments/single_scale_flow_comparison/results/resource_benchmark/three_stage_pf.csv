@@ -1,0 +1,2 @@
+model,device,test_pairs,warmup_pairs,model_evaluations_per_pair,mean_ms,median_ms,min_ms,max_ms,peak_allocated_gib,peak_reserved_gib,measurement
+three_stage_pf,NVIDIA A100 80GB PCIe,30,3,24,488.72710876464845,488.6067199707031,488.09368896484375,489.82220458984375,12.923221588134766,13.193359375,CUDA events; resident inputs to GPU output; excludes loading and file I/O

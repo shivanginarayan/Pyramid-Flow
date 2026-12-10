@@ -1,0 +1,33 @@
+Method: 01_spectral_subtraction
+N: 159
+Mean noisy normalized log-mel MSE: 2.761666
+Mean denoised normalized log-mel MSE: 2.426611
+Relative MSE reduction: 12.13%
+Samples improved: 82/159
+Mean noisy waveform SNR: 0.189 dB
+Mean denoised waveform SNR: -2.092 dB
+Mean SNR improvement: -2.281 dB
+Mean runtime/sample: 0.090668 s
+
+By snr_db:
+         n  noisy_mse  denoised_mse  snr_gain
+snr_db                                       
+-6.0    50   4.126836      2.906707  2.413495
+ 0.0    54   2.719250      2.378946 -1.757510
+ 6.0    55   1.562248      2.036960 -7.061960
+
+By motor_state:
+              n  noisy_mse  denoised_mse  snr_gain
+motor_state                                       
+broken       57   0.867638      1.438795 -2.103187
+good         48   1.553308      1.969818 -2.255006
+heavyload    54   5.835014      3.875345 -2.491049
+
+By noise_class:
+                 n  noisy_mse  denoised_mse  snr_gain
+noise_class                                          
+air compressor  33   2.629203      2.059916 -1.927039
+drill           32   2.646423      2.476296 -2.214823
+grinder         33   3.437948      2.836179 -2.161174
+jackhammer      29   2.028490      2.141455 -2.839077
+saw             32   2.980538      2.591137 -2.328749

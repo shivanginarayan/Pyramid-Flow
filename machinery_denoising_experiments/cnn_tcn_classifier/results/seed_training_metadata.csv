@@ -1,0 +1,7 @@
+training,seed,completed_epochs,train_count,validation_count
+clean,7,40,248,54
+clean,42,45,248,54
+clean,123,17,248,54
+noisy,7,149,711,158
+noisy,42,109,711,158
+noisy,123,70,711,158

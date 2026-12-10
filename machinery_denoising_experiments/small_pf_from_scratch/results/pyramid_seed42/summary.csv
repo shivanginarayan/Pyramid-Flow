@@ -1,0 +1,2 @@
+method,n,noisy_mse,denoised_mse,error_reduction_pct,samples_improved
+small_pf_pyramid,159,2.7616662052255005,0.11562399139756677,95.81325247856573,159

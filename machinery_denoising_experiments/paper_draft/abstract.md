@@ -1,0 +1,14 @@
+# Working title: Pyramidal Flow for Machinery Sound Denoising Under Workshop Noise
+
+## Abstract
+
+Machinery sounds recorded in workshops are often masked by environmental noise, limiting their usefulness for acoustic condition monitoring. We investigate Pyramidal Flow, a multistage flow-matching model, for denoising electric-engine recordings. Clean clips from the IDMT-ISA Electric Engine dataset were mixed with DataSEC workshop recordings of air compressors, drills, grinders, jackhammers, and saws at nominal signal-to-noise ratios of −6, 0, and +6 dB. The Pyramidal Flow experiment used 1,028 noisy–clean pairs: 711 for training, 158 for validation, and 159 for testing. The test mixtures were derived from 55 held-out source clips. The model operated directly on normalized log-Mel spectrograms packed for its three-stage coarse-to-fine representation, without a variational autoencoder. On the test set, mean normalized log-Mel mean squared error fell from 2.762 for the noisy inputs to 0.472 after denoising, an 82.9% reduction; all 159 mixtures showed lower error. Pyramidal Flow achieved lower mean error than spectral subtraction, iterative Wiener filtering, and two learned denoising baselines, the strongest of which reached 0.559. Downstream three-class condition-classification results varied with classifier training, showing that lower reconstruction error does not consistently imply better condition recognition. These findings support Pyramidal Flow as a candidate for machinery-sound denoising under controlled synthetic noise and motivate testing on independent machines and naturally noisy recordings.
+
+## Notes for the full paper
+
+- The original mixing manifest contains 1,071 pairs (744/162/165 by train/validation/test). The PF manifest contains the 1,028 pairs reported above (711/158/159). Describe why 43 candidate pairs were excluded in Methods; do not say that only 1,028 pairs were generated.
+- The 159 test pairs come from 55 held-out IDMT source clips. Source paths are disjoint across splits, but independence of physical machines or recording sessions has not been established.
+- MSE is measured in the globally normalized log-Mel representation, not on the waveform. The result does not by itself establish perceptual audio quality or fault-detection benefit.
+- The clean-trained classifier improved from 36.48% on noisy test mixtures to 81.76% on PF outputs. The 711-pair noisy-trained classifier scored 99.37% on noisy mixtures and 98.11% on PF outputs. This contrast is why the abstract avoids claiming a consistent downstream classification gain.
+
+Evidence: `../../results_machinery_audio/04_pyramidal_flow/test_results.csv`, `../../results_machinery_audio/06_comparison/final_comparison.csv`, `../../finetune_data/idmt_datasec_pairs/pairs_manifest_pf.csv`, and `../2d_cnn_classifier/runs/`.

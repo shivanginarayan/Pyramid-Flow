@@ -1,0 +1,1 @@
+e3d0b5b77c3d031b000a19e0e25e3e2cac65d183755601bc2cf066df1a2aa492  DAVIS-2017-trainval-480p.zip

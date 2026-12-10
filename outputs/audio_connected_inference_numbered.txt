@@ -1,0 +1,655 @@
+     1	import copy
+     2	import json
+     3	import os
+     4	import sys
+     5	from pathlib import Path
+     6	
+     7	import torch
+     8	import torch.nn.functional as F
+     9	from einops import rearrange
+    10	
+    11	
+    12	repo_root = Path(__file__).resolve().parent.parent
+    13	sys.path.insert(0, str(repo_root))
+    14	
+    15	from pyramid_dit import PyramidDiTForAudioGeneration
+    16	
+    17	
+    18	NUM_INFERENCE_STEPS = int(
+    19	    os.environ.get("BARK_DENOISE_STEPS", "8")
+    20	)
+    21	
+    22	MAX_SAMPLES = int(
+    23	    os.environ.get("BARK_MAX_SAMPLES", "1")
+    24	)
+    25	
+    26	MODEL_DTYPE = "bf16"
+    27	SAMPLE_RATIOS = [1, 1, 1]
+    28	STAGES = [1, 2, 4]
+    29	
+    30	JSONL_PATH = (
+    31	    repo_root
+    32	    / "finetune_data/bark/debug/"
+    33	    "bark_denoising_connected_noise100_one_sample.jsonl"
+    34	)
+    35	
+    36	CHECKPOINT_PATH = (
+    37	    repo_root
+    38	    / "audio_checkpoints_bark_denoising_"
+    39	    "connected_noise100_one_sample/latest.pt"
+    40	)
+    41	
+    42	OUTPUT_DIR = (
+    43	    repo_root
+    44	    / "finetune_data/bark/"
+    45	    f"predicted_clean_bark_latents_connected_noise100_"
+    46	    f"{NUM_INFERENCE_STEPS}steps"
+    47	)
+    48	
+    49	
+    50	def resolve_path(value):
+    51	    path = Path(value)
+    52	
+    53	    if not path.is_absolute():
+    54	        path = repo_root / path
+    55	
+    56	    return path
+    57	
+    58	
+    59	def load_packed_tensor(path_value):
+    60	    path = resolve_path(path_value)
+    61	
+    62	    obj = torch.load(path, map_location="cpu")
+    63	
+    64	    if torch.is_tensor(obj):
+    65	        packed = obj
+    66	        mask = torch.ones_like(packed)
+    67	        metadata = {}
+    68	    elif isinstance(obj, dict):
+    69	        packed = None
+    70	
+    71	        for key in (
+    72	            "packed_audio",
+    73	            "pred_packed_audio",
+    74	            "latent",
+    75	            "tensor",
+    76	        ):
+    77	            if key in obj:
+    78	                packed = obj[key]
+    79	                break
+    80	
+    81	        if packed is None:
+    82	            raise KeyError(
+    83	                f"Could not find packed tensor in {path}. "
+    84	                f"Available keys: {list(obj.keys())}"
+    85	            )
+    86	
+    87	        mask = obj.get(
+    88	            "packed_audio_mask",
+    89	            torch.ones_like(packed),
+    90	        )
+    91	
+    92	        metadata = {
+    93	            key: value
+    94	            for key, value in obj.items()
+    95	            if key not in {
+    96	                "packed_audio",
+    97	                "pred_packed_audio",
+    98	                "packed_audio_mask",
+    99	            }
+   100	        }
+   101	    else:
+   102	        raise TypeError(
+   103	            f"Unsupported packed object type: {type(obj)}"
+   104	        )
+   105	
+   106	    if packed.ndim == 4:
+   107	        packed = packed.unsqueeze(0)
+   108	
+   109	    if mask.ndim == 4:
+   110	        mask = mask.unsqueeze(0)
+   111	
+   112	    return (
+   113	        packed.float(),
+   114	        mask.float(),
+   115	        metadata,
+   116	    )
+   117	
+   118	
+   119	def upsample_to(x, reference):
+   120	    """
+   121	    Spatially upsample [B,C,T,H,W] to match reference H,W.
+   122	    Temporal length and channel count are unchanged.
+   123	    """
+   124	
+   125	    temporal_length = x.shape[2]
+   126	
+   127	    x_2d = rearrange(
+   128	        x,
+   129	        "b c t h w -> (b t) c h w",
+   130	    )
+   131	
+   132	    x_2d = F.interpolate(
+   133	        x_2d,
+   134	        size=reference.shape[-2:],
+   135	        mode="nearest",
+   136	    )
+   137	
+   138	    return rearrange(
+   139	        x_2d,
+   140	        "(b t) c h w -> b c t h w",
+   141	        t=temporal_length,
+   142	    )
+   143	
+   144	
+   145	def mse(a, b):
+   146	    return torch.mean((a.float() - b.float()) ** 2).item()
+   147	
+   148	
+   149	def masked_mse(a, b, mask):
+   150	    error = (a.float() - b.float()) ** 2
+   151	
+   152	    mask = mask.float()
+   153	
+   154	    if mask.shape != error.shape:
+   155	        mask = mask.expand_as(error)
+   156	
+   157	    return (
+   158	        (error * mask).sum()
+   159	        / mask.sum().clamp(min=1.0)
+   160	    ).item()
+   161	
+   162	
+   163	def rms(x):
+   164	    return torch.sqrt(
+   165	        torch.mean(x.float() ** 2)
+   166	    ).item()
+   167	
+   168	
+   169	def load_rows():
+   170	    rows = []
+   171	
+   172	    with JSONL_PATH.open("r", encoding="utf-8") as f:
+   173	        for line in f:
+   174	            if line.strip():
+   175	                rows.append(json.loads(line))
+   176	
+   177	    # The diagnostic JSONL contains the same row three times
+   178	    # to make one complete training batch. Predict each
+   179	    # sample only once.
+   180	    unique_rows = []
+   181	    seen_ids = set()
+   182	
+   183	    for row in rows:
+   184	        sample_id = row["sample_id"]
+   185	
+   186	        if sample_id in seen_ids:
+   187	            continue
+   188	
+   189	        seen_ids.add(sample_id)
+   190	        unique_rows.append(row)
+   191	
+   192	    if MAX_SAMPLES > 0:
+   193	        unique_rows = unique_rows[:MAX_SAMPLES]
+   194	
+   195	    return unique_rows
+   196	
+   197	
+   198	def main():
+   199	    if NUM_INFERENCE_STEPS < 1:
+   200	        raise ValueError(
+   201	            "BARK_DENOISE_STEPS must be at least 1."
+   202	        )
+   203	
+   204	    if not CHECKPOINT_PATH.exists():
+   205	        raise FileNotFoundError(
+   206	            f"Checkpoint not found: {CHECKPOINT_PATH}"
+   207	        )
+   208	
+   209	    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+   210	
+   211	    rows = load_rows()
+   212	
+   213	    print(f"[INFO] Unique prediction rows: {len(rows)}")
+   214	    print(
+   215	        f"[INFO] Connected inference steps per stage: "
+   216	        f"{NUM_INFERENCE_STEPS}"
+   217	    )
+   218	    print(f"[INFO] Checkpoint: {CHECKPOINT_PATH}")
+   219	    print(f"[INFO] Output directory: {OUTPUT_DIR}")
+   220	
+   221	    device = torch.device(
+   222	        "cuda" if torch.cuda.is_available() else "cpu"
+   223	    )
+   224	
+   225	    print(f"[INFO] Device: {device}")
+   226	
+   227	    model = PyramidDiTForAudioGeneration(
+   228	        model_path=str(repo_root / "pyramid_flow_model"),
+   229	        model_dtype=MODEL_DTYPE,
+   230	        model_name="pyramid_flux",
+   231	        use_gradient_checkpointing=False,
+   232	        load_text_encoder=True,
+   233	        use_video_encoder=False,
+   234	        use_temporal_causal=True,
+   235	        sample_ratios=SAMPLE_RATIOS,
+   236	        stages=STAGES,
+   237	    )
+   238	
+   239	    checkpoint = torch.load(
+   240	        CHECKPOINT_PATH,
+   241	        map_location="cpu",
+   242	    )
+   243	
+   244	    model.dit.load_state_dict(checkpoint["dit"])
+   245	
+   246	    print(
+   247	        f"[INFO] Loaded checkpoint step: "
+   248	        f"{checkpoint.get('global_step')}"
+   249	    )
+   250	
+   251	    model.dit.to(device)
+   252	    model.dit.eval()
+   253	
+   254	    if model.text_encoder is not None:
+   255	        model.text_encoder.to(device)
+   256	        model.text_encoder.eval()
+   257	
+   258	    # One independent local Euler scheduler per stage.
+   259	    stage_schedulers = []
+   260	
+   261	    for stage_index in range(len(STAGES)):
+   262	        scheduler = copy.deepcopy(model.scheduler)
+   263	
+   264	        scheduler.set_timesteps(
+   265	            num_inference_steps=NUM_INFERENCE_STEPS,
+   266	            stage_index=stage_index,
+   267	            device=device,
+   268	        )
+   269	
+   270	        stage_schedulers.append(scheduler)
+   271	
+   272	    start_sigmas = model.scheduler.start_sigmas
+   273	    end_sigmas = model.scheduler.end_sigmas
+   274	
+   275	    print(f"[INFO] Global start sigmas: {start_sigmas}")
+   276	    print(f"[INFO] Global end sigmas: {end_sigmas}")
+   277	
+   278	    for row in rows:
+   279	        sample_id = row["sample_id"]
+   280	
+   281	        noisy_full, noisy_mask, noisy_metadata = (
+   282	            load_packed_tensor(
+   283	                row["noisy_packed_audio_latent"]
+   284	            )
+   285	        )
+   286	
+   287	        clean_full, clean_mask, _ = load_packed_tensor(
+   288	            row["clean_packed_audio_latent"]
+   289	        )
+   290	
+   291	        noisy_full = noisy_full.to(
+   292	            device=device,
+   293	            dtype=model.dtype,
+   294	        )
+   295	
+   296	        clean_full_device = clean_full.to(
+   297	            device=device,
+   298	            dtype=model.dtype,
+   299	        )
+   300	
+   301	        # Pyramid order:
+   302	        # 0 = low, 1 = medium, 2 = high.
+   303	        noisy_pyramid = model.get_pyramid_latent(
+   304	            noisy_full,
+   305	            len(model.stages) - 1,
+   306	        )
+   307	
+   308	        clean_pyramid = model.get_pyramid_latent(
+   309	            clean_full_device,
+   310	            len(model.stages) - 1,
+   311	        )
+   312	
+   313	        prompt = row.get(
+   314	            "text",
+   315	            "Denoise the dog bark audio and recover "
+   316	            "the clean sound.",
+   317	        )
+   318	
+   319	        # Keep the known working three-group DiT interface.
+   320	        text_batch = [prompt] * len(STAGES)
+   321	
+   322	        rand_idx = torch.zeros(
+   323	            len(STAGES),
+   324	            device=device,
+   325	            dtype=torch.bool,
+   326	        )
+   327	
+   328	        (
+   329	            prompt_embeds,
+   330	            prompt_attention_mask,
+   331	            pooled_prompt_embeds,
+   332	        ) = model.get_text_embeddings(
+   333	            text_batch,
+   334	            rand_idx,
+   335	            device,
+   336	        )
+   337	
+   338	        # These placeholders preserve the three-stage grouped
+   339	        # input format used during training. Only the active
+   340	        # stage output is used at each point.
+   341	        stage_placeholders = [
+   342	            latent.clone()
+   343	            for latent in noisy_pyramid
+   344	        ]
+   345	
+   346	        print()
+   347	        print(f"[INFO] Predicting: {sample_id}")
+   348	
+   349	        for stage_index, latent in enumerate(noisy_pyramid):
+   350	            print(
+   351	                f"[DEBUG] noisy stage {stage_index}: "
+   352	                f"shape={tuple(latent.shape)}, "
+   353	                f"mean={latent.float().mean().item():.6f}, "
+   354	                f"std={latent.float().std().item():.6f}"
+   355	            )
+   356	
+   357	        def integrate_stage(stage_index, start_latent):
+   358	            scheduler = stage_schedulers[stage_index]
+   359	
+   360	            # Reset in case more than one sample is predicted.
+   361	            scheduler._step_index = None
+   362	
+   363	            current = start_latent.clone()
+   364	
+   365	            for step_index in range(NUM_INFERENCE_STEPS):
+   366	                sample_list = []
+   367	
+   368	                for group_index in range(len(STAGES)):
+   369	                    if group_index == stage_index:
+   370	                        sample_list.append([current])
+   371	                    else:
+   372	                        sample_list.append(
+   373	                            [stage_placeholders[group_index]]
+   374	                        )
+   375	
+   376	                timestep_values = []
+   377	
+   378	                for group_index, group_scheduler in enumerate(
+   379	                    stage_schedulers
+   380	                ):
+   381	                    if group_index == stage_index:
+   382	                        timestep = group_scheduler.timesteps[
+   383	                            step_index
+   384	                        ]
+   385	                    else:
+   386	                        # Valid placeholder timestep. Its output
+   387	                        # is ignored.
+   388	                        timestep = group_scheduler.timesteps[0]
+   389	
+   390	                    timestep_values.append(
+   391	                        timestep.reshape(1)
+   392	                    )
+   393	
+   394	                timesteps = torch.cat(
+   395	                    timestep_values,
+   396	                    dim=0,
+   397	                ).to(
+   398	                    device=device,
+   399	                    dtype=model.dtype,
+   400	                )
+   401	
+   402	                model_outputs = model.dit(
+   403	                    sample=sample_list,
+   404	                    timestep_ratio=timesteps,
+   405	                    encoder_hidden_states=prompt_embeds,
+   406	                    encoder_attention_mask=(
+   407	                        prompt_attention_mask
+   408	                    ),
+   409	                    pooled_projections=(
+   410	                        pooled_prompt_embeds
+   411	                    ),
+   412	                )
+   413	
+   414	                if len(model_outputs) != len(STAGES):
+   415	                    raise RuntimeError(
+   416	                        "Unexpected DiT output count: "
+   417	                        f"{len(model_outputs)}"
+   418	                    )
+   419	
+   420	                predicted_velocity = model_outputs[
+   421	                    stage_index
+   422	                ]
+   423	
+   424	                scheduler_timestep = scheduler.timesteps[
+   425	                    step_index
+   426	                ]
+   427	
+   428	                current = scheduler.step(
+   429	                    model_output=predicted_velocity,
+   430	                    timestep=scheduler_timestep,
+   431	                    sample=current,
+   432	                ).prev_sample
+   433	
+   434	                if (
+   435	                    step_index == 0
+   436	                    or step_index
+   437	                    == NUM_INFERENCE_STEPS - 1
+   438	                    or (step_index + 1) % 5 == 0
+   439	                ):
+   440	                    sigma_after = scheduler.sigmas[
+   441	                        step_index + 1
+   442	                    ].item()
+   443	
+   444	                    print(
+   445	                        f"[DEBUG] stage={stage_index} "
+   446	                        f"step={step_index + 1}/"
+   447	                        f"{NUM_INFERENCE_STEPS} "
+   448	                        f"local_sigma={sigma_after:.6f} "
+   449	                        f"mean="
+   450	                        f"{current.float().mean().item():.6f} "
+   451	                        f"std="
+   452	                        f"{current.float().std().item():.6f}"
+   453	                    )
+   454	
+   455	            return current
+   456	
+   457	        # ==================================================
+   458	        # Stage 0: noisy low -> partial low endpoint
+   459	        # ==================================================
+   460	        stage0_start = noisy_pyramid[0]
+   461	
+   462	        stage0_endpoint = integrate_stage(
+   463	            stage_index=0,
+   464	            start_latent=stage0_start,
+   465	        )
+   466	
+   467	        stage0_end_sigma = float(end_sigmas[0])
+   468	
+   469	        clean_low_hat = (
+   470	            stage0_endpoint
+   471	            - stage0_end_sigma * noisy_pyramid[0]
+   472	        ) / (1.0 - stage0_end_sigma)
+   473	
+   474	        stage_placeholders[0] = stage0_endpoint
+   475	
+   476	        print(
+   477	            "[METRIC] stage 0 clean estimate MSE: "
+   478	            f"{mse(clean_low_hat, clean_pyramid[0]):.6f}"
+   479	        )
+   480	
+   481	        # ==================================================
+   482	        # Stage 1: connected medium start -> partial endpoint
+   483	        # ==================================================
+   484	        clean_low_up = upsample_to(
+   485	            clean_low_hat,
+   486	            noisy_pyramid[1],
+   487	        )
+   488	
+   489	        stage1_start_sigma = float(start_sigmas[1])
+   490	
+   491	        stage1_start = (
+   492	            stage1_start_sigma * noisy_pyramid[1]
+   493	            + (1.0 - stage1_start_sigma)
+   494	            * clean_low_up
+   495	        )
+   496	
+   497	        stage_placeholders[1] = stage1_start
+   498	
+   499	        stage1_endpoint = integrate_stage(
+   500	            stage_index=1,
+   501	            start_latent=stage1_start,
+   502	        )
+   503	
+   504	        stage1_end_sigma = float(end_sigmas[1])
+   505	
+   506	        clean_medium_hat = (
+   507	            stage1_endpoint
+   508	            - stage1_end_sigma * noisy_pyramid[1]
+   509	        ) / (1.0 - stage1_end_sigma)
+   510	
+   511	        stage_placeholders[1] = stage1_endpoint
+   512	
+   513	        print(
+   514	            "[METRIC] stage 1 clean estimate MSE: "
+   515	            f"{mse(clean_medium_hat, clean_pyramid[1]):.6f}"
+   516	        )
+   517	
+   518	        # ==================================================
+   519	        # Stage 2: connected high start -> fully clean endpoint
+   520	        # ==================================================
+   521	        clean_medium_up = upsample_to(
+   522	            clean_medium_hat,
+   523	            noisy_pyramid[2],
+   524	        )
+   525	
+   526	        stage2_start_sigma = float(start_sigmas[2])
+   527	
+   528	        stage2_start = (
+   529	            stage2_start_sigma * noisy_pyramid[2]
+   530	            + (1.0 - stage2_start_sigma)
+   531	            * clean_medium_up
+   532	        )
+   533	
+   534	        stage_placeholders[2] = stage2_start
+   535	
+   536	        predicted_clean = integrate_stage(
+   537	            stage_index=2,
+   538	            start_latent=stage2_start,
+   539	        )
+   540	
+   541	        # The training loss ignores padded positions. Force
+   542	        # those unconstrained positions back to zero before
+   543	        # evaluation, saving, and decoding.
+   544	        valid_mask_device = clean_mask.to(
+   545	            device=device,
+   546	            dtype=predicted_clean.dtype,
+   547	        )
+   548	
+   549	        predicted_clean = (
+   550	            predicted_clean * valid_mask_device
+   551	        )
+   552	
+   553	        if not torch.isfinite(predicted_clean).all():
+   554	            raise RuntimeError(
+   555	                "Prediction contains NaN or Inf."
+   556	            )
+   557	
+   558	        output_path = (
+   559	            OUTPUT_DIR
+   560	            / f"{sample_id}_predicted_clean.pt"
+   561	        )
+   562	
+   563	        save_object = {
+   564	            "pred_packed_audio": (
+   565	                predicted_clean.detach().cpu()
+   566	            ),
+   567	            "packed_audio": (
+   568	                predicted_clean.detach().cpu()
+   569	            ),
+   570	            "packed_audio_mask": noisy_mask.cpu(),
+   571	            "sample_id": sample_id,
+   572	            "inference_method": (
+   573	                "connected_coarse_to_fine_euler"
+   574	            ),
+   575	            "num_inference_steps_per_stage": (
+   576	                NUM_INFERENCE_STEPS
+   577	            ),
+   578	            "checkpoint_path": str(CHECKPOINT_PATH),
+   579	            "source_metadata": noisy_metadata,
+   580	        }
+   581	
+   582	        # Copy decoding metadata to the top level so the
+   583	        # timechunk decoder crops to the true latent and mel
+   584	        # lengths rather than using default dimensions.
+   585	        metadata_keys = (
+   586	            "sample_rate",
+   587	            "source_num_samples",
+   588	            "mel_shape",
+   589	            "original_mel_time",
+   590	            "mel_mean",
+   591	            "mel_std",
+   592	            "mel_vae_latent_shape",
+   593	            "latent_time",
+   594	            "padded_latent_time",
+   595	            "chunk_w",
+   596	            "packing_type",
+   597	        )
+   598	
+   599	        for metadata_key in metadata_keys:
+   600	            if metadata_key in noisy_metadata:
+   601	                save_object[metadata_key] = (
+   602	                    noisy_metadata[metadata_key]
+   603	                )
+   604	
+   605	        torch.save(save_object, output_path)
+   606	
+   607	        predicted_cpu = predicted_clean.detach().cpu()
+   608	
+   609	        print()
+   610	        print("[RESULT] Final latent evaluation")
+   611	        print(
+   612	            "  noisy vs clean MSE:      "
+   613	            f"{mse(noisy_full.cpu(), clean_full):.6f}"
+   614	        )
+   615	        print(
+   616	            "  predicted vs clean MSE:  "
+   617	            f"{mse(predicted_cpu, clean_full):.6f}"
+   618	        )
+   619	        print(
+   620	            "  noisy masked MSE:        "
+   621	            f"{masked_mse(noisy_full.cpu(), clean_full, clean_mask):.6f}"
+   622	        )
+   623	        print(
+   624	            "  predicted masked MSE:    "
+   625	            f"{masked_mse(predicted_cpu, clean_full, clean_mask):.6f}"
+   626	        )
+   627	        print(
+   628	            "  clean RMS:               "
+   629	            f"{rms(clean_full):.6f}"
+   630	        )
+   631	        print(
+   632	            "  noisy RMS:               "
+   633	            f"{rms(noisy_full.cpu()):.6f}"
+   634	        )
+   635	        print(
+   636	            "  predicted RMS:           "
+   637	            f"{rms(predicted_cpu):.6f}"
+   638	        )
+   639	        print(
+   640	            "  contains NaN:            "
+   641	            f"{torch.isnan(predicted_cpu).any().item()}"
+   642	        )
+   643	        print(
+   644	            "  contains Inf:            "
+   645	            f"{torch.isinf(predicted_cpu).any().item()}"
+   646	        )
+   647	        print(f"[INFO] Saved: {output_path}")
+   648	
+   649	    print()
+   650	    print("[INFO] Connected denoising inference complete.")
+   651	
+   652	
+   653	if __name__ == "__main__":
+   654	    with torch.no_grad():
+   655	        main()

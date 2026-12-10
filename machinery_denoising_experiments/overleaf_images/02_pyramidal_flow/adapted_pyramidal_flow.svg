@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="504pt" height="315pt" viewBox="0 0 504 315" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-29T02:51:39.973902</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.7.5, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 315 
+L 504 315 
+L 504 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 89.67168 47.01312 
+Q 97.542144 47.01312 104.518181 47.01312 
+" clip-path="url(#p69f860d865)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 101.318181 45.41312 
+L 104.518181 47.01312 
+L 101.318181 48.61312 
+z
+" clip-path="url(#p69f860d865)" style="stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 205.26912 47.01312 
+Q 213.139584 47.01312 220.115621 47.01312 
+" clip-path="url(#p69f860d865)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 216.915621 45.41312 
+L 220.115621 47.01312 
+L 216.915621 48.61312 
+z
+" clip-path="url(#p69f860d865)" style="stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 331.688448 47.01312 
+Q 339.558912 47.01312 346.534949 47.01312 
+" clip-path="url(#p69f860d865)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 343.334949 45.41312 
+L 346.534949 47.01312 
+L 343.334949 48.61312 
+z
+" clip-path="url(#p69f860d865)" style="stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 419.001408 60.45732 
+L 419.001408 76.10148 
+L 54.254592 76.10148 
+" clip-path="url(#p69f860d865)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 54.254592 76.10148 
+Q 54.254592 101.03436 54.254592 125.072813 
+" clip-path="url(#p69f860d865)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 55.854592 121.872813 
+L 54.254592 125.072813 
+L 52.654592 121.872813 
+z
+" clip-path="url(#p69f860d865)" style="stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 211.171968 76.10148 
+Q 211.171968 96.63444 211.171968 116.272973 
+" clip-path="url(#p69f860d865)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 212.771968 113.072973 
+L 211.171968 116.272973 
+L 209.571968 113.072973 
+z
+" clip-path="url(#p69f860d865)" style="stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 419.001408 76.10148 
+Q 419.001408 92.47896 419.001408 107.962013 
+" clip-path="url(#p69f860d865)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 420.601408 104.762013 
+L 419.001408 107.962013 
+L 417.401408 104.762013 
+z
+" clip-path="url(#p69f860d865)" style="stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 92.623104 142.34472 
+Q 130.991616 142.34472 168.465701 142.34472 
+" clip-path="url(#p69f860d865)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 165.265701 140.74472 
+L 168.465701 142.34472 
+L 165.265701 143.94472 
+z
+" clip-path="url(#p69f860d865)" style="stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 252.983808 142.34472 
+Q 313.979904 142.34472 374.081573 142.34472 
+" clip-path="url(#p69f860d865)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 370.881573 140.74472 
+L 374.081573 142.34472 
+L 370.881573 143.94472 
+z
+" clip-path="url(#p69f860d865)" style="stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 419.24736 175.833 
+Q 419.24736 192.9438 419.24736 209.160173 
+" clip-path="url(#p69f860d865)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 420.84736 205.960173 
+L 419.24736 209.160173 
+L 417.64736 205.960173 
+z
+" clip-path="url(#p69f860d865)" style="stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 13.42656 252.09828 
+L 490.57344 252.09828 
+" clip-path="url(#p69f860d865)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 13.42656 60.45732 
+L 89.67168 60.45732 
+L 89.67168 33.56892 
+L 13.42656 33.56892 
+z
+" clip-path="url(#p69f860d865)" style="fill: #ffffff; stroke-dasharray: 3.2,1.6; stroke-dashoffset: 0; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 105.412608 60.45732 
+L 205.26912 60.45732 
+L 205.26912 33.56892 
+L 105.412608 33.56892 
+z
+" clip-path="url(#p69f860d865)" style="fill: #ffffff; stroke-dasharray: 3.2,1.6; stroke-dashoffset: 0; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 221.010048 60.45732 
+L 331.688448 60.45732 
+L 331.688448 33.56892 
+L 221.010048 33.56892 
+z
+" clip-path="url(#p69f860d865)" style="fill: #ffffff; stroke-dasharray: 3.2,1.6; stroke-dashoffset: 0; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 347.429376 60.45732 
+L 490.57344 60.45732 
+L 490.57344 33.56892 
+L 347.429376 33.56892 
+z
+" clip-path="url(#p69f860d865)" style="fill: #ffffff; stroke-dasharray: 3.2,1.6; stroke-dashoffset: 0; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 15.88608 158.7222 
+L 92.623104 158.7222 
+L 92.623104 125.96724 
+L 15.88608 125.96724 
+z
+" clip-path="url(#p69f860d865)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 169.360128 167.52204 
+L 252.983808 167.52204 
+L 252.983808 117.1674 
+L 169.360128 117.1674 
+z
+" clip-path="url(#p69f860d865)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 374.976 175.833 
+L 463.51872 175.833 
+L 463.51872 108.85644 
+L 374.976 108.85644 
+z
+" clip-path="url(#p69f860d865)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 354.316032 237.92076 
+L 484.178688 237.92076 
+L 484.178688 210.0546 
+L 354.316032 210.0546 
+z
+" clip-path="url(#p69f860d865)" style="fill: #ffffff; stroke-dasharray: 3.2,1.6; stroke-dashoffset: 0; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 15.88608 237.92076 
+L 320.86656 237.92076 
+L 320.86656 210.0546 
+L 15.88608 210.0546 
+z
+" clip-path="url(#p69f860d865)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font: 700 9px 'DejaVu Sans'; text-anchor: start" x="13.42656" y="19.430437" transform="rotate(-0 13.42656 19.430437)">(a) Adapted PF: connected coarse-to-fine inference</text>
+   </g>
+   <g id="text_2">
+    <text style="font: 8px 'DejaVu Sans'" transform="translate(14.915995 44.437558)">Noisy motor audio</text>
+    <text style="font: 8px 'DejaVu Sans'" transform="translate(25.42912 54.003683)">44.1 kHz; 3 s</text>
+   </g>
+   <g id="text_3">
+    <text style="font: 8px 'DejaVu Sans'" transform="translate(116.820239 44.437558)">Normalized log-Mel</text>
+    <text style="font: 8px 'DejaVu Sans'" transform="translate(134.176489 54.003683)">128 × 259</text>
+   </g>
+   <g id="text_4">
+    <text style="font: 8px 'DejaVu Sans'" transform="translate(241.404248 44.437558)">Pad to 128 × 288</text>
+    <text style="font: 8px 'DejaVu Sans'" transform="translate(239.877373 54.003683)">Pixel-unshuffle ×4</text>
+   </g>
+   <g id="text_5">
+    <text style="font: 7.5px 'DejaVu Sans'" transform="translate(357.020939 44.59853)">Packed tensor: 16 × 1 × 32 × 72</text>
+    <text style="font: 7.5px 'DejaVu Sans'" transform="translate(374.396916 53.566772)">Bilinear spatial pyramid</text>
+   </g>
+   <g id="text_6">
+    <text style="font: 7px 'DejaVu Sans'; text-anchor: middle" x="252.983808" y="70.210963" transform="rotate(-0 252.983808 70.210963)">Observed noisy pyramid supplies the start and stage transitions</text>
+   </g>
+   <g id="text_7">
+    <text style="font: 7.5px 'DejaVu Sans'" transform="translate(24.927834 135.446009)">Stage 1: coarse</text>
+    <text style="font: 7.5px 'DejaVu Sans'" transform="translate(41.570803 144.414251)">8 × 18</text>
+    <text style="font: 7.5px 'DejaVu Sans'" transform="translate(29.782912 153.382493)">8 Euler steps</text>
+   </g>
+   <g id="text_8">
+    <text style="font: 7.5px 'DejaVu Sans'" transform="translate(181.497163 135.446009)">Stage 2: middle</text>
+    <text style="font: 7.5px 'DejaVu Sans'" transform="translate(196.102241 144.414251)">16 × 36</text>
+    <text style="font: 7.5px 'DejaVu Sans'" transform="translate(186.700288 153.382493)">8 Euler steps</text>
+   </g>
+   <g id="text_9">
+    <text style="font: 7.5px 'DejaVu Sans'" transform="translate(395.331735 135.446009)">Stage 3: fine</text>
+    <text style="font: 7.5px 'DejaVu Sans'" transform="translate(404.177633 144.414251)">32 × 72</text>
+    <text style="font: 7.5px 'DejaVu Sans'" transform="translate(394.77568 153.382493)">8 Euler steps</text>
+   </g>
+   <g id="text_10">
+    <text style="font: 7px 'DejaVu Sans'" transform="translate(105.00685 115.402663)">Estimate clean</text>
+    <text style="font: 7px 'DejaVu Sans'" transform="translate(101.872163 123.773022)">Upsample + mix</text>
+   </g>
+   <g id="text_11">
+    <text style="font: 7px 'DejaVu Sans'" transform="translate(287.995138 115.402663)">Estimate clean</text>
+    <text style="font: 7px 'DejaVu Sans'" transform="translate(284.860451 123.773022)">Upsample + mix</text>
+   </g>
+   <g id="text_12">
+    <text style="font: 700 8px 'DejaVu Sans'; text-anchor: middle" x="210.680064" y="184.85357" transform="rotate(-0 210.680064 184.85357)">One shared pretrained PF transformer across all three stages</text>
+   </g>
+   <g id="text_13">
+    <text style="font: 7.5px 'DejaVu Sans'; text-anchor: middle" x="210.680064" y="198.435491" transform="rotate(-0 210.680064 198.435491)">Fixed prompt: “machinery audio”; text encoder frozen</text>
+   </g>
+   <g id="text_14">
+    <text style="font: 7.5px 'DejaVu Sans'" transform="translate(382.96904 221.57309)">Pixel shuffle + crop</text>
+    <text style="font: 7.5px 'DejaVu Sans'" transform="translate(371.461813 230.541332)">Clean log-Mel: 128 × 259</text>
+   </g>
+   <g id="text_15">
+    <text style="font: 7.5px 'DejaVu Sans'" transform="translate(51.392726 221.57309)">Retained backbone: input projection → 8 joint-attention blocks</text>
+    <text style="font: 7.5px 'DejaVu Sans'" transform="translate(81.576125 230.541332)">→ 16 single-stream blocks → output projection</text>
+   </g>
+   <g id="text_16">
+    <text style="font: 700 9px 'DejaVu Sans'; text-anchor: start" x="15.88608" y="264.324161" transform="rotate(-0 15.88608 264.324161)">(b) Changes relative to video PF</text>
+   </g>
+   <g id="text_17">
+    <text style="font: 7.4px 'DejaVu Sans'; text-anchor: start" x="15.88608" y="277.117578" transform="rotate(-0 15.88608 277.117578)">ADDED / CHANGED: waveform → log-Mel → direct packing; paired noisy-to-clean flow.</text>
+   </g>
+   <g id="text_18">
+    <text style="font: 7.1px 'DejaVu Sans'; text-anchor: start" x="15.88608" y="289.256796" transform="rotate(-0 15.88608 289.256796)">NOT USED: video VAE encoder/decoder; multi-frame autoregressive history; Gaussian restart/renoising.</text>
+   </g>
+   <g id="text_19">
+    <text style="font: 7.2px 'DejaVu Sans'; text-anchor: start" x="15.88608" y="301.50639" transform="rotate(-0 15.88608 301.50639)">RETAINED: shared transformer, spatial pyramid, scheduler structure. One temporal slice (T = 1).</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p69f860d865">
+   <rect x="6.048" y="4.725" width="491.904" height="305.55"/>
+  </clipPath>
+ </defs>
+</svg>

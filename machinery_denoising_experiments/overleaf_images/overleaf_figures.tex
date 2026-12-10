@@ -1,0 +1,55 @@
+% Upload overleaf_images to the project root. Requires \usepackage{graphicx}.
+% Paste the individual blocks at the locations indicated; do not add all four
+% repeatedly if an earlier pipeline figure is already present.
+
+% 1. Immediately after \section{Methods}; replaces the earlier pipeline block.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{overleaf_images/01_end_to_end/denoising_classification_pipeline.pdf}
+\caption{Machinery condition-classification pipeline. Noisy waveforms are
+converted to normalized log-Mel spectrograms. Either PF or FlowSE produces a
+denoised representation for CNN--TCN classification. The direct noisy-input
+path provides a comparison. Paths are evaluated separately.}
+\label{fig:pipeline}
+\end{figure}
+
+% 2. After the PF Training Objective and Inference subsection.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{overleaf_images/02_pyramidal_flow/adapted_pyramidal_flow.pdf}
+\caption{Our adaptation of Pyramidal Flow \cite{b5}. The connected spatial
+pyramid and a single shared pretrained transformer are retained. Stage sizes
+denote packed spatial dimensions. Dashed boxes mark adapted interfaces.
+Observed noisy spectrograms replace the Gaussian starting state, and direct
+packing replaces video VAE encoding. At inference, estimated clean structure
+is upsampled and mixed with the noisy next-scale representation. The lower
+panel lists the main changes. This is a schematic of our implementation.}
+\label{fig:adapted_pf}
+\end{figure*}
+
+% 3. After the FlowSE Training Objective and Inference subsection.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{overleaf_images/03_flowse/adapted_flowse.pdf}
+\caption{Our adaptation of FlowSE \cite{b4}. The conditional DiT and
+Gaussian-to-clean flow are retained. The noisy log-Mel spectrogram is a separate
+condition throughout integration. The model uses 128 Mel bands and random
+initialization. The retained text branch receives a null token. Dashed boxes
+mark adapted interfaces. Predicted Mel outputs feed the classifier directly,
+without a vocoder. This is a schematic of our implementation.}
+\label{fig:adapted_flowse}
+\end{figure*}
+
+% 4. After the CNN--TCN Condition Classifier subsection.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{overleaf_images/04_cnn_tcn/adapted_cnn_tcn.pdf}
+\caption{CNN--TCN architecture adapted from Liu et al. \cite{b1}.
+Three Conv1d blocks feed two residual temporal blocks, global pooling, and a
+three-class head. Tensor sizes omit the batch dimension. Dashed boxes mark
+adapted interfaces. Our input is a normalized log-Mel spectrogram rather than
+the published CEEMDAN-derived representation. The lower panel shows our
+temporal-block implementation; its padding and residual details are local
+choices rather than an author-code reproduction.}
+\label{fig:adapted_cnn_tcn}
+\end{figure*}

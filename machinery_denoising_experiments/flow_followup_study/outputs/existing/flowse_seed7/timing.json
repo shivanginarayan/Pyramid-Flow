@@ -1,0 +1,5 @@
+{
+  "n_timed": 159,
+  "mean_seconds": 0.40147585152947113,
+  "note": "Incidental inference times; first call included, no model loading or file I/O; not a controlled benchmark."
+}

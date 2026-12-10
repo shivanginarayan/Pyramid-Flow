@@ -1,0 +1,96 @@
+{
+  "selected_policy": "learned",
+  "cv_results": [
+    {
+      "policy": "fixed_noisy",
+      "fraction_denoised": 0.0,
+      "accuracy": 0.9810126582278481,
+      "macro_f1": 0.9808870086958925,
+      "fault_recall": 0.9824561403508771,
+      "n_fault": 57,
+      "fault_correct": 56,
+      "false_alarms": 1,
+      "n_nonfault": 101,
+      "confusion_matrix": [
+        [
+          46,
+          1,
+          1
+        ],
+        [
+          0,
+          56,
+          1
+        ],
+        [
+          0,
+          0,
+          53
+        ]
+      ]
+    },
+    {
+      "policy": "fixed_denoised",
+      "fraction_denoised": 1.0,
+      "accuracy": 0.9683544303797469,
+      "macro_f1": 0.9688837773944158,
+      "fault_recall": 0.9473684210526315,
+      "n_fault": 57,
+      "fault_correct": 54,
+      "false_alarms": 0,
+      "n_nonfault": 101,
+      "confusion_matrix": [
+        [
+          46,
+          0,
+          2
+        ],
+        [
+          0,
+          54,
+          3
+        ],
+        [
+          0,
+          0,
+          53
+        ]
+      ]
+    },
+    {
+      "policy": "learned",
+      "fraction_denoised": 0.22784810126582278,
+      "accuracy": 0.9873417721518988,
+      "macro_f1": 0.9867349619122668,
+      "fault_recall": 1.0,
+      "n_fault": 57,
+      "fault_correct": 57,
+      "false_alarms": 0,
+      "n_nonfault": 101,
+      "confusion_matrix": [
+        [
+          46,
+          0,
+          2
+        ],
+        [
+          0,
+          57,
+          0
+        ],
+        [
+          0,
+          0,
+          53
+        ]
+      ]
+    }
+  ],
+  "validation_pairs": 158,
+  "validation_sources": 54,
+  "classifier_checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/2d_cnn_classifier/seed_sensitivity/seed_42_job_49999/best.pt",
+  "forest_seed": 42,
+  "denoiser_steps": 8,
+  "selection": "highest group-CV macro-F1 with fault recall within 0.02 of best fixed; ties prefer less denoising",
+  "caveat": "CV is grouped by source clip, but validation selected the existing model checkpoints; test was previously inspected"
+}

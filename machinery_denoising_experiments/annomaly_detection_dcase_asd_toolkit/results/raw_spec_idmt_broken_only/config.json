@@ -1,0 +1,20 @@
+{
+  "upstream_commit": "7601d673ef2ed5a2424965cac755365cf7112c5f",
+  "recipe": "ASDKit raw_spec time_mean frontend and cosine 1-nearest-neighbor score",
+  "normal_states": [
+    "good",
+    "heavyload"
+  ],
+  "anomaly_state": "broken",
+  "reference": "219 good + 234 heavyload PF-denoised training mixtures, 161 source clips",
+  "evaluation": "All 159 existing test mixtures: 102 normal, 57 broken",
+  "reference_manifests": [
+    "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/annomaly_detection_dcase_asd_toolkit/pf_train_normals/manifest.csv",
+    "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/annomaly_detection_dcase_asd_toolkit/pf_train_heavyload/manifest.csv"
+  ],
+  "pf_checkpoint": "/Users/920002990/Pyramid-Flow/audio_checkpoints_idmt_directmel_full/best.pt",
+  "pf_steps_per_stage": 8,
+  "pair_manifest_sha256": "92f07a42ad016feaf59c2d504fcb27f6c8cf7fbdd5046fdc136a70a6f273f508",
+  "pf_test_results_sha256": "c8988b56a7c46cc6aacb78753436901a6951d5b5207c033c0245ab0704f66379",
+  "limitation": "Operating-state-normal IDMT experiment, not official DCASE evaluation; machine/session independence is unestablished."
+}

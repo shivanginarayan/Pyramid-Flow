@@ -1,0 +1,25 @@
+{
+  "stats": {
+    "sample_rate": 44100,
+    "n_fft": 2048,
+    "hop_length": 512,
+    "n_mels": 128,
+    "power": 2.0,
+    "log_epsilon": 1e-06,
+    "global_mean": 0.8941417349158404,
+    "global_std": 2.0910261968923516,
+    "percentiles": {
+      "0.001": -4.504385471343994,
+      "0.01": -3.2139081954956055,
+      "0.05": -1.9551221132278442,
+      "0.5": 0.6190530061721802,
+      "0.95": 4.686029434204102,
+      "0.99": 8.874732971191406,
+      "0.999": 9.725482940673828
+    },
+    "training_clips": 248,
+    "total_mel_values": 8221696
+  },
+  "stats_sha256": "bbb906db36ed77169ff7393b8877ee8543302cd0c6e18b7edc74b3060b347819",
+  "note": "Existing training normalization; no new scaling, fitting, mixing, or paired clean targets."
+}

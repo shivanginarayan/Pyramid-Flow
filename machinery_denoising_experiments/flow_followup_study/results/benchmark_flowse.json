@@ -1,0 +1,10 @@
+{
+  "method": "flowse",
+  "device": "NVIDIA A100 80GB PCIe",
+  "clips": 30,
+  "warmups": 3,
+  "mean_ms": 398.364741007487,
+  "median_ms": 398.40460205078125,
+  "peak_allocated_gib": 1.2862043380737305,
+  "note": "Original precisions retained; PF memory includes frozen text encoder. Same ordered 30 clips. Loading, transfers and I/O excluded."
+}

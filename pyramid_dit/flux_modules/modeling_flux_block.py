@@ -303,6 +303,10 @@ class SequenceParallelVarlenSelfAttentionWithT5Mask:
             key = key.transpose(1, 2)
             value = value.transpose(1, 2)
 
+            # print("\n[DEBUG attn] q shape:", tuple(query.shape))
+            # print("[DEBUG attn] k shape:", tuple(key.shape))
+            # print("[DEBUG attn] v shape:", tuple(value.shape))
+
             stage_hidden_states = F.scaled_dot_product_attention(
                 query, key, value, dropout_p=0.0, is_causal=False, attn_mask=attention_mask[i_p],
             )

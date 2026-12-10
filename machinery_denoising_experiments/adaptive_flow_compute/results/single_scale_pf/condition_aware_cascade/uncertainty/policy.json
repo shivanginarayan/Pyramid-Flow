@@ -1,0 +1,12 @@
+{
+  "alpha": 0.1,
+  "seed": 42,
+  "route_threshold": 0.9009909999999999,
+  "temperature": 6.003526653534274,
+  "nonconformity_quantile": 0.9969825847359637,
+  "calibration_sources": 18,
+  "quantile_rank": 18,
+  "scope": "exploratory; base neural checkpoints were selected on this validation set",
+  "deployment": "singleton prediction set gives a label; empty or multi-class set gives uncertain",
+  "statistical_limit": "exchangeability of independent source groups is required for coverage theory; independent motors are absent here"
+}

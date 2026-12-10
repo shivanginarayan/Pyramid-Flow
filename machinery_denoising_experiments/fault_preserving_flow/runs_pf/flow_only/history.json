@@ -1,0 +1,32 @@
+[
+  {
+    "epoch": 1,
+    "train_pairs": 711,
+    "train_flow": 0.39065245293740986,
+    "train_ce": 1.7285614350349305,
+    "val_flow": 0.3764376031069816,
+    "val_ce": 1.4851636348795545,
+    "elapsed_seconds": 128.96828384231776,
+    "partial_epoch": false
+  },
+  {
+    "epoch": 2,
+    "train_pairs": 711,
+    "train_flow": 0.3498291268672286,
+    "train_ce": 1.7200390102110505,
+    "val_flow": 0.37534805307094055,
+    "val_ce": 1.514451737164313,
+    "elapsed_seconds": 264.93971819011495,
+    "partial_epoch": false
+  },
+  {
+    "epoch": 3,
+    "train_pairs": 711,
+    "train_flow": 0.34803242772901444,
+    "train_ce": 1.725688351705311,
+    "val_flow": 0.3752070649326602,
+    "val_ce": 1.4998252388485889,
+    "elapsed_seconds": 401.46117482241243,
+    "partial_epoch": false
+  }
+]

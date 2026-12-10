@@ -1,0 +1,18 @@
+[02_iterative_wiener] 20/159
+[02_iterative_wiener] 40/159
+[02_iterative_wiener] 60/159
+[02_iterative_wiener] 80/159
+[02_iterative_wiener] 100/159
+[02_iterative_wiener] 120/159
+[02_iterative_wiener] 140/159
+[02_iterative_wiener] 159/159
+Method: 02_iterative_wiener
+N: 159
+Mean noisy normalized log-mel MSE: 2.761666
+Mean denoised normalized log-mel MSE: 12.448152
+Relative MSE reduction: -350.75%
+Samples improved: 23/159
+Mean noisy waveform SNR: 0.189 dB
+Mean denoised waveform SNR: -0.059 dB
+Mean SNR improvement: -0.247 dB
+Mean runtime/sample: 0.765734 s

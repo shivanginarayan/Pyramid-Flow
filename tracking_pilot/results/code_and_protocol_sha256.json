@@ -1,0 +1,19 @@
+{
+  "tracking_pilot/results/sequence_manifest.csv": "8b60c86bb0248bf0fd2dd9d05b98e1a71db62ec082303398dd88bb65c759b177",
+  "tracking_pilot/protocol/PROTOCOL.md": "5d9863a35d2af37fde79f5fe6a0369e0c1bc20e2afce6dc59621019e95ae0f6a",
+  "tracking_pilot/code/audit_checkpoints.py": "a89cab0ffd4d158ac539938d7a3c985cf8d7193a7694f1cb0ac71baf3b6cc376",
+  "tracking_pilot/code/check_verifier.py": "21469c92727c95bc2de8168d7558e7fc54959cbbe3f965d8b60ceca43c04993e",
+  "tracking_pilot/code/evaluate_real.py": "de7725c6e6aef0796c35c2346049b3cc8e17a1e0b159a793888437ec4633d03b",
+  "tracking_pilot/code/export_previews.py": "5a516b51349153ca09cf161b828bf07cc98c16c4eb39f1d3b733398ac843a3b4",
+  "tracking_pilot/code/generate.py": "00cd17f1427d241e3199ff23564f6b7ba1edef89725e8984bc3fe2abb075f55d",
+  "tracking_pilot/code/generate_batch.py": "4abdc024dc53b5d07337faf16098d49937f171835d73ac216fed0d3580ad5a56",
+  "tracking_pilot/code/motion_audit.py": "f92b9186ea13ed77205f389528647977c9d2d57eb3b70bfa77c977e538e48fbb",
+  "tracking_pilot/code/plot_results.py": "bcc81af48a6ef1d241e56f2dc64af92f66b7f8cdd89ebb9c13763a7d83923241",
+  "tracking_pilot/code/prepare.py": "0e798b08ab0bdcfea65205cb3252362f1bd9672d478de6d4722f7a25f5054971",
+  "tracking_pilot/code/summarize_pilot.py": "f8d682f3c624664eacb57e43ef78b8d7dc95a5bdffec431fb97f4b7851723b89",
+  "tracking_pilot/code/train_tracker.py": "c516bdadde89dd128d3aeaaef26814e5010103592c0616331c25a8d26de94c58",
+  "tracking_pilot/code/verify_candidates.py": "eca682bfcdf6b76e35da2c62c9821d7fff1d4509541b0b75035b3dc2a9f450a6",
+  "tracking_pilot/results/standard/candidates_manifest.csv": "0dc082f6330003e105bb9b6e8fe5e353531774d74bbdc2c8e94f0dd9c87e6f2a",
+  "tracking_pilot/results/standard/candidate_verification/trajectories.csv": "2604a20695fe57e004e007b8509d888ca98ed8e305cb84bf1f2c43b0549f5a29",
+  "tracking_pilot/results/standard/tracker_training/protocol.json": "2414e9f0bc669aef4049154a762e3324e6724627c1a53072d026f0ca7df8343c"
+}

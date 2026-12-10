@@ -1,0 +1,33 @@
+Method: imcra-issa/mcra_osa
+N: 159
+Mean noisy normalized log-mel MSE: 2.761666
+Mean denoised normalized log-mel MSE: 10.234978
+Relative MSE reduction: -270.61%
+Samples improved: 23/159
+Mean noisy waveform SNR: 0.189 dB
+Mean denoised waveform SNR: -0.422 dB
+Mean SNR improvement: -0.611 dB
+Mean runtime/sample: 0.059883 s
+
+By snr_db:
+         n  noisy_mse  denoised_mse  snr_gain
+snr_db                                       
+-6.0    50   4.126836      8.455473  4.789208
+ 0.0    54   2.719250     10.081906 -0.217519
+ 6.0    55   1.562248     12.003000 -5.906042
+
+By motor_state:
+              n  noisy_mse  denoised_mse  snr_gain
+motor_state                                       
+broken       57   0.867638     12.079815 -0.325612
+good         48   1.553308     11.662751 -0.518418
+heavyload    54   5.835014      7.018520 -0.993963
+
+By noise_class:
+                 n  noisy_mse  denoised_mse  snr_gain
+noise_class                                          
+air compressor  33   2.629203     10.642113  0.157935
+drill           32   2.646423     10.351426 -1.181867
+grinder         33   3.437948      9.356824 -0.479089
+jackhammer      29   2.028490     10.792927 -1.057657
+saw             32   2.980538     10.098630 -0.563377

@@ -1,0 +1,66 @@
+{
+  "experiment": "Our Data A full-recording benchmark; not the paper's unknown 18.75 s excerpts",
+  "sources": [
+    {
+      "path": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/imcra-issa/dataset_a_acoustic/0Nm_Normal.mat",
+      "sha256": "2b3ff16a9fb43fa929988484e1e390d31e1da0241c90b0d1279eb8ef29010066",
+      "state": "normal",
+      "sample_rate": 51200,
+      "original_samples": 3072000,
+      "resampled_samples": 2646000
+    },
+    {
+      "path": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/imcra-issa/dataset_a_acoustic/0Nm_BPFI_03.mat",
+      "sha256": "d5bdb08a3ca0e4d05d670ad3dce2cda22a67beebd6548b7fe332929ae9c30f24",
+      "state": "inner_0p3",
+      "sample_rate": 51200,
+      "original_samples": 3072000,
+      "resampled_samples": 2646000
+    },
+    {
+      "path": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/imcra-issa/dataset_a_acoustic/0Nm_BPFI_10.mat",
+      "sha256": "15f62152a69011ceaec4f518d287b67a5f15d0198be5d65076b38618db5184a7",
+      "state": "inner_1p0",
+      "sample_rate": 51200,
+      "original_samples": 3072000,
+      "resampled_samples": 2646000
+    },
+    {
+      "path": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/imcra-issa/dataset_a_acoustic/0Nm_BPFO_03.mat",
+      "sha256": "30c769bda061f714b01f51e2e8e7d876e4c5d311480335bb9d97876cc6eb106b",
+      "state": "outer_0p3",
+      "sample_rate": 51200,
+      "original_samples": 3072000,
+      "resampled_samples": 2646000
+    },
+    {
+      "path": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/imcra-issa/dataset_a_acoustic/0Nm_BPFO_10.mat",
+      "sha256": "db846869053997bacd23773a8a077251183b2ebae0cc3844d1fde8cfe9f97849",
+      "state": "outer_1p0",
+      "sample_rate": 51200,
+      "original_samples": 3072000,
+      "resampled_samples": 2646000
+    }
+  ],
+  "seed": 42,
+  "snr_levels_db": [
+    -20,
+    -15,
+    -10,
+    -5,
+    0,
+    5,
+    10,
+    15,
+    20
+  ],
+  "clip_seconds": 3,
+  "original_rate": 51200,
+  "target_rate": 44100,
+  "resampling": "torchaudio.functional.resample, sinc_interp_kaiser, lowpass_filter_width=64, rolloff=0.99; full 60 s resampled before clipping",
+  "split_rule": "Per source: clips 0-12 train, 13 guard, 14-16 validation, 17 guard, 18-19 test",
+  "gaussian_noise": "One independent standard-normal draw per clean clip and SNR, scaled to requested RMS SNR; no peak clipping; float WAV",
+  "logmel": "TorchAudio MelSpectrogram, FFT 2048, hop 512, 128 bins, power 2, log(mel + 1e-6)",
+  "total_clean_clips": 100,
+  "total_pairs": 810
+}

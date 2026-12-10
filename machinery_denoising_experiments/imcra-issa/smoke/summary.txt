@@ -1,0 +1,26 @@
+Method: imcra-issa/smoke
+N: 2
+Mean noisy normalized log-mel MSE: 0.934665
+Mean denoised normalized log-mel MSE: 5.919304
+Relative MSE reduction: -533.31%
+Samples improved: 0/2
+Mean noisy waveform SNR: 3.000 dB
+Mean denoised waveform SNR: 0.342 dB
+Mean SNR improvement: -2.658 dB
+Mean runtime/sample: 0.150530 s
+
+By snr_db:
+        n  noisy_mse  denoised_mse  snr_gain
+snr_db                                      
+0.0     1   1.289925      5.216527  0.337161
+6.0     1   0.579405      6.622081 -5.653382
+
+By motor_state:
+             n  noisy_mse  denoised_mse  snr_gain
+motor_state                                      
+good         2   0.934665      5.919304  -2.65811
+
+By noise_class:
+                n  noisy_mse  denoised_mse  snr_gain
+noise_class                                         
+air compressor  2   0.934665      5.919304  -2.65811

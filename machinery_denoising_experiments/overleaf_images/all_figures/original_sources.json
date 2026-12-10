@@ -1,0 +1,47 @@
+[
+  {
+    "filename": "original_pyramidal_flow",
+    "source": "https://arxiv.org/pdf/2410.05954",
+    "citation": "Jin et al., Pyramidal Flow Matching for Efficient Video Generative Modeling, ICLR 2025 (b5).",
+    "figure": "Figure 2",
+    "pdf_page": 4,
+    "crop_points_top_left": [
+      107,
+      74,
+      505,
+      205
+    ],
+    "source_sha256": "6893963ea0a9b1c6f669212a179098c91c1603c60f01b0b4379a9cb9ceaa5699",
+    "treatment": "Cropped from original PDF; artwork and colors unchanged; external caption excluded."
+  },
+  {
+    "filename": "original_flowse",
+    "source": "https://www.isca-archive.org/interspeech_2025/wang25s_interspeech.pdf",
+    "citation": "Wang et al., FlowSE: Efficient and High-Quality Speech Enhancement via Flow Matching, Interspeech 2025 (b4).",
+    "figure": "Figure 1",
+    "pdf_page": 2,
+    "crop_points_top_left": [
+      311,
+      73,
+      541,
+      278
+    ],
+    "source_sha256": "0f9edb5f0123db3e1620458d36e6d85ce35c4ba9f3873a243871b4d6b885e8d9",
+    "treatment": "Cropped from original PDF; artwork and colors unchanged; external caption excluded."
+  },
+  {
+    "filename": "original_cnn_tcn",
+    "source": "https://doi.org/10.1016/j.measurement.2025.118482",
+    "citation": "Liu et al., Acoustic fault diagnosis method for rotating machinery based on improved spectral subtraction and CNN-TCN model, Measurement 256, 118482, 2025 (b1).",
+    "figure": "Figure 4",
+    "pdf_page": 6,
+    "crop_points_top_left": [
+      37,
+      51,
+      289,
+      405
+    ],
+    "source_sha256": "8c0ded7f75481e6e8b9997e6fc78da9327c624a4bdbf9a1271cbd0eeaf68b476",
+    "treatment": "Cropped from original PDF; artwork and colors unchanged; external caption excluded."
+  }
+]

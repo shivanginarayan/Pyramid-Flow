@@ -1,0 +1,12 @@
+{
+  "method": "PF + inverse Mel (TorchAudio gels, nonnegative clamp) + noisy phase",
+  "n": 159,
+  "mean_noisy_snr_db": 0.1886672162208763,
+  "mean_pf_reconstructed_snr_db": 5.262954843010207,
+  "mean_snr_gain_db": 5.07428762678933,
+  "improved_waveform_snr_n": 147,
+  "mean_noisy_mel_roundtrip_snr_db": -0.04814327881466338,
+  "mean_clean_mel_roundtrip_snr_db": 12.160132658066699,
+  "mean_direct_pf_mel_mse": 0.4719995347110631,
+  "mean_reconstructed_waveform_mel_mse": 0.5190071065712974
+}

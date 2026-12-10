@@ -1,0 +1,150 @@
+{
+  "manifest_sha256": "4c2b373d685e42a5372b7b770f786d4c46ed608b8e943f289ed8ac5461935ecd",
+  "classifiers": [
+    {
+      "method": "noisy",
+      "training": "clean",
+      "seed": 7,
+      "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/cnn_tcn_classifier/runs/clean_seed7/best.pt",
+      "checkpoint_epoch": 30,
+      "checkpoint_sha256": "4d0652e62cf7f4b09e2b0a493ad3efa1ef9981a8bc9a5e542e3c2eaaa1fe0826"
+    },
+    {
+      "method": "noisy",
+      "training": "clean",
+      "seed": 42,
+      "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/cnn_tcn_classifier/runs/clean_seed42/best.pt",
+      "checkpoint_epoch": 35,
+      "checkpoint_sha256": "562a74b6179be3649513a9ef34cf074d9ba78ebe38a72c0347fe133221230c84"
+    },
+    {
+      "method": "noisy",
+      "training": "clean",
+      "seed": 123,
+      "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/cnn_tcn_classifier/runs/clean_seed123/best.pt",
+      "checkpoint_epoch": 7,
+      "checkpoint_sha256": "81c359c3ee9612cc6310bd6b01c0d19ca70c2e31069e354fea27245afe4ac0ce"
+    },
+    {
+      "method": "noisy",
+      "training": "noisy",
+      "seed": 7,
+      "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/cnn_tcn_classifier/runs/noisy_seed7/best.pt",
+      "checkpoint_epoch": 139,
+      "checkpoint_sha256": "b759b67bc8ba62ea705bc03f0edeeb5e08466d2e8d5a06bf41db652b13f0eb88"
+    },
+    {
+      "method": "noisy",
+      "training": "noisy",
+      "seed": 42,
+      "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/cnn_tcn_classifier/runs/noisy_seed42/best.pt",
+      "checkpoint_epoch": 99,
+      "checkpoint_sha256": "7c1c19d6a159cfec52944fdb39e8be23d2e8a5862ede8859f5b2c8f4aa119fbb"
+    },
+    {
+      "method": "noisy",
+      "training": "noisy",
+      "seed": 123,
+      "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/cnn_tcn_classifier/runs/noisy_seed123/best.pt",
+      "checkpoint_epoch": 60,
+      "checkpoint_sha256": "33d7168fc9be644e7b1ad853b34d4acb10ec10ec6f6153b5672227a68164e3d8"
+    },
+    {
+      "method": "pf",
+      "training": "clean",
+      "seed": 7,
+      "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/cnn_tcn_classifier/runs/clean_seed7/best.pt",
+      "checkpoint_epoch": 30,
+      "checkpoint_sha256": "4d0652e62cf7f4b09e2b0a493ad3efa1ef9981a8bc9a5e542e3c2eaaa1fe0826"
+    },
+    {
+      "method": "pf",
+      "training": "clean",
+      "seed": 42,
+      "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/cnn_tcn_classifier/runs/clean_seed42/best.pt",
+      "checkpoint_epoch": 35,
+      "checkpoint_sha256": "562a74b6179be3649513a9ef34cf074d9ba78ebe38a72c0347fe133221230c84"
+    },
+    {
+      "method": "pf",
+      "training": "clean",
+      "seed": 123,
+      "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/cnn_tcn_classifier/runs/clean_seed123/best.pt",
+      "checkpoint_epoch": 7,
+      "checkpoint_sha256": "81c359c3ee9612cc6310bd6b01c0d19ca70c2e31069e354fea27245afe4ac0ce"
+    },
+    {
+      "method": "pf",
+      "training": "noisy",
+      "seed": 7,
+      "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/cnn_tcn_classifier/runs/noisy_seed7/best.pt",
+      "checkpoint_epoch": 139,
+      "checkpoint_sha256": "b759b67bc8ba62ea705bc03f0edeeb5e08466d2e8d5a06bf41db652b13f0eb88"
+    },
+    {
+      "method": "pf",
+      "training": "noisy",
+      "seed": 42,
+      "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/cnn_tcn_classifier/runs/noisy_seed42/best.pt",
+      "checkpoint_epoch": 99,
+      "checkpoint_sha256": "7c1c19d6a159cfec52944fdb39e8be23d2e8a5862ede8859f5b2c8f4aa119fbb"
+    },
+    {
+      "method": "pf",
+      "training": "noisy",
+      "seed": 123,
+      "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/cnn_tcn_classifier/runs/noisy_seed123/best.pt",
+      "checkpoint_epoch": 60,
+      "checkpoint_sha256": "33d7168fc9be644e7b1ad853b34d4acb10ec10ec6f6153b5672227a68164e3d8"
+    },
+    {
+      "method": "flowse",
+      "training": "clean",
+      "seed": 7,
+      "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/cnn_tcn_classifier/runs/clean_seed7/best.pt",
+      "checkpoint_epoch": 30,
+      "checkpoint_sha256": "4d0652e62cf7f4b09e2b0a493ad3efa1ef9981a8bc9a5e542e3c2eaaa1fe0826"
+    },
+    {
+      "method": "flowse",
+      "training": "clean",
+      "seed": 42,
+      "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/cnn_tcn_classifier/runs/clean_seed42/best.pt",
+      "checkpoint_epoch": 35,
+      "checkpoint_sha256": "562a74b6179be3649513a9ef34cf074d9ba78ebe38a72c0347fe133221230c84"
+    },
+    {
+      "method": "flowse",
+      "training": "clean",
+      "seed": 123,
+      "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/cnn_tcn_classifier/runs/clean_seed123/best.pt",
+      "checkpoint_epoch": 7,
+      "checkpoint_sha256": "81c359c3ee9612cc6310bd6b01c0d19ca70c2e31069e354fea27245afe4ac0ce"
+    },
+    {
+      "method": "flowse",
+      "training": "noisy",
+      "seed": 7,
+      "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/cnn_tcn_classifier/runs/noisy_seed7/best.pt",
+      "checkpoint_epoch": 139,
+      "checkpoint_sha256": "b759b67bc8ba62ea705bc03f0edeeb5e08466d2e8d5a06bf41db652b13f0eb88"
+    },
+    {
+      "method": "flowse",
+      "training": "noisy",
+      "seed": 42,
+      "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/cnn_tcn_classifier/runs/noisy_seed42/best.pt",
+      "checkpoint_epoch": 99,
+      "checkpoint_sha256": "7c1c19d6a159cfec52944fdb39e8be23d2e8a5862ede8859f5b2c8f4aa119fbb"
+    },
+    {
+      "method": "flowse",
+      "training": "noisy",
+      "seed": 123,
+      "checkpoint": "/Users/920002990/Pyramid-Flow/machinery_denoising_experiments/cnn_tcn_classifier/runs/noisy_seed123/best.pt",
+      "checkpoint_epoch": 60,
+      "checkpoint_sha256": "33d7168fc9be644e7b1ad853b34d4acb10ec10ec6f6153b5672227a68164e3d8"
+    }
+  ],
+  "note": "Frozen models; unpaired evaluation, no reconstruction MSE/SNR; correlated clips and same engines."
+}

@@ -1,0 +1,1029 @@
+pair_id,split,state,noise_class,snr_db,tensor_path,mel_frequency_bins,mel_time_frames,sample_id
+0,train,good,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000000.pt,128,259,0
+1,train,good,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000001.pt,128,259,1
+2,train,good,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000002.pt,128,259,2
+3,train,good,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000003.pt,128,259,3
+4,train,good,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000004.pt,128,259,4
+5,train,good,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000005.pt,128,259,5
+6,train,good,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000006.pt,128,259,6
+7,train,good,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000007.pt,128,259,7
+8,train,good,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000008.pt,128,259,8
+9,train,good,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000009.pt,128,259,9
+10,train,good,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000010.pt,128,259,10
+11,train,good,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000011.pt,128,259,11
+12,train,good,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000012.pt,128,259,12
+13,train,good,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000013.pt,128,259,13
+14,train,good,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000014.pt,128,259,14
+15,train,good,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000015.pt,128,259,15
+16,train,good,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000016.pt,128,259,16
+17,train,good,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000017.pt,128,259,17
+18,train,good,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000018.pt,128,259,18
+19,train,good,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000019.pt,128,259,19
+20,train,good,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000020.pt,128,259,20
+21,train,good,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000021.pt,128,259,21
+22,train,good,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000022.pt,128,259,22
+23,train,good,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000023.pt,128,259,23
+24,train,good,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000024.pt,128,259,24
+25,train,good,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000025.pt,128,259,25
+26,train,good,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000026.pt,128,259,26
+27,train,good,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000027.pt,128,259,27
+28,train,good,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000028.pt,128,259,28
+29,train,good,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000029.pt,128,259,29
+30,train,good,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000030.pt,128,259,30
+31,train,good,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000031.pt,128,259,31
+32,train,good,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000032.pt,128,259,32
+33,train,good,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000033.pt,128,259,33
+34,train,good,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000034.pt,128,259,34
+35,train,good,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000035.pt,128,259,35
+36,train,good,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000036.pt,128,259,36
+37,train,good,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000037.pt,128,259,37
+38,train,good,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000038.pt,128,259,38
+39,train,good,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000039.pt,128,259,39
+40,train,good,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000040.pt,128,259,40
+41,train,good,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000041.pt,128,259,41
+42,train,good,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000042.pt,128,259,42
+43,train,good,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000043.pt,128,259,43
+44,train,good,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000044.pt,128,259,44
+45,train,good,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000045.pt,128,259,45
+46,train,good,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000046.pt,128,259,46
+47,train,good,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000047.pt,128,259,47
+48,train,good,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000048.pt,128,259,48
+49,train,good,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000049.pt,128,259,49
+50,train,good,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000050.pt,128,259,50
+51,train,good,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000051.pt,128,259,51
+52,train,good,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000052.pt,128,259,52
+53,train,good,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000053.pt,128,259,53
+54,train,good,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000054.pt,128,259,54
+55,train,good,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000055.pt,128,259,55
+56,train,good,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000056.pt,128,259,56
+57,train,good,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000057.pt,128,259,57
+58,train,good,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000058.pt,128,259,58
+59,train,good,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000059.pt,128,259,59
+60,train,good,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000060.pt,128,259,60
+61,train,good,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000061.pt,128,259,61
+62,train,good,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000062.pt,128,259,62
+63,train,good,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000063.pt,128,259,63
+64,train,good,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000064.pt,128,259,64
+65,train,good,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000065.pt,128,259,65
+66,train,good,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000066.pt,128,259,66
+67,train,good,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000067.pt,128,259,67
+68,train,good,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000068.pt,128,259,68
+69,train,good,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000069.pt,128,259,69
+70,train,good,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000070.pt,128,259,70
+71,train,good,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000071.pt,128,259,71
+72,train,good,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000072.pt,128,259,72
+73,train,good,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000073.pt,128,259,73
+74,train,good,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000074.pt,128,259,74
+75,train,good,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000075.pt,128,259,75
+76,train,good,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000076.pt,128,259,76
+77,train,good,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000077.pt,128,259,77
+78,train,good,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000078.pt,128,259,78
+79,train,good,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000079.pt,128,259,79
+80,train,good,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000080.pt,128,259,80
+81,train,good,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000081.pt,128,259,81
+82,train,good,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000082.pt,128,259,82
+83,train,good,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000083.pt,128,259,83
+84,train,good,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000084.pt,128,259,84
+85,train,good,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000085.pt,128,259,85
+86,train,good,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000086.pt,128,259,86
+87,train,good,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000087.pt,128,259,87
+88,train,good,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000088.pt,128,259,88
+89,train,good,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000089.pt,128,259,89
+90,train,good,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000090.pt,128,259,90
+91,train,good,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000091.pt,128,259,91
+92,train,good,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000092.pt,128,259,92
+93,train,good,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000093.pt,128,259,93
+94,train,good,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000094.pt,128,259,94
+95,train,good,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000095.pt,128,259,95
+96,train,good,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000096.pt,128,259,96
+97,train,good,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000097.pt,128,259,97
+98,train,good,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000098.pt,128,259,98
+99,train,good,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000099.pt,128,259,99
+100,train,good,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000100.pt,128,259,100
+101,train,good,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000101.pt,128,259,101
+102,train,good,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000102.pt,128,259,102
+103,train,good,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000103.pt,128,259,103
+104,train,good,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000104.pt,128,259,104
+105,train,good,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000105.pt,128,259,105
+106,train,good,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000106.pt,128,259,106
+107,train,good,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000107.pt,128,259,107
+108,train,good,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000108.pt,128,259,108
+109,train,good,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000109.pt,128,259,109
+110,train,good,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000110.pt,128,259,110
+111,train,good,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000111.pt,128,259,111
+112,train,good,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000112.pt,128,259,112
+113,train,good,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000113.pt,128,259,113
+114,train,good,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000114.pt,128,259,114
+115,train,good,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000115.pt,128,259,115
+116,train,good,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000116.pt,128,259,116
+117,train,good,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000117.pt,128,259,117
+118,train,good,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000118.pt,128,259,118
+119,train,good,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000119.pt,128,259,119
+120,train,good,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000120.pt,128,259,120
+121,train,good,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000121.pt,128,259,121
+122,train,good,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000122.pt,128,259,122
+123,train,good,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000123.pt,128,259,123
+124,train,good,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000124.pt,128,259,124
+125,train,good,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000125.pt,128,259,125
+126,train,good,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000126.pt,128,259,126
+127,train,good,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000127.pt,128,259,127
+128,train,good,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000128.pt,128,259,128
+129,train,good,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000129.pt,128,259,129
+130,train,good,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000130.pt,128,259,130
+131,train,good,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000131.pt,128,259,131
+132,train,good,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000132.pt,128,259,132
+133,train,good,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000133.pt,128,259,133
+134,train,good,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000134.pt,128,259,134
+135,train,good,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000135.pt,128,259,135
+136,train,good,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000136.pt,128,259,136
+137,train,good,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000137.pt,128,259,137
+138,train,good,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000138.pt,128,259,138
+139,train,good,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000139.pt,128,259,139
+140,train,good,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000140.pt,128,259,140
+141,train,good,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000141.pt,128,259,141
+142,train,good,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000142.pt,128,259,142
+143,train,good,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000143.pt,128,259,143
+144,train,good,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000144.pt,128,259,144
+145,train,good,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000145.pt,128,259,145
+146,train,good,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000146.pt,128,259,146
+147,train,good,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000147.pt,128,259,147
+148,train,good,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000148.pt,128,259,148
+149,train,good,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000149.pt,128,259,149
+150,train,good,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000150.pt,128,259,150
+151,train,good,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000151.pt,128,259,151
+152,train,good,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000152.pt,128,259,152
+153,train,good,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000153.pt,128,259,153
+154,train,good,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000154.pt,128,259,154
+155,train,good,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000155.pt,128,259,155
+156,train,good,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000156.pt,128,259,156
+157,train,good,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000157.pt,128,259,157
+158,train,good,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000158.pt,128,259,158
+159,train,good,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000159.pt,128,259,159
+160,train,good,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000160.pt,128,259,160
+161,train,good,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000161.pt,128,259,161
+162,train,good,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000162.pt,128,259,162
+163,train,good,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000163.pt,128,259,163
+164,train,good,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000164.pt,128,259,164
+165,train,good,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000165.pt,128,259,165
+166,train,good,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000166.pt,128,259,166
+167,train,good,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000167.pt,128,259,167
+168,train,good,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000168.pt,128,259,168
+169,train,good,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000169.pt,128,259,169
+170,train,good,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000170.pt,128,259,170
+171,train,good,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000171.pt,128,259,171
+172,train,good,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000172.pt,128,259,172
+173,train,good,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000173.pt,128,259,173
+174,train,good,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000174.pt,128,259,174
+175,train,good,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000175.pt,128,259,175
+176,train,good,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000176.pt,128,259,176
+177,train,good,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000177.pt,128,259,177
+178,train,good,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000178.pt,128,259,178
+179,train,good,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000179.pt,128,259,179
+180,train,good,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000180.pt,128,259,180
+181,train,good,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000181.pt,128,259,181
+182,train,good,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000182.pt,128,259,182
+183,train,good,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000183.pt,128,259,183
+184,train,good,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000184.pt,128,259,184
+185,train,good,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000185.pt,128,259,185
+186,train,good,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000186.pt,128,259,186
+187,train,good,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000187.pt,128,259,187
+188,train,good,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000188.pt,128,259,188
+189,train,good,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000189.pt,128,259,189
+190,train,good,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000190.pt,128,259,190
+191,train,good,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000191.pt,128,259,191
+192,train,good,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000192.pt,128,259,192
+193,train,good,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000193.pt,128,259,193
+194,train,good,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000194.pt,128,259,194
+195,train,good,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000195.pt,128,259,195
+196,train,good,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000196.pt,128,259,196
+197,train,good,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000197.pt,128,259,197
+198,train,good,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000198.pt,128,259,198
+199,train,good,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000199.pt,128,259,199
+200,train,good,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000200.pt,128,259,200
+201,train,good,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000201.pt,128,259,201
+202,train,good,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000202.pt,128,259,202
+203,train,good,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000203.pt,128,259,203
+204,train,good,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000204.pt,128,259,204
+205,train,good,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000205.pt,128,259,205
+206,train,good,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000206.pt,128,259,206
+207,train,good,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000207.pt,128,259,207
+208,train,good,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000208.pt,128,259,208
+209,train,good,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000209.pt,128,259,209
+210,train,good,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000210.pt,128,259,210
+211,train,good,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000211.pt,128,259,211
+212,train,good,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000212.pt,128,259,212
+213,train,good,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000213.pt,128,259,213
+214,train,good,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000214.pt,128,259,214
+215,train,good,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000215.pt,128,259,215
+216,train,good,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000216.pt,128,259,216
+217,train,good,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000217.pt,128,259,217
+218,train,good,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000218.pt,128,259,218
+219,train,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000219.pt,128,259,219
+220,train,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000220.pt,128,259,220
+221,train,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000221.pt,128,259,221
+222,train,broken,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000222.pt,128,259,222
+223,train,broken,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000223.pt,128,259,223
+224,train,broken,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000224.pt,128,259,224
+225,train,broken,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000225.pt,128,259,225
+226,train,broken,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000226.pt,128,259,226
+227,train,broken,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000227.pt,128,259,227
+228,train,broken,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000228.pt,128,259,228
+229,train,broken,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000229.pt,128,259,229
+230,train,broken,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000230.pt,128,259,230
+231,train,broken,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000231.pt,128,259,231
+232,train,broken,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000232.pt,128,259,232
+233,train,broken,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000233.pt,128,259,233
+234,train,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000234.pt,128,259,234
+235,train,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000235.pt,128,259,235
+236,train,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000236.pt,128,259,236
+237,train,broken,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000237.pt,128,259,237
+238,train,broken,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000238.pt,128,259,238
+239,train,broken,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000239.pt,128,259,239
+240,train,broken,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000240.pt,128,259,240
+241,train,broken,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000241.pt,128,259,241
+242,train,broken,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000242.pt,128,259,242
+243,train,broken,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000243.pt,128,259,243
+244,train,broken,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000244.pt,128,259,244
+245,train,broken,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000245.pt,128,259,245
+246,train,broken,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000246.pt,128,259,246
+247,train,broken,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000247.pt,128,259,247
+248,train,broken,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000248.pt,128,259,248
+249,train,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000249.pt,128,259,249
+250,train,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000250.pt,128,259,250
+251,train,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000251.pt,128,259,251
+252,train,broken,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000252.pt,128,259,252
+253,train,broken,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000253.pt,128,259,253
+254,train,broken,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000254.pt,128,259,254
+255,train,broken,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000255.pt,128,259,255
+256,train,broken,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000256.pt,128,259,256
+257,train,broken,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000257.pt,128,259,257
+258,train,broken,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000258.pt,128,259,258
+259,train,broken,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000259.pt,128,259,259
+260,train,broken,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000260.pt,128,259,260
+261,train,broken,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000261.pt,128,259,261
+262,train,broken,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000262.pt,128,259,262
+263,train,broken,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000263.pt,128,259,263
+264,train,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000264.pt,128,259,264
+265,train,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000265.pt,128,259,265
+266,train,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000266.pt,128,259,266
+267,train,broken,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000267.pt,128,259,267
+268,train,broken,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000268.pt,128,259,268
+269,train,broken,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000269.pt,128,259,269
+270,train,broken,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000270.pt,128,259,270
+271,train,broken,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000271.pt,128,259,271
+272,train,broken,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000272.pt,128,259,272
+273,train,broken,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000273.pt,128,259,273
+274,train,broken,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000274.pt,128,259,274
+275,train,broken,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000275.pt,128,259,275
+276,train,broken,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000276.pt,128,259,276
+277,train,broken,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000277.pt,128,259,277
+278,train,broken,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000278.pt,128,259,278
+279,train,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000279.pt,128,259,279
+280,train,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000280.pt,128,259,280
+281,train,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000281.pt,128,259,281
+282,train,broken,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000282.pt,128,259,282
+283,train,broken,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000283.pt,128,259,283
+284,train,broken,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000284.pt,128,259,284
+285,train,broken,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000285.pt,128,259,285
+286,train,broken,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000286.pt,128,259,286
+287,train,broken,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000287.pt,128,259,287
+288,train,broken,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000288.pt,128,259,288
+289,train,broken,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000289.pt,128,259,289
+290,train,broken,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000290.pt,128,259,290
+291,train,broken,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000291.pt,128,259,291
+292,train,broken,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000292.pt,128,259,292
+293,train,broken,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000293.pt,128,259,293
+294,train,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000294.pt,128,259,294
+295,train,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000295.pt,128,259,295
+296,train,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000296.pt,128,259,296
+297,train,broken,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000297.pt,128,259,297
+298,train,broken,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000298.pt,128,259,298
+299,train,broken,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000299.pt,128,259,299
+300,train,broken,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000300.pt,128,259,300
+301,train,broken,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000301.pt,128,259,301
+302,train,broken,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000302.pt,128,259,302
+303,train,broken,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000303.pt,128,259,303
+304,train,broken,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000304.pt,128,259,304
+305,train,broken,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000305.pt,128,259,305
+306,train,broken,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000306.pt,128,259,306
+307,train,broken,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000307.pt,128,259,307
+308,train,broken,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000308.pt,128,259,308
+309,train,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000309.pt,128,259,309
+310,train,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000310.pt,128,259,310
+311,train,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000311.pt,128,259,311
+312,train,broken,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000312.pt,128,259,312
+313,train,broken,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000313.pt,128,259,313
+314,train,broken,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000314.pt,128,259,314
+315,train,broken,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000315.pt,128,259,315
+316,train,broken,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000316.pt,128,259,316
+317,train,broken,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000317.pt,128,259,317
+318,train,broken,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000318.pt,128,259,318
+319,train,broken,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000319.pt,128,259,319
+320,train,broken,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000320.pt,128,259,320
+321,train,broken,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000321.pt,128,259,321
+322,train,broken,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000322.pt,128,259,322
+323,train,broken,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000323.pt,128,259,323
+324,train,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000324.pt,128,259,324
+325,train,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000325.pt,128,259,325
+326,train,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000326.pt,128,259,326
+327,train,broken,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000327.pt,128,259,327
+328,train,broken,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000328.pt,128,259,328
+329,train,broken,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000329.pt,128,259,329
+330,train,broken,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000330.pt,128,259,330
+331,train,broken,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000331.pt,128,259,331
+332,train,broken,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000332.pt,128,259,332
+333,train,broken,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000333.pt,128,259,333
+334,train,broken,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000334.pt,128,259,334
+335,train,broken,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000335.pt,128,259,335
+336,train,broken,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000336.pt,128,259,336
+337,train,broken,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000337.pt,128,259,337
+338,train,broken,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000338.pt,128,259,338
+339,train,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000339.pt,128,259,339
+340,train,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000340.pt,128,259,340
+341,train,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000341.pt,128,259,341
+342,train,broken,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000342.pt,128,259,342
+343,train,broken,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000343.pt,128,259,343
+344,train,broken,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000344.pt,128,259,344
+345,train,broken,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000345.pt,128,259,345
+346,train,broken,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000346.pt,128,259,346
+347,train,broken,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000347.pt,128,259,347
+348,train,broken,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000348.pt,128,259,348
+349,train,broken,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000349.pt,128,259,349
+350,train,broken,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000350.pt,128,259,350
+351,train,broken,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000351.pt,128,259,351
+352,train,broken,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000352.pt,128,259,352
+353,train,broken,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000353.pt,128,259,353
+354,train,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000354.pt,128,259,354
+355,train,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000355.pt,128,259,355
+356,train,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000356.pt,128,259,356
+357,train,broken,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000357.pt,128,259,357
+358,train,broken,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000358.pt,128,259,358
+359,train,broken,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000359.pt,128,259,359
+360,train,broken,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000360.pt,128,259,360
+361,train,broken,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000361.pt,128,259,361
+362,train,broken,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000362.pt,128,259,362
+363,train,broken,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000363.pt,128,259,363
+364,train,broken,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000364.pt,128,259,364
+365,train,broken,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000365.pt,128,259,365
+366,train,broken,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000366.pt,128,259,366
+367,train,broken,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000367.pt,128,259,367
+368,train,broken,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000368.pt,128,259,368
+369,train,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000369.pt,128,259,369
+370,train,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000370.pt,128,259,370
+371,train,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000371.pt,128,259,371
+372,train,broken,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000372.pt,128,259,372
+373,train,broken,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000373.pt,128,259,373
+374,train,broken,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000374.pt,128,259,374
+375,train,broken,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000375.pt,128,259,375
+376,train,broken,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000376.pt,128,259,376
+377,train,broken,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000377.pt,128,259,377
+378,train,broken,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000378.pt,128,259,378
+379,train,broken,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000379.pt,128,259,379
+380,train,broken,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000380.pt,128,259,380
+381,train,broken,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000381.pt,128,259,381
+382,train,broken,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000382.pt,128,259,382
+383,train,broken,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000383.pt,128,259,383
+384,train,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000384.pt,128,259,384
+385,train,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000385.pt,128,259,385
+386,train,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000386.pt,128,259,386
+387,train,broken,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000387.pt,128,259,387
+388,train,broken,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000388.pt,128,259,388
+389,train,broken,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000389.pt,128,259,389
+390,train,broken,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000390.pt,128,259,390
+391,train,broken,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000391.pt,128,259,391
+392,train,broken,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000392.pt,128,259,392
+393,train,broken,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000393.pt,128,259,393
+394,train,broken,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000394.pt,128,259,394
+395,train,broken,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000395.pt,128,259,395
+396,train,broken,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000396.pt,128,259,396
+397,train,broken,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000397.pt,128,259,397
+398,train,broken,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000398.pt,128,259,398
+399,train,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000399.pt,128,259,399
+400,train,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000400.pt,128,259,400
+401,train,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000401.pt,128,259,401
+402,train,broken,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000402.pt,128,259,402
+403,train,broken,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000403.pt,128,259,403
+404,train,broken,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000404.pt,128,259,404
+405,train,broken,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000405.pt,128,259,405
+406,train,broken,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000406.pt,128,259,406
+407,train,broken,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000407.pt,128,259,407
+408,train,broken,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000408.pt,128,259,408
+409,train,broken,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000409.pt,128,259,409
+410,train,broken,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000410.pt,128,259,410
+411,train,broken,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000411.pt,128,259,411
+412,train,broken,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000412.pt,128,259,412
+413,train,broken,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000413.pt,128,259,413
+414,train,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000414.pt,128,259,414
+415,train,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000415.pt,128,259,415
+416,train,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000416.pt,128,259,416
+417,train,broken,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000417.pt,128,259,417
+418,train,broken,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000418.pt,128,259,418
+419,train,broken,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000419.pt,128,259,419
+420,train,broken,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000420.pt,128,259,420
+421,train,broken,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000421.pt,128,259,421
+422,train,broken,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000422.pt,128,259,422
+423,train,broken,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000423.pt,128,259,423
+424,train,broken,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000424.pt,128,259,424
+425,train,broken,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000425.pt,128,259,425
+426,train,broken,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000426.pt,128,259,426
+427,train,broken,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000427.pt,128,259,427
+428,train,broken,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000428.pt,128,259,428
+429,train,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000429.pt,128,259,429
+430,train,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000430.pt,128,259,430
+431,train,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000431.pt,128,259,431
+432,train,broken,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000432.pt,128,259,432
+433,train,broken,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000433.pt,128,259,433
+434,train,broken,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000434.pt,128,259,434
+435,train,broken,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000435.pt,128,259,435
+436,train,broken,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000436.pt,128,259,436
+437,train,broken,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000437.pt,128,259,437
+438,train,broken,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000438.pt,128,259,438
+439,train,broken,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000439.pt,128,259,439
+440,train,broken,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000440.pt,128,259,440
+441,train,broken,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000441.pt,128,259,441
+442,train,broken,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000442.pt,128,259,442
+443,train,broken,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000443.pt,128,259,443
+444,train,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000444.pt,128,259,444
+445,train,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000445.pt,128,259,445
+446,train,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000446.pt,128,259,446
+447,train,broken,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000447.pt,128,259,447
+448,train,broken,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000448.pt,128,259,448
+449,train,broken,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000449.pt,128,259,449
+450,train,broken,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000450.pt,128,259,450
+451,train,broken,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000451.pt,128,259,451
+452,train,broken,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000452.pt,128,259,452
+453,train,broken,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000453.pt,128,259,453
+454,train,broken,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000454.pt,128,259,454
+455,train,broken,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000455.pt,128,259,455
+456,train,broken,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000456.pt,128,259,456
+457,train,broken,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000457.pt,128,259,457
+458,train,broken,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000458.pt,128,259,458
+459,train,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000459.pt,128,259,459
+460,train,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000460.pt,128,259,460
+461,train,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000461.pt,128,259,461
+462,train,broken,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000462.pt,128,259,462
+463,train,broken,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000463.pt,128,259,463
+464,train,broken,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000464.pt,128,259,464
+465,train,broken,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000465.pt,128,259,465
+466,train,broken,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000466.pt,128,259,466
+467,train,broken,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000467.pt,128,259,467
+468,train,broken,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000468.pt,128,259,468
+469,train,broken,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000469.pt,128,259,469
+470,train,broken,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000470.pt,128,259,470
+471,train,broken,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000471.pt,128,259,471
+472,train,broken,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000472.pt,128,259,472
+473,train,broken,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000473.pt,128,259,473
+474,train,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000474.pt,128,259,474
+475,train,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000475.pt,128,259,475
+476,train,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000476.pt,128,259,476
+477,train,heavyload,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000477.pt,128,259,477
+478,train,heavyload,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000478.pt,128,259,478
+479,train,heavyload,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000479.pt,128,259,479
+480,train,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000480.pt,128,259,480
+481,train,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000481.pt,128,259,481
+482,train,heavyload,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000482.pt,128,259,482
+483,train,heavyload,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000483.pt,128,259,483
+484,train,heavyload,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000484.pt,128,259,484
+485,train,heavyload,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000485.pt,128,259,485
+486,train,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000486.pt,128,259,486
+487,train,heavyload,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000487.pt,128,259,487
+489,train,heavyload,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000489.pt,128,259,489
+490,train,heavyload,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000490.pt,128,259,490
+492,train,heavyload,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000492.pt,128,259,492
+493,train,heavyload,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000493.pt,128,259,493
+494,train,heavyload,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000494.pt,128,259,494
+495,train,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000495.pt,128,259,495
+496,train,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000496.pt,128,259,496
+497,train,heavyload,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000497.pt,128,259,497
+498,train,heavyload,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000498.pt,128,259,498
+499,train,heavyload,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000499.pt,128,259,499
+501,train,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000501.pt,128,259,501
+502,train,heavyload,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000502.pt,128,259,502
+504,train,heavyload,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000504.pt,128,259,504
+507,train,heavyload,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000507.pt,128,259,507
+508,train,heavyload,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000508.pt,128,259,508
+509,train,heavyload,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000509.pt,128,259,509
+510,train,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000510.pt,128,259,510
+511,train,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000511.pt,128,259,511
+512,train,heavyload,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000512.pt,128,259,512
+513,train,heavyload,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000513.pt,128,259,513
+514,train,heavyload,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000514.pt,128,259,514
+515,train,heavyload,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000515.pt,128,259,515
+516,train,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000516.pt,128,259,516
+517,train,heavyload,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000517.pt,128,259,517
+519,train,heavyload,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000519.pt,128,259,519
+520,train,heavyload,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000520.pt,128,259,520
+521,train,heavyload,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000521.pt,128,259,521
+522,train,heavyload,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000522.pt,128,259,522
+523,train,heavyload,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000523.pt,128,259,523
+524,train,heavyload,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000524.pt,128,259,524
+525,train,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000525.pt,128,259,525
+526,train,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000526.pt,128,259,526
+527,train,heavyload,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000527.pt,128,259,527
+528,train,heavyload,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000528.pt,128,259,528
+529,train,heavyload,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000529.pt,128,259,529
+530,train,heavyload,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000530.pt,128,259,530
+531,train,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000531.pt,128,259,531
+532,train,heavyload,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000532.pt,128,259,532
+534,train,heavyload,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000534.pt,128,259,534
+537,train,heavyload,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000537.pt,128,259,537
+538,train,heavyload,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000538.pt,128,259,538
+539,train,heavyload,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000539.pt,128,259,539
+540,train,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000540.pt,128,259,540
+541,train,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000541.pt,128,259,541
+542,train,heavyload,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000542.pt,128,259,542
+543,train,heavyload,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000543.pt,128,259,543
+544,train,heavyload,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000544.pt,128,259,544
+545,train,heavyload,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000545.pt,128,259,545
+546,train,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000546.pt,128,259,546
+547,train,heavyload,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000547.pt,128,259,547
+548,train,heavyload,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000548.pt,128,259,548
+549,train,heavyload,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000549.pt,128,259,549
+550,train,heavyload,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000550.pt,128,259,550
+551,train,heavyload,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000551.pt,128,259,551
+552,train,heavyload,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000552.pt,128,259,552
+553,train,heavyload,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000553.pt,128,259,553
+554,train,heavyload,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000554.pt,128,259,554
+555,train,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000555.pt,128,259,555
+556,train,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000556.pt,128,259,556
+557,train,heavyload,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000557.pt,128,259,557
+558,train,heavyload,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000558.pt,128,259,558
+559,train,heavyload,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000559.pt,128,259,559
+560,train,heavyload,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000560.pt,128,259,560
+561,train,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000561.pt,128,259,561
+562,train,heavyload,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000562.pt,128,259,562
+563,train,heavyload,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000563.pt,128,259,563
+564,train,heavyload,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000564.pt,128,259,564
+567,train,heavyload,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000567.pt,128,259,567
+568,train,heavyload,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000568.pt,128,259,568
+569,train,heavyload,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000569.pt,128,259,569
+570,train,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000570.pt,128,259,570
+571,train,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000571.pt,128,259,571
+572,train,heavyload,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000572.pt,128,259,572
+573,train,heavyload,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000573.pt,128,259,573
+574,train,heavyload,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000574.pt,128,259,574
+575,train,heavyload,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000575.pt,128,259,575
+576,train,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000576.pt,128,259,576
+577,train,heavyload,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000577.pt,128,259,577
+578,train,heavyload,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000578.pt,128,259,578
+579,train,heavyload,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000579.pt,128,259,579
+580,train,heavyload,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000580.pt,128,259,580
+581,train,heavyload,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000581.pt,128,259,581
+582,train,heavyload,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000582.pt,128,259,582
+583,train,heavyload,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000583.pt,128,259,583
+584,train,heavyload,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000584.pt,128,259,584
+585,train,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000585.pt,128,259,585
+586,train,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000586.pt,128,259,586
+587,train,heavyload,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000587.pt,128,259,587
+588,train,heavyload,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000588.pt,128,259,588
+589,train,heavyload,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000589.pt,128,259,589
+590,train,heavyload,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000590.pt,128,259,590
+591,train,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000591.pt,128,259,591
+592,train,heavyload,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000592.pt,128,259,592
+593,train,heavyload,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000593.pt,128,259,593
+594,train,heavyload,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000594.pt,128,259,594
+595,train,heavyload,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000595.pt,128,259,595
+597,train,heavyload,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000597.pt,128,259,597
+598,train,heavyload,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000598.pt,128,259,598
+599,train,heavyload,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000599.pt,128,259,599
+600,train,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000600.pt,128,259,600
+601,train,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000601.pt,128,259,601
+602,train,heavyload,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000602.pt,128,259,602
+603,train,heavyload,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000603.pt,128,259,603
+604,train,heavyload,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000604.pt,128,259,604
+605,train,heavyload,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000605.pt,128,259,605
+606,train,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000606.pt,128,259,606
+607,train,heavyload,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000607.pt,128,259,607
+609,train,heavyload,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000609.pt,128,259,609
+610,train,heavyload,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000610.pt,128,259,610
+612,train,heavyload,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000612.pt,128,259,612
+613,train,heavyload,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000613.pt,128,259,613
+614,train,heavyload,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000614.pt,128,259,614
+615,train,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000615.pt,128,259,615
+616,train,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000616.pt,128,259,616
+617,train,heavyload,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000617.pt,128,259,617
+618,train,heavyload,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000618.pt,128,259,618
+619,train,heavyload,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000619.pt,128,259,619
+620,train,heavyload,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000620.pt,128,259,620
+621,train,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000621.pt,128,259,621
+622,train,heavyload,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000622.pt,128,259,622
+623,train,heavyload,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000623.pt,128,259,623
+624,train,heavyload,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000624.pt,128,259,624
+625,train,heavyload,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000625.pt,128,259,625
+627,train,heavyload,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000627.pt,128,259,627
+628,train,heavyload,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000628.pt,128,259,628
+629,train,heavyload,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000629.pt,128,259,629
+630,train,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000630.pt,128,259,630
+631,train,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000631.pt,128,259,631
+632,train,heavyload,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000632.pt,128,259,632
+633,train,heavyload,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000633.pt,128,259,633
+634,train,heavyload,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000634.pt,128,259,634
+636,train,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000636.pt,128,259,636
+637,train,heavyload,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000637.pt,128,259,637
+638,train,heavyload,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000638.pt,128,259,638
+639,train,heavyload,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000639.pt,128,259,639
+640,train,heavyload,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000640.pt,128,259,640
+642,train,heavyload,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000642.pt,128,259,642
+643,train,heavyload,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000643.pt,128,259,643
+644,train,heavyload,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000644.pt,128,259,644
+645,train,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000645.pt,128,259,645
+646,train,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000646.pt,128,259,646
+647,train,heavyload,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000647.pt,128,259,647
+648,train,heavyload,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000648.pt,128,259,648
+649,train,heavyload,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000649.pt,128,259,649
+650,train,heavyload,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000650.pt,128,259,650
+651,train,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000651.pt,128,259,651
+654,train,heavyload,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000654.pt,128,259,654
+655,train,heavyload,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000655.pt,128,259,655
+656,train,heavyload,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000656.pt,128,259,656
+657,train,heavyload,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000657.pt,128,259,657
+658,train,heavyload,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000658.pt,128,259,658
+659,train,heavyload,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000659.pt,128,259,659
+660,train,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000660.pt,128,259,660
+661,train,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000661.pt,128,259,661
+662,train,heavyload,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000662.pt,128,259,662
+666,train,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000666.pt,128,259,666
+667,train,heavyload,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000667.pt,128,259,667
+669,train,heavyload,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000669.pt,128,259,669
+670,train,heavyload,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000670.pt,128,259,670
+672,train,heavyload,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000672.pt,128,259,672
+673,train,heavyload,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000673.pt,128,259,673
+674,train,heavyload,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000674.pt,128,259,674
+675,train,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000675.pt,128,259,675
+676,train,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000676.pt,128,259,676
+677,train,heavyload,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000677.pt,128,259,677
+678,train,heavyload,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000678.pt,128,259,678
+679,train,heavyload,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000679.pt,128,259,679
+680,train,heavyload,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000680.pt,128,259,680
+681,train,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000681.pt,128,259,681
+682,train,heavyload,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000682.pt,128,259,682
+683,train,heavyload,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000683.pt,128,259,683
+684,train,heavyload,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000684.pt,128,259,684
+685,train,heavyload,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000685.pt,128,259,685
+686,train,heavyload,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000686.pt,128,259,686
+687,train,heavyload,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000687.pt,128,259,687
+688,train,heavyload,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000688.pt,128,259,688
+690,train,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000690.pt,128,259,690
+691,train,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000691.pt,128,259,691
+692,train,heavyload,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000692.pt,128,259,692
+693,train,heavyload,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000693.pt,128,259,693
+694,train,heavyload,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000694.pt,128,259,694
+695,train,heavyload,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000695.pt,128,259,695
+696,train,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000696.pt,128,259,696
+697,train,heavyload,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000697.pt,128,259,697
+699,train,heavyload,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000699.pt,128,259,699
+700,train,heavyload,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000700.pt,128,259,700
+701,train,heavyload,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000701.pt,128,259,701
+702,train,heavyload,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000702.pt,128,259,702
+703,train,heavyload,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000703.pt,128,259,703
+704,train,heavyload,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000704.pt,128,259,704
+705,train,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000705.pt,128,259,705
+706,train,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000706.pt,128,259,706
+707,train,heavyload,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000707.pt,128,259,707
+708,train,heavyload,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000708.pt,128,259,708
+709,train,heavyload,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000709.pt,128,259,709
+710,train,heavyload,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000710.pt,128,259,710
+711,train,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000711.pt,128,259,711
+712,train,heavyload,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000712.pt,128,259,712
+713,train,heavyload,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000713.pt,128,259,713
+714,train,heavyload,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000714.pt,128,259,714
+717,train,heavyload,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000717.pt,128,259,717
+718,train,heavyload,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000718.pt,128,259,718
+720,train,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000720.pt,128,259,720
+721,train,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000721.pt,128,259,721
+723,train,heavyload,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000723.pt,128,259,723
+724,train,heavyload,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000724.pt,128,259,724
+726,train,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000726.pt,128,259,726
+727,train,heavyload,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000727.pt,128,259,727
+728,train,heavyload,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000728.pt,128,259,728
+729,train,heavyload,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000729.pt,128,259,729
+730,train,heavyload,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000730.pt,128,259,730
+732,train,heavyload,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000732.pt,128,259,732
+733,train,heavyload,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000733.pt,128,259,733
+734,train,heavyload,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000734.pt,128,259,734
+735,train,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000735.pt,128,259,735
+736,train,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000736.pt,128,259,736
+737,train,heavyload,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000737.pt,128,259,737
+738,train,heavyload,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000738.pt,128,259,738
+739,train,heavyload,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000739.pt,128,259,739
+740,train,heavyload,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000740.pt,128,259,740
+741,train,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000741.pt,128,259,741
+742,train,heavyload,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000742.pt,128,259,742
+743,train,heavyload,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/train/pair_000743.pt,128,259,743
+744,validation,good,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000744.pt,128,259,744
+745,validation,good,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000745.pt,128,259,745
+746,validation,good,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000746.pt,128,259,746
+747,validation,good,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000747.pt,128,259,747
+748,validation,good,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000748.pt,128,259,748
+749,validation,good,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000749.pt,128,259,749
+750,validation,good,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000750.pt,128,259,750
+751,validation,good,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000751.pt,128,259,751
+752,validation,good,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000752.pt,128,259,752
+753,validation,good,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000753.pt,128,259,753
+754,validation,good,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000754.pt,128,259,754
+755,validation,good,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000755.pt,128,259,755
+756,validation,good,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000756.pt,128,259,756
+757,validation,good,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000757.pt,128,259,757
+758,validation,good,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000758.pt,128,259,758
+759,validation,good,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000759.pt,128,259,759
+760,validation,good,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000760.pt,128,259,760
+761,validation,good,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000761.pt,128,259,761
+762,validation,good,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000762.pt,128,259,762
+763,validation,good,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000763.pt,128,259,763
+764,validation,good,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000764.pt,128,259,764
+765,validation,good,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000765.pt,128,259,765
+766,validation,good,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000766.pt,128,259,766
+767,validation,good,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000767.pt,128,259,767
+768,validation,good,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000768.pt,128,259,768
+769,validation,good,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000769.pt,128,259,769
+770,validation,good,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000770.pt,128,259,770
+771,validation,good,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000771.pt,128,259,771
+772,validation,good,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000772.pt,128,259,772
+773,validation,good,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000773.pt,128,259,773
+774,validation,good,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000774.pt,128,259,774
+775,validation,good,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000775.pt,128,259,775
+776,validation,good,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000776.pt,128,259,776
+777,validation,good,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000777.pt,128,259,777
+778,validation,good,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000778.pt,128,259,778
+779,validation,good,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000779.pt,128,259,779
+780,validation,good,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000780.pt,128,259,780
+781,validation,good,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000781.pt,128,259,781
+782,validation,good,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000782.pt,128,259,782
+783,validation,good,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000783.pt,128,259,783
+784,validation,good,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000784.pt,128,259,784
+785,validation,good,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000785.pt,128,259,785
+786,validation,good,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000786.pt,128,259,786
+787,validation,good,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000787.pt,128,259,787
+788,validation,good,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000788.pt,128,259,788
+789,validation,good,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000789.pt,128,259,789
+790,validation,good,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000790.pt,128,259,790
+791,validation,good,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000791.pt,128,259,791
+792,validation,broken,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000792.pt,128,259,792
+793,validation,broken,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000793.pt,128,259,793
+794,validation,broken,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000794.pt,128,259,794
+795,validation,broken,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000795.pt,128,259,795
+796,validation,broken,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000796.pt,128,259,796
+797,validation,broken,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000797.pt,128,259,797
+798,validation,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000798.pt,128,259,798
+799,validation,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000799.pt,128,259,799
+800,validation,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000800.pt,128,259,800
+801,validation,broken,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000801.pt,128,259,801
+802,validation,broken,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000802.pt,128,259,802
+803,validation,broken,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000803.pt,128,259,803
+804,validation,broken,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000804.pt,128,259,804
+805,validation,broken,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000805.pt,128,259,805
+806,validation,broken,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000806.pt,128,259,806
+807,validation,broken,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000807.pt,128,259,807
+808,validation,broken,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000808.pt,128,259,808
+809,validation,broken,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000809.pt,128,259,809
+810,validation,broken,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000810.pt,128,259,810
+811,validation,broken,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000811.pt,128,259,811
+812,validation,broken,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000812.pt,128,259,812
+813,validation,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000813.pt,128,259,813
+814,validation,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000814.pt,128,259,814
+815,validation,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000815.pt,128,259,815
+816,validation,broken,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000816.pt,128,259,816
+817,validation,broken,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000817.pt,128,259,817
+818,validation,broken,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000818.pt,128,259,818
+819,validation,broken,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000819.pt,128,259,819
+820,validation,broken,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000820.pt,128,259,820
+821,validation,broken,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000821.pt,128,259,821
+822,validation,broken,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000822.pt,128,259,822
+823,validation,broken,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000823.pt,128,259,823
+824,validation,broken,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000824.pt,128,259,824
+825,validation,broken,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000825.pt,128,259,825
+826,validation,broken,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000826.pt,128,259,826
+827,validation,broken,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000827.pt,128,259,827
+828,validation,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000828.pt,128,259,828
+829,validation,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000829.pt,128,259,829
+830,validation,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000830.pt,128,259,830
+831,validation,broken,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000831.pt,128,259,831
+832,validation,broken,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000832.pt,128,259,832
+833,validation,broken,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000833.pt,128,259,833
+834,validation,broken,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000834.pt,128,259,834
+835,validation,broken,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000835.pt,128,259,835
+836,validation,broken,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000836.pt,128,259,836
+837,validation,broken,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000837.pt,128,259,837
+838,validation,broken,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000838.pt,128,259,838
+839,validation,broken,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000839.pt,128,259,839
+840,validation,broken,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000840.pt,128,259,840
+841,validation,broken,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000841.pt,128,259,841
+842,validation,broken,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000842.pt,128,259,842
+843,validation,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000843.pt,128,259,843
+844,validation,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000844.pt,128,259,844
+845,validation,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000845.pt,128,259,845
+846,validation,broken,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000846.pt,128,259,846
+847,validation,broken,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000847.pt,128,259,847
+848,validation,broken,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000848.pt,128,259,848
+849,validation,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000849.pt,128,259,849
+850,validation,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000850.pt,128,259,850
+851,validation,heavyload,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000851.pt,128,259,851
+852,validation,heavyload,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000852.pt,128,259,852
+853,validation,heavyload,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000853.pt,128,259,853
+854,validation,heavyload,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000854.pt,128,259,854
+855,validation,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000855.pt,128,259,855
+856,validation,heavyload,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000856.pt,128,259,856
+857,validation,heavyload,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000857.pt,128,259,857
+858,validation,heavyload,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000858.pt,128,259,858
+861,validation,heavyload,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000861.pt,128,259,861
+862,validation,heavyload,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000862.pt,128,259,862
+863,validation,heavyload,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000863.pt,128,259,863
+864,validation,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000864.pt,128,259,864
+865,validation,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000865.pt,128,259,865
+866,validation,heavyload,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000866.pt,128,259,866
+867,validation,heavyload,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000867.pt,128,259,867
+868,validation,heavyload,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000868.pt,128,259,868
+869,validation,heavyload,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000869.pt,128,259,869
+870,validation,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000870.pt,128,259,870
+871,validation,heavyload,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000871.pt,128,259,871
+872,validation,heavyload,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000872.pt,128,259,872
+873,validation,heavyload,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000873.pt,128,259,873
+874,validation,heavyload,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000874.pt,128,259,874
+876,validation,heavyload,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000876.pt,128,259,876
+877,validation,heavyload,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000877.pt,128,259,877
+878,validation,heavyload,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000878.pt,128,259,878
+879,validation,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000879.pt,128,259,879
+880,validation,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000880.pt,128,259,880
+881,validation,heavyload,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000881.pt,128,259,881
+882,validation,heavyload,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000882.pt,128,259,882
+883,validation,heavyload,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000883.pt,128,259,883
+884,validation,heavyload,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000884.pt,128,259,884
+885,validation,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000885.pt,128,259,885
+886,validation,heavyload,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000886.pt,128,259,886
+887,validation,heavyload,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000887.pt,128,259,887
+888,validation,heavyload,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000888.pt,128,259,888
+889,validation,heavyload,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000889.pt,128,259,889
+890,validation,heavyload,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000890.pt,128,259,890
+891,validation,heavyload,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000891.pt,128,259,891
+892,validation,heavyload,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000892.pt,128,259,892
+893,validation,heavyload,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000893.pt,128,259,893
+894,validation,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000894.pt,128,259,894
+895,validation,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000895.pt,128,259,895
+896,validation,heavyload,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000896.pt,128,259,896
+897,validation,heavyload,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000897.pt,128,259,897
+898,validation,heavyload,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000898.pt,128,259,898
+900,validation,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000900.pt,128,259,900
+901,validation,heavyload,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000901.pt,128,259,901
+902,validation,heavyload,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000902.pt,128,259,902
+903,validation,heavyload,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000903.pt,128,259,903
+904,validation,heavyload,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000904.pt,128,259,904
+905,validation,heavyload,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/validation/pair_000905.pt,128,259,905
+906,test,good,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000906.pt,128,259,906
+907,test,good,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000907.pt,128,259,907
+908,test,good,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000908.pt,128,259,908
+909,test,good,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000909.pt,128,259,909
+910,test,good,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000910.pt,128,259,910
+911,test,good,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000911.pt,128,259,911
+912,test,good,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000912.pt,128,259,912
+913,test,good,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000913.pt,128,259,913
+914,test,good,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000914.pt,128,259,914
+915,test,good,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000915.pt,128,259,915
+916,test,good,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000916.pt,128,259,916
+917,test,good,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000917.pt,128,259,917
+918,test,good,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000918.pt,128,259,918
+919,test,good,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000919.pt,128,259,919
+920,test,good,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000920.pt,128,259,920
+921,test,good,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000921.pt,128,259,921
+922,test,good,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000922.pt,128,259,922
+923,test,good,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000923.pt,128,259,923
+924,test,good,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000924.pt,128,259,924
+925,test,good,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000925.pt,128,259,925
+926,test,good,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000926.pt,128,259,926
+927,test,good,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000927.pt,128,259,927
+928,test,good,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000928.pt,128,259,928
+929,test,good,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000929.pt,128,259,929
+930,test,good,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000930.pt,128,259,930
+931,test,good,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000931.pt,128,259,931
+932,test,good,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000932.pt,128,259,932
+933,test,good,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000933.pt,128,259,933
+934,test,good,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000934.pt,128,259,934
+935,test,good,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000935.pt,128,259,935
+936,test,good,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000936.pt,128,259,936
+937,test,good,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000937.pt,128,259,937
+938,test,good,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000938.pt,128,259,938
+939,test,good,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000939.pt,128,259,939
+940,test,good,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000940.pt,128,259,940
+941,test,good,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000941.pt,128,259,941
+942,test,good,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000942.pt,128,259,942
+943,test,good,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000943.pt,128,259,943
+944,test,good,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000944.pt,128,259,944
+945,test,good,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000945.pt,128,259,945
+946,test,good,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000946.pt,128,259,946
+947,test,good,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000947.pt,128,259,947
+948,test,good,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000948.pt,128,259,948
+949,test,good,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000949.pt,128,259,949
+950,test,good,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000950.pt,128,259,950
+951,test,good,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000951.pt,128,259,951
+952,test,good,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000952.pt,128,259,952
+953,test,good,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000953.pt,128,259,953
+954,test,broken,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000954.pt,128,259,954
+955,test,broken,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000955.pt,128,259,955
+956,test,broken,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000956.pt,128,259,956
+957,test,broken,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000957.pt,128,259,957
+958,test,broken,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000958.pt,128,259,958
+959,test,broken,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000959.pt,128,259,959
+960,test,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000960.pt,128,259,960
+961,test,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000961.pt,128,259,961
+962,test,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000962.pt,128,259,962
+963,test,broken,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000963.pt,128,259,963
+964,test,broken,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000964.pt,128,259,964
+965,test,broken,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000965.pt,128,259,965
+966,test,broken,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000966.pt,128,259,966
+967,test,broken,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000967.pt,128,259,967
+968,test,broken,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000968.pt,128,259,968
+969,test,broken,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000969.pt,128,259,969
+970,test,broken,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000970.pt,128,259,970
+971,test,broken,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000971.pt,128,259,971
+972,test,broken,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000972.pt,128,259,972
+973,test,broken,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000973.pt,128,259,973
+974,test,broken,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000974.pt,128,259,974
+975,test,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000975.pt,128,259,975
+976,test,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000976.pt,128,259,976
+977,test,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000977.pt,128,259,977
+978,test,broken,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000978.pt,128,259,978
+979,test,broken,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000979.pt,128,259,979
+980,test,broken,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000980.pt,128,259,980
+981,test,broken,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000981.pt,128,259,981
+982,test,broken,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000982.pt,128,259,982
+983,test,broken,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000983.pt,128,259,983
+984,test,broken,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000984.pt,128,259,984
+985,test,broken,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000985.pt,128,259,985
+986,test,broken,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000986.pt,128,259,986
+987,test,broken,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000987.pt,128,259,987
+988,test,broken,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000988.pt,128,259,988
+989,test,broken,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000989.pt,128,259,989
+990,test,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000990.pt,128,259,990
+991,test,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000991.pt,128,259,991
+992,test,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000992.pt,128,259,992
+993,test,broken,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000993.pt,128,259,993
+994,test,broken,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000994.pt,128,259,994
+995,test,broken,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000995.pt,128,259,995
+996,test,broken,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000996.pt,128,259,996
+997,test,broken,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000997.pt,128,259,997
+998,test,broken,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000998.pt,128,259,998
+999,test,broken,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_000999.pt,128,259,999
+1000,test,broken,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001000.pt,128,259,1000
+1001,test,broken,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001001.pt,128,259,1001
+1002,test,broken,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001002.pt,128,259,1002
+1003,test,broken,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001003.pt,128,259,1003
+1004,test,broken,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001004.pt,128,259,1004
+1005,test,broken,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001005.pt,128,259,1005
+1006,test,broken,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001006.pt,128,259,1006
+1007,test,broken,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001007.pt,128,259,1007
+1008,test,broken,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001008.pt,128,259,1008
+1009,test,broken,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001009.pt,128,259,1009
+1010,test,broken,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001010.pt,128,259,1010
+1011,test,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001011.pt,128,259,1011
+1012,test,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001012.pt,128,259,1012
+1013,test,heavyload,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001013.pt,128,259,1013
+1014,test,heavyload,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001014.pt,128,259,1014
+1015,test,heavyload,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001015.pt,128,259,1015
+1017,test,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001017.pt,128,259,1017
+1018,test,heavyload,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001018.pt,128,259,1018
+1019,test,heavyload,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001019.pt,128,259,1019
+1020,test,heavyload,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001020.pt,128,259,1020
+1021,test,heavyload,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001021.pt,128,259,1021
+1022,test,heavyload,jackhammer,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001022.pt,128,259,1022
+1023,test,heavyload,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001023.pt,128,259,1023
+1024,test,heavyload,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001024.pt,128,259,1024
+1025,test,heavyload,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001025.pt,128,259,1025
+1026,test,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001026.pt,128,259,1026
+1027,test,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001027.pt,128,259,1027
+1028,test,heavyload,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001028.pt,128,259,1028
+1029,test,heavyload,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001029.pt,128,259,1029
+1030,test,heavyload,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001030.pt,128,259,1030
+1031,test,heavyload,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001031.pt,128,259,1031
+1032,test,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001032.pt,128,259,1032
+1033,test,heavyload,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001033.pt,128,259,1033
+1034,test,heavyload,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001034.pt,128,259,1034
+1035,test,heavyload,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001035.pt,128,259,1035
+1036,test,heavyload,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001036.pt,128,259,1036
+1038,test,heavyload,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001038.pt,128,259,1038
+1039,test,heavyload,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001039.pt,128,259,1039
+1040,test,heavyload,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001040.pt,128,259,1040
+1041,test,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001041.pt,128,259,1041
+1042,test,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001042.pt,128,259,1042
+1043,test,heavyload,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001043.pt,128,259,1043
+1044,test,heavyload,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001044.pt,128,259,1044
+1045,test,heavyload,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001045.pt,128,259,1045
+1046,test,heavyload,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001046.pt,128,259,1046
+1047,test,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001047.pt,128,259,1047
+1048,test,heavyload,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001048.pt,128,259,1048
+1049,test,heavyload,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001049.pt,128,259,1049
+1050,test,heavyload,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001050.pt,128,259,1050
+1051,test,heavyload,jackhammer,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001051.pt,128,259,1051
+1053,test,heavyload,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001053.pt,128,259,1053
+1054,test,heavyload,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001054.pt,128,259,1054
+1056,test,heavyload,air compressor,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001056.pt,128,259,1056
+1057,test,heavyload,air compressor,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001057.pt,128,259,1057
+1058,test,heavyload,air compressor,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001058.pt,128,259,1058
+1059,test,heavyload,drill,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001059.pt,128,259,1059
+1060,test,heavyload,drill,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001060.pt,128,259,1060
+1061,test,heavyload,drill,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001061.pt,128,259,1061
+1062,test,heavyload,grinder,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001062.pt,128,259,1062
+1063,test,heavyload,grinder,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001063.pt,128,259,1063
+1064,test,heavyload,grinder,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001064.pt,128,259,1064
+1065,test,heavyload,jackhammer,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001065.pt,128,259,1065
+1068,test,heavyload,saw,6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001068.pt,128,259,1068
+1069,test,heavyload,saw,0.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001069.pt,128,259,1069
+1070,test,heavyload,saw,-6.0,/Users/920002990/Pyramid-Flow/finetune_data/idmt_datasec_mel_pairs/test/pair_001070.pt,128,259,1070

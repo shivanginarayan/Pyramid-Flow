@@ -1,0 +1,2 @@
+epoch,train_loss,validation_loss,seconds,partial_epoch
+1,0.5629933476448059,0.3519532084465027,0.4696441190317273,False

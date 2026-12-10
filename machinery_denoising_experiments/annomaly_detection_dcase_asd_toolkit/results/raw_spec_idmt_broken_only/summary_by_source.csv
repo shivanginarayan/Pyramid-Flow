@@ -1,0 +1,10 @@
+modality,normal_condition,n_normal,n_broken,auroc
+clean,good,16,19,1.0
+clean,heavyload,20,19,1.0
+clean,both,36,19,1.0
+noisy,good,16,19,1.0
+noisy,heavyload,20,19,1.0
+noisy,both,36,19,1.0
+pf,good,16,19,1.0
+pf,heavyload,20,19,1.0
+pf,both,36,19,1.0

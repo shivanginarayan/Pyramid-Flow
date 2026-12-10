@@ -1,0 +1,2037 @@
+\documentclass{ieeeaccess}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\begin{document}
+
+% Replace these author and affiliation placeholders before submission.
+\title{Flow-Based Denoising of Machinery Audio for Condition Classification}
+\author{\uppercase{Author Name}\authorrefmark{1}}
+\address[1]{Department and Institution, City, Country (e-mail: author@example.com)}
+\corresp{Corresponding author: Author Name (e-mail: author@example.com).}
+\markboth{Author Name: Flow-Based Denoising of Machinery Audio}{Author Name: Flow-Based Denoising of Machinery Audio}
+
+\begin{abstract}
+Workshop noise can hide machinery sounds used for condition monitoring. This study evaluates flow-based denoising followed by condition classification. We fine-tuned a pretrained three-stage Pyramidal Flow (PF) transformer and trained an adapted FlowSE model from scratch using normalized log-Mel spectrograms. Three-second IDMT-ISA electric-motor clips were mixed with five DataSEC workshop-noise categories at $-6$, $0$, and $+6$ dB. The resulting dataset contained 711 training, 158 validation, and 159 test pairs. The test pairs came from 55 held-out clean clips. Across three denoiser training seeds, mean normalized log-Mel mean squared error decreased from 2.762 for noisy inputs to 0.454 for PF and 0.113 for FlowSE. Every test mixture improved under both models in every run. We then evaluated good, broken, and heavy-load classification using a CNN--TCN architecture adapted from published work. Using the original seed-42 denoisers and three classifier seeds, clean-trained
+classifiers achieved mean accuracy of
+59.33\% on noisy inputs, 97.48\% on PF
+outputs, and 100\% on FlowSE outputs. Classifiers trained directly on noisy mixtures already achieved 100\% accuracy, leaving no additional classification gain from denoising. On 2,021 clips from separately recorded IDMT noise conditions, mean clean-trained accuracy changed from 97.64\% on noisy inputs to 85.37\% after PF and 99.49\% after FlowSE. These results show that the benefit of denoising depends on the model, recording conditions, and classifier training data. Conclusions are limited to the selected IDMT engine groups and do not establish generalization to independent motors.
+\end{abstract}
+
+\begin{keywords}
+Acoustic condition monitoring, CNN--TCN, flow matching,
+machinery sound denoising, Pyramidal Flow, FlowSE.
+\end{keywords}
+\titlepgskip=-15pt
+\maketitle
+
+\section{Introduction}
+\label{sec:introduction}
+\PARstart{C}{ondition} monitoring aims to identify changes in machinery
+before they lead to failure or unplanned downtime. A microphone offers
+a non-contact way to monitor a machine, but it also records tools,
+other machines, and activity nearby. These sounds can hide acoustic
+patterns associated with the machine's operating condition.
+
+Noise robustness is now a central problem in anomalous sound
+detection. DCASE 2026 Task 2 focuses on detecting unusual machine
+sounds when only normal sounds are available for detector training.
+It provides synchronized recordings from microphones near and
+farther from the target machine to study environmental noise
+\cite{b14}. Work in a real industrial facility has also shown the
+difficulty of detecting machine anomalies amid overlapping machinery,
+reverberation, and strong background noise \cite{b15}. These studies
+motivate noise-aware condition monitoring. Our experiment differs:
+we construct paired noisy--clean motor recordings so that a denoiser
+can be trained and its reconstruction error measured.
+
+Traditional denoising methods include spectral subtraction and
+Wiener filtering. Liu \emph{et al.} combined an adaptive noise
+estimate and spectral subtraction in an IMCRA--ISSA machinery
+diagnosis system \cite{b1}. Learned methods have also been explored.
+Kim and Kim studied a denoising autoencoder for sound-based anomaly
+detection \cite{b2}, while Tran \emph{et al.} used an autoencoder
+to denoise induction-motor sounds \cite{b3}. Wu \emph{et al.}
+addressed the difficulty of obtaining clean machinery targets by
+generating virtual clean signals for supervised denoising
+\cite{b16}. For gear acoustics, E \emph{et al.} proposed recursive
+adversarial denoising designed to preserve periodic sound patterns
+under changing noise \cite{b17}. These works use different
+recordings, noise conditions, and evaluation measures, so their
+published scores are not directly comparable with ours.
+
+Flow matching provides another way to learn a transformation toward
+clean audio. FlowSE applied it to speech enhancement \cite{b4}.
+A separate speech study compared velocity prediction with clean-endpoint
+prediction objectives and examined additional perceptual and
+signal-level losses \cite{b19}. FlowSep used rectified flow matching
+to separate a sound requested by a text description, operating in
+a variational-autoencoder latent space \cite{b18}. These studies
+establish relevant audio applications of flow matching, but speech
+enhancement and text-queried separation are different tasks from
+removing workshop noise from electric-motor recordings.
+
+In this study, we investigate flow-based denoising for
+machinery condition classification. We evaluate Pyramidal
+Flow (PF), originally developed for video generation
+\cite{b5}, and FlowSE, originally developed for speech
+enhancement \cite{b4}. Both models operate on normalized
+log-Mel spectrograms. PF is fine-tuned from pretrained
+weights, while our adapted FlowSE model is trained from
+scratch. Clean recordings from the IDMT-ISA Electric
+Engine dataset \cite{b6} are mixed with DataSEC workshop
+noise \cite{b7} to create paired training and evaluation
+examples.
+
+To assess whether denoising supports condition recognition,
+we use a CNN--TCN classifier based on the architecture
+reported by Liu \emph{et al.} \cite{b1}. We adapt its input
+to log-Mel spectrograms and classify three IDMT operating
+states: good, broken, and heavy load. We compare classifiers
+trained on clean, noisy, and denoised inputs. This allows
+us to examine when denoising helps classification and
+when direct training on noisy data is sufficient.
+
+Existing studies show that flow matching can be used for
+audio enhancement. However, lower reconstruction error
+does not necessarily mean better machinery condition
+classification. The benefit may also depend on whether
+the classifier was trained on clean or noisy recordings.
+We therefore examine two questions: how well flow-based
+models remove workshop noise from machinery
+representations, and under which training and noise
+conditions this denoising improves classification.
+
+We evaluate two existing flow-matching approaches, PF
+and FlowSE, within a common denoising and classification
+pipeline. Our contributions are:
+
+\begin{itemize}
+    \item We adapt two flow-matching models to machinery
+    sound denoising using paired IDMT--DataSEC log-Mel
+    spectrograms. We compare reconstruction error with
+    conventional signal-processing and learned denoising
+    baselines.
+
+    \item We evaluate downstream condition classification
+    using a paper-inspired CNN--TCN architecture. We
+    compare clean-trained, noisy-trained, and
+    denoised-trained classifiers to examine whether
+    denoising adds value beyond direct noisy training.
+
+    \item We assess robustness using a fixed noise-severity
+    grid and separately recorded IDMT noise conditions.
+    We repeat denoiser and classifier training with
+    multiple seeds and report both improvements and
+    performance degradation.
+
+    \item We compare reconstruction quality,
+    classification accuracy, inference time, and GPU
+    memory use, including a small CNN denoiser as a
+    lower-cost alternative.
+\end{itemize}
+
+The Methods section describes the datasets,
+denoisers, CNN--TCN classifier, and evaluation
+protocols. The Results section presents the
+main reconstruction, classification, and
+computation measurements. A separate
+Supporting Experiments section reports
+the earlier anomaly-detection and
+signal-processing studies. The Discussion
+examines the findings and limitations.
+
+Our evaluation includes synthetic IDMT--DataSEC mixtures
+and separately recorded IDMT noise conditions. These
+recordings include speech, factory ambience and white
+noise, with some background sounds played through
+speakers, as well as stress-test conditions. Each selected
+operating state is associated with a different engine
+group. Therefore, the results assess performance within
+the selected IDMT setup and do not establish
+generalization to independent motors.
+
+\section{Methods}
+Figure~\ref{fig:pipeline} shows the overall
+pipeline. A noisy recording is converted
+to a normalized log-Mel spectrogram.
+Either PF or FlowSE denoises this
+representation before CNN--TCN classification.
+We also classify the noisy representation
+directly to measure the benefit of denoising.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]
+{all_figures/adapted_end_to_end.pdf}
+\caption{Our denoising and condition-classification
+pipeline. PF and FlowSE are alternative
+denoisers. The direct noisy-input path
+provides a comparison. Each path is
+evaluated separately.}
+\label{fig:pipeline}
+\end{figure}
+\subsection{Paired IDMT--DataSEC Dataset}
+
+We used 357 three-second clips from the IDMT-ISA Electric
+Engine dataset \cite{b6}. These clips came from recordings
+labelled ``pure,'' which contain no additional background
+noise. The selected clips represented three operating
+states: good, broken, and heavy load. We assigned 248 clips
+to training, 54 to validation, and 55 to testing before
+adding noise.
+
+The clips originated from one longer clean recording for
+each engine/state group. Although the three-second clips
+were separated across splits, the parent recordings and
+engine groups were shared. This split therefore does not
+establish performance on independent motors or recording
+sessions.
+
+We added workshop noise from five DataSEC categories:
+air compressor, drill, grinder, jackhammer, and saw
+\cite{b7}. A noise category was assigned to each clean
+clip in a repeating sequence. A recording and a
+three-second crop within that category were selected
+using a fixed random seed. The same clean clip and noise
+crop were mixed at target signal-to-noise ratios (SNRs)
+of $-6$, $0$, and $+6$ dB. Noise recording files were
+separated across training, validation, and testing.
+
+Mixing initially produced 1,071 noisy--clean pairs.
+When necessary to avoid clipping, the same gain was
+applied to the clean signal, scaled noise, and mixture.
+This preserved the target SNR. The final stored dataset
+contained 711 training, 158 validation, and 159 test
+pairs. A comparison of the saved manifests showed that
+43 pairs had been excluded. All excluded pairs had a
+recorded common gain below 0.25. However, the filtering
+script was not retained, so the apparent filtering
+threshold is inferred from the saved records.
+
+The 159 test mixtures came from 55 distinct clean clips.
+Mixtures derived from the same clip share their clean
+content and noise excerpt, so they are correlated
+observations. All primary denoiser comparisons used
+these same stored pairs and normalization statistics.
+
+Table~\ref{tab:dataset_split} summarizes
+the original clean-clip split and the
+retained noisy--clean pairs.
+
+\begin{table}[t]
+\centering
+\small
+\caption{IDMT--DataSEC dataset split.
+Clean-clip counts refer to the selected
+clips before mixture filtering.
+Pair counts refer to the final stored dataset.}
+\label{tab:dataset_split}
+\begin{tabular}{lcc}
+\hline
+Split & Clean clips & Noisy--clean pairs \\
+\hline
+Training & 248 & 711 \\
+Validation & 54 & 158 \\
+Testing & 55 & 159 \\
+\hline
+Total & 357 & 1,028 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Recorded-Noise IDMT Evaluation}
+
+We also evaluated the frozen pipeline on the noisy
+recordings supplied with the IDMT dataset \cite{b6}.
+These recordings do not have matching clean targets.
+They were therefore used to evaluate condition
+classification rather than reconstruction error.
+
+We used all 27 recordings from the dataset's test
+directory. The recordings covered the three operating
+states and nine recording conditions: factory ambience
+at low, medium, and high levels; four talking conditions;
+low-level white noise; and a stress test. Factory
+ambience and white noise included playback through
+speakers. The stress test included changes in recording
+gain and knocks on the casing.
+
+Each recording was divided into nonoverlapping
+three-second clips. Incomplete final segments were
+discarded. This produced 2,021 clips: 669 good,
+665 broken, and 687 heavy-load clips. The same
+44.1-kHz log-Mel frontend and training normalization
+statistics were used without fitting new statistics.
+
+We compared the recorded noisy inputs with their PF
+and FlowSE outputs. Each input type was evaluated
+using the existing clean-trained and noisy-trained
+CNN--TCN classifiers with seeds 7, 42, and 123.
+The denoisers and classifiers remained frozen.
+These recordings were not used to retrain the models
+or select checkpoints for this evaluation.
+
+We reported overall classification performance and
+results for each noise condition and parent recording.
+Clips from the same recording are correlated.
+Furthermore, these recordings use the same engine/state
+groups as the paired-data experiment. This evaluation
+therefore examines transfer to different recorded
+noise conditions, while leaving generalization to
+independent motors untested. No reconstruction MSE
+or waveform SNR was calculated because paired clean
+targets were unavailable.
+
+\subsection{Shared Audio Representation}
+
+The audio recordings were mono at a sampling rate of
+44.1 kHz. We used TorchAudio to calculate power Mel
+spectrograms with a 2,048-sample FFT, a 512-sample hop,
+and 128 Mel bands. We then applied
+$\log(\mathrm{Mel}+10^{-6})$.
+
+The log-Mel values were normalized using one global
+mean and standard deviation estimated from the 248
+distinct clean training clips. These statistics were
+fixed for validation, testing, and the recorded-noise
+evaluation. Each three-second clip produced a
+spectrogram of size $128\times259$.
+
+The denoisers received noisy normalized log-Mel
+spectrograms and were trained against the corresponding
+clean representations. Their outputs remained in
+normalized log-Mel space and could be passed directly
+to the condition classifier. No waveform reconstruction
+was needed for this classification pipeline.
+
+\subsection{Pyramidal Flow Adaptation}
+The original PF model connects flow stages
+at increasing spatial resolutions using
+one shared transformer \cite{b5}.
+Figure~\ref{fig:original_pf} shows this
+structure and the original method for
+connecting stages. Our machinery adaptation
+retains the spatial pyramid but changes
+the input representation and stage
+transitions, as described below.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]
+{all_figures/original_pyramidal_flow.pdf}
+\caption{Pyramidal Flow spatial-pyramid
+structure from Jin et al.~\cite{b5},
+Fig.~2.}
+\label{fig:original_pf}
+\end{figure}
+
+We adapted the pretrained Pyramidal Flow transformer
+\cite{b5} to the paired machinery spectrograms.
+Each spectrogram was padded from $128\times259$
+to $128\times288$. Factor-four pixel unshuffle
+rearranged the padded values into 16 channels of size
+$32\times72$. This packing operation rearranged
+spectrogram values without discarding them.
+A mask identified padded positions for loss calculation.
+
+PF used three coarse-to-fine stages. The earlier
+stages processed lower-resolution versions of the
+packed representation. During inference, each clip
+passed through all three stages in sequence.
+The training flow began from observed noisy
+representations rather than independent Gaussian
+noise and used the paired clean representations
+to construct its targets.
+
+The text condition was fixed to ``machinery audio.''
+The pretrained text encoder remained frozen.
+No audio variational autoencoder was used.
+
+PF was fine-tuned for 10 epochs using AdamW with
+a learning rate of $10^{-5}$, weight decay of 0.01,
+and batch size three. Training used bfloat16
+precision and gradient clipping with a maximum
+norm of one. The checkpoint with the lowest
+validation flow loss was selected.
+
+The training wrapper required batches divisible
+by three. Incomplete validation batches were
+dropped, so 156 of the 158 validation pairs
+contributed to checkpoint selection in each epoch.
+Inference used eight Euler steps per stage,
+giving 24 velocity-model evaluations per clip.
+The test pairs were not used for checkpoint
+selection.
+
+\subsection{PF Training Objective and Inference}
+
+Let $X$ denote a clean normalized log-Mel
+spectrogram and $Y$ its noisy counterpart.
+Let $X_s$ and $Y_s$ denote their packed
+representations at pyramid stage
+$s\in\{0,1,2\}$, ordered from coarse to fine.
+The operator $U$ upsamples a representation
+to the next stage using nearest-neighbor
+interpolation.
+
+The PF training path began from the observed
+noisy representation. At each stage, we
+constructed a starting state $A_s$ and an
+endpoint $B_s$:
+\begin{equation}
+A_s =
+\begin{cases}
+Y_0, & s=0,\\
+a_sY_s+(1-a_s)U(X_{s-1}), & s>0,
+\end{cases}
+\label{eq:pf_start}
+\end{equation}
+\begin{equation}
+B_s=b_sY_s+(1-b_s)X_s.
+\label{eq:pf_endpoint}
+\end{equation}
+Here, $a_s$ and $b_s$ are the retained PF
+scheduler's stage-start and stage-end
+mixing coefficients. Earlier stages ended
+at partially cleaned representations.
+The final stage used $b_2=0$, so its
+endpoint was the clean representation.
+
+For a sampled local interpolation coefficient
+$r$, the training input and target velocity
+were
+\begin{equation}
+Z_s(r)=rA_s+(1-r)B_s,
+\qquad
+V_s=A_s-B_s.
+\label{eq:pf_training_path}
+\end{equation}
+The coefficient $r$ decreased from one
+toward zero along the denoising path.
+The scheduler mapped each local coefficient
+to a model timestep $\tau_s(r)$.
+
+The transformer predicted the target velocity
+from the interpolated state, timestep,
+and text condition $c$. Training minimized
+\begin{equation}
+\mathcal{L}_{\mathrm{PF}}
+=
+\mathbb{E}
+\left[
+\frac{
+\sum_i M_{s,i}
+\left(
+v_\theta(Z_s(r),\tau_s(r),c)_i
+-
+V_{s,i}
+\right)^2
+}{
+\sum_i M_{s,i}
+}
+\right],
+\label{eq:pf_loss}
+\end{equation}
+where $M_s$ is the stage-specific padding
+mask and $i$ indexes tensor elements.
+The expectation averages over training
+examples, stages, and sampled positions.
+The mask prevents padded positions from
+contributing to the loss.
+
+At inference, the first stage started from
+$Y_0$. Each stage used Euler updates:
+\begin{equation}
+Z_{s,k+1}
+=
+Z_{s,k}
++
+(r_{k+1}-r_k)
+v_\theta(Z_{s,k},\tau_s(r_k),c).
+\label{eq:pf_euler}
+\end{equation}
+The local coefficients followed the retained
+scheduler, with eight updates per stage.
+
+Let $\hat{B}_s$ denote the predicted endpoint.
+For the first two stages, we estimated the
+clean component and constructed the next
+stage's input as
+\begin{equation}
+\begin{aligned}
+\hat{X}_s
+&=
+\frac{\hat{B}_s-b_sY_s}{1-b_s},\\
+\hat{A}_{s+1}
+&=
+a_{s+1}Y_{s+1}
++
+(1-a_{s+1})U(\hat{X}_s).
+\end{aligned}
+\label{eq:pf_stage_transition}
+\end{equation}
+
+Training used the clean previous-stage
+representation in Eq.~\ref{eq:pf_start},
+whereas inference used its predicted
+counterpart in
+Eq.~\ref{eq:pf_stage_transition}.
+No clean target was supplied during
+inference. The final-stage output was
+unpacked and cropped to the original
+$128\times259$ spectrogram size.
+
+Figure~\ref{fig:adapted_pf} summarizes our
+PF implementation. The same pretrained
+transformer is reused across all three
+spatial stages. Our changes include direct
+log-Mel packing, paired noisy--clean
+training paths, and stage transitions
+that combine predicted clean structure
+with the observed noisy representation.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]
+{all_figures/adapted_pyramidal_flow.pdf}
+\caption{Adapted Pyramidal Flow for machinery
+denoising, based on \cite{b5}. Dashed boxes
+mark modified interfaces. One transformer
+is shared across three stages. Sizes
+refer to packed spatial dimensions.}
+\label{fig:adapted_pf}
+\end{figure*}
+
+\subsection{FlowSE Adaptation}
+Figure~\ref{fig:original_flowse} shows the
+original FlowSE architecture \cite{b4}.
+The model uses noisy Mel spectrograms
+and optional text to condition a
+flow-matching transformer. During inference,
+an ODE solver produces an enhanced Mel
+spectrogram, and a vocoder converts it
+to a waveform. Our adaptation uses the
+predicted spectrogram directly for
+condition classification.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]
+{all_figures/original_flowse.pdf}
+\caption{FlowSE architecture from
+Wang et al.~\cite{b4}, Fig.~1.}
+\label{fig:original_flowse}
+\end{figure}
+
+We adapted FlowSE from the authors'
+speech-enhancement implementation \cite{b4}.
+We used its diffusion transformer (DiT) and conditional
+flow-matching model classes with our existing
+noisy--clean machinery spectrogram pairs.
+
+The released speech configuration uses 24-kHz audio
+and 100 Mel bands. Our machinery representation uses
+44.1-kHz audio and 128 Mel bands. We therefore changed
+the model's Mel input and output dimensions to 128
+and trained it from random initialization. The released
+100-band speech checkpoint was not used.
+
+The stored spectrograms were transposed from
+frequency-by-time to time-by-frequency format for
+FlowSE. Its outputs were transposed back to the
+shared $128\times259$ representation before
+classification. The model used the same normalization
+statistics and data splits as PF. We did not use
+FlowSE's original speech-data mixing pipeline
+or waveform-generation components. A null text token
+was supplied because the machinery recordings had
+no transcripts.
+
+Training used AdamW with a learning rate of
+$7.5\times10^{-5}$ and weight decay of 0.01.
+A microbatch size of one and gradient accumulation
+over three examples gave an effective batch size
+of three. Training used bfloat16 autocast and
+gradient clipping with a maximum norm of one.
+
+We allowed up to 50 training epochs, with early
+stopping after 10 epochs without improvement in
+validation flow loss. The checkpoint with the lowest
+validation loss was selected. All 158 validation
+pairs contributed to checkpoint selection.
+Inference used 24 velocity-model evaluations per clip.
+
+PF and FlowSE differ in architecture, parameter
+count, initialization, and training duration.
+Their comparison evaluates two adapted denoising
+approaches; it does not isolate a single architectural
+factor.
+
+\subsection{FlowSE Training Objective and Inference}
+
+Unlike our PF adaptation, FlowSE did not
+start its flow from the observed noisy
+spectrogram. It started from Gaussian
+noise and received the noisy spectrogram
+$Y$ as a separate condition.
+
+Following the released FlowSE implementation
+\cite{b4}, we sampled
+$\epsilon\sim\mathcal{N}(0,I)$ and
+$t\sim\mathcal{U}(0,1)$.
+The interpolated state and target velocity
+were
+\begin{equation}
+Z(t)=(1-t)\epsilon+tX,
+\qquad
+V=X-\epsilon.
+\label{eq:flowse_training_path}
+\end{equation}
+
+The model learned to predict this velocity
+while conditioned on $Y$:
+\begin{equation}
+\mathcal{L}_{\mathrm{FlowSE}}
+=
+\mathbb{E}_{X,Y,\epsilon,t}
+\left[
+\frac{1}{FT}
+\left\|
+v_\theta(Z(t),t;Y,c_{\varnothing})
+-
+(X-\epsilon)
+\right\|_F^2
+\right],
+\label{eq:flowse_loss}
+\end{equation}
+where $F=128$, $T=259$, and
+$c_{\varnothing}$ denotes the null text
+token. The Frobenius norm sums squared
+errors over all spectrogram elements.
+The noisy condition remained available
+during training; condition dropout was
+disabled.
+
+At inference, we sampled an initial state
+$Z_0\sim\mathcal{N}(0,I)$ and integrated
+from $t=0$ to $t=1$ using 24 uniform
+Euler steps:
+\begin{equation}
+Z_{k+1}
+=
+Z_k+\Delta t\,
+v_\theta(Z_k,t_k;Y,c_{\varnothing}),
+\qquad
+\Delta t=\frac{1}{24}.
+\label{eq:flowse_euler}
+\end{equation}
+Classifier-free guidance was disabled.
+The final state was the predicted clean
+normalized log-Mel spectrogram.
+No clean target was supplied during
+inference.
+
+Both models therefore learned velocity
+fields, but their paths differed.
+PF transformed an observed noisy state
+through connected pyramid stages.
+FlowSE generated a clean representation
+from Gaussian noise while using the
+observed noisy spectrogram as a condition.
+
+Figure~\ref{fig:adapted_flowse} summarizes
+our FlowSE implementation. We retained
+the conditional transformer and
+Gaussian-to-clean flow. Our model uses
+128-band machinery spectrograms and
+was trained from random initialization.
+The text branch receives a null token,
+and the predicted spectrogram is passed
+directly to the classifier without
+a vocoder.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]
+{all_figures/adapted_flowse.pdf}
+\caption{Adapted FlowSE for machinery
+denoising, based on \cite{b4}. Dashed boxes
+mark modified interfaces. The model uses
+noisy log-Mel conditioning and a null
+text token, and produces denoised
+spectrograms without a vocoder.}
+\label{fig:adapted_flowse}
+\end{figure*}
+
+\subsection{Denoising Baselines}
+
+We compared the flow-based models with four denoising
+baselines on the same 159 test pairs: spectral
+subtraction, iterative Wiener filtering, a small
+2D CNN denoiser, and a waveform autoencoder.
+
+Spectral subtraction and iterative Wiener filtering
+were implemented using \emph{pyroomacoustics}.
+Spectral subtraction used a 2,048-point FFT.
+The Wiener baseline used 2,048-sample frames,
+linear predictive coding order 20, and two iterations.
+These were library-based baselines rather than exact
+reproductions of published machinery-specific methods.
+
+The small CNN denoiser operated on normalized
+log-Mel spectrograms. It contained five convolutional
+layers with channel sequence $1,32,64,64,32,1$,
+$3\times3$ kernels, and an input-to-output residual
+connection. GELU activations followed the first
+four convolutional layers.
+
+The CNN denoiser was trained using the same paired
+data split and log-Mel frontend as the flow models.
+Training used MSE loss, Adam with a learning rate
+of $10^{-3}$, batch size 16, a maximum of 50 epochs,
+and early-stopping patience eight. The checkpoint
+with the lowest validation loss was selected.
+We also evaluated its outputs with CNN--TCN
+classifiers to compare its diagnostic usefulness
+and computation cost with the flow-based models.
+
+The separate waveform autoencoder used
+one-dimensional convolutional encoder and decoder
+layers. It was trained on paired waveforms for
+up to 10 epochs, with checkpoint selection based
+on validation loss. This was our paper-inspired
+implementation rather than the original authors'
+released model.
+
+\subsection{Reconstruction Measures}
+
+For paired data, denoising quality was measured
+using MSE between the output and clean target
+in normalized log-Mel space. For a predicted
+spectrogram $\hat{X}$ and clean target $X$,
+the error was calculated as
+\begin{equation}
+\mathrm{MSE}(\hat{X},X)
+=
+\frac{1}{FT}
+\sum_{f=1}^{F}
+\sum_{t=1}^{T}
+(\hat{X}_{f,t}-X_{f,t})^2,
+\end{equation}
+where $F=128$ and $T=259$.
+
+We reported the mean error across test mixtures.
+The percentage reduction in mean error was
+calculated relative to the mean noisy-input error.
+A mixture was counted as improved when its output
+MSE was lower than its noisy-input MSE.
+
+Improvement in this measure does not necessarily
+mean higher waveform SNR or better condition
+classification. We therefore evaluated
+classification separately. Reconstruction error
+was not calculated for recorded-noise IDMT clips
+without matching clean targets.
+
+For the separate exploratory waveform comparisons,
+PF outputs were reconstructed using inverse Mel
+conversion and the noisy recording's STFT phase.
+PF did not predict phase. These reconstructed
+waveforms were not required for the main
+CNN--TCN classification pipeline.
+
+\subsection{CNN--TCN Condition Classifier}
+
+Figure~\ref{fig:original_cnn_tcn} shows
+the CNN--TCN architecture reported by
+Liu et al.~\cite{b1}. Its CNN extracts
+local features, while the temporal
+blocks model relationships across time.
+We used this serial CNN--TCN design
+as the basis for our condition classifier.
+Our input representation, output classes,
+and implementation choices are
+described below.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\columnwidth]
+{all_figures/original_cnn_tcn.pdf}
+\caption{CNN--TCN architecture from
+Liu et al.~\cite{b1}, Fig.~4.}
+\label{fig:original_cnn_tcn}
+\end{figure}
+
+We used a CNN--TCN classifier based on the architecture
+reported by Liu \emph{et al.} \cite{b1}. The classifier
+predicted three IDMT operating states: good, broken,
+and heavy load. These labels describe the selected
+dataset conditions; heavy load was not treated as
+a fault class.
+
+The published pipeline applied CEEMDAN decomposition
+before classification. Our implementation instead
+received normalized log-Mel spectrograms directly.
+The 128 Mel bands formed the input channels, while
+the 259 spectrogram frames formed the time axis.
+The final classification layer was changed to
+produce three outputs. This was an adaptation of
+the published classifier, rather than an exact
+reproduction of its complete diagnosis pipeline.
+
+The CNN frontend contained three one-dimensional
+convolutional blocks with 32, 64, and 128 output
+channels. Each block used a kernel size of three,
+stride one, padding one, ReLU activation, and
+max pooling with a pool size and stride of two.
+
+The CNN features were passed to two residual
+temporal blocks with 128 and 64 output channels.
+Each temporal block contained two weight-normalized
+one-dimensional convolutions with kernel size three.
+The blocks used dilation factors of one and two,
+respectively. Dropout with a rate of 0.5 followed
+each convolutional activation in the temporal blocks.
+
+Left padding preserved causal convolution within
+the temporal blocks. A $1\times1$ convolution
+projected the residual connection when the channel
+count changed. Global adaptive average pooling
+and a fully connected layer produced the three
+class logits. These residual and padding details
+were our implementation choices where the paper
+did not fully specify the code.
+
+All classifier variants used the same architecture
+and training settings. Training used cross-entropy
+loss, Adam with a learning rate of $3\times10^{-4}$,
+batch size 32, and a maximum of 500 epochs.
+Early stopping used patience 10. The checkpoint
+with the highest validation macro-F1 was selected,
+with lower validation loss breaking ties.
+This checkpoint-selection rule was our choice.
+
+Classifier training was repeated with seeds
+7, 42, and 123. The seeds controlled initialization,
+training-data order, and stochastic training
+operations. Classifiers remained frozen during
+test evaluation. We reported accuracy, macro-F1,
+and per-class recall.
+
+Figure~\ref{fig:adapted_cnn_tcn} shows
+our implemented classifier. The input
+contains 128 Mel channels and 259 time
+frames. Three convolutional blocks
+feed two residual temporal blocks,
+global average pooling, and a
+three-class output layer.
+The same architecture is used for
+the clean-trained, noisy-trained,
+and denoised-trained classifiers.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]
+{all_figures/adapted_cnn_tcn.pdf}
+\caption{Adapted CNN--TCN for machinery
+condition classification, based on \cite{b1}.
+Dashed boxes mark modified interfaces.
+The model uses log-Mel inputs and predicts
+three operating states. Tensor sizes
+omit the batch dimension.}
+\label{fig:adapted_cnn_tcn}
+\end{figure*}
+
+\subsection{Classifier Training and Comparison Protocols}
+
+We used three training protocols to examine how the
+classifier's training data affected the benefit of
+denoising. The CNN--TCN architecture and training
+hyperparameters were fixed across these comparisons.
+
+\begin{itemize}
+    \item \textbf{Clean-trained classification:}
+    Classifiers were trained on 248 distinct original
+    clean clips and validated on 54 clean clips.
+    Each original training clip was used once per
+    epoch, rather than repeated for its noise variants.
+
+    \item \textbf{Noisy-trained classification:}
+    Classifiers were trained on the 711 existing noisy
+    mixtures and validated on 158 noisy mixtures.
+    These were fixed mixtures at the three training
+    SNRs; fresh noise was not generated during
+    classifier training.
+
+    \item \textbf{Denoised-trained classification:}
+    Separate classifiers were trained on PF, FlowSE,
+    or CNN-denoiser outputs. Each frozen denoiser
+    processed the existing training and validation
+    mixtures. This produced 711 denoised training
+    examples and 158 denoised validation examples
+    for each method.
+\end{itemize}
+
+The denoised-trained comparison used the original
+seed-42 denoiser checkpoints. Only the classifiers
+were trained in this experiment. Each classifier
+protocol was repeated with seeds 7, 42, and 123.
+
+All classifiers were evaluated on the same 159
+held-out mixture IDs. We supplied noisy inputs
+and the corresponding PF, FlowSE, and CNN-denoiser
+outputs. This cross-evaluation measured how each
+classifier responded to different input types.
+Clean references were also evaluated in the
+initial clean-trained and noisy-trained experiments.
+
+For the matched-pipeline comparison, we compared
+noisy-trained classifiers tested on noisy inputs
+with denoised-trained classifiers tested on the
+corresponding denoiser's outputs. These pipelines
+used the same training and validation mixture IDs
+and sample counts. The clean-trained protocol
+used fewer examples and was reported separately
+as a reference condition.
+
+No classifier was retrained during testing.
+We reported individual-seed results and the mean
+and sample standard deviation across classifier
+seeds. This standard deviation describes training
+variability on the fixed test set, rather than
+uncertainty about performance on independent motors.
+
+\subsection{Classification Measures}
+
+We evaluated classification using accuracy,
+macro-F1, and per-class recall.
+Accuracy was the proportion of correctly
+classified test examples:
+\begin{equation}
+\mathrm{Accuracy}
+=
+\frac{N_{\mathrm{correct}}}{N_{\mathrm{test}}}
+\times 100\%.
+\end{equation}
+
+For each class, precision measured the
+proportion of predicted examples that
+were correct, while recall measured the
+proportion of that class correctly identified.
+The class-level F1 score was
+\begin{equation}
+F1_c
+=
+\frac{2P_cR_c}{P_c+R_c},
+\end{equation}
+where $P_c$ and $R_c$ are precision and
+recall for class $c$.
+Macro-F1 was the unweighted mean of the
+three class-level F1 scores:
+\begin{equation}
+\mathrm{Macro\text{-}F1}
+=
+\frac{1}{3}\sum_{c=1}^{3}F1_c.
+\end{equation}
+
+Accuracy and macro-F1 were calculated
+separately for each trained classifier.
+We then reported their mean and sample
+standard deviation across seeds.
+These statistics describe training
+variability on the fixed evaluation data.
+They are not confidence intervals for
+performance on independent motors.
+
+\subsection{Noise-Severity Evaluation}
+
+We evaluated the frozen models over a fixed SNR grid
+to examine how classification changed as noise became
+stronger. The grid contained $-18$, $-12$, $-6$,
+$0$, and $+6$ dB. The two lowest SNRs were outside
+the range used for denoiser training.
+
+We used all 55 held-out clean source clips.
+For each clip, we reused its assigned held-out
+DataSEC noise recording and three-second crop.
+The clean waveform and noise excerpt remained
+fixed across the five SNR levels. This produced
+275 noisy--clean pairs, with 55 pairs at each SNR.
+
+For a clean waveform $x$ and noise waveform $n$,
+the mixture at target SNR $s$ was
+\begin{equation}
+y_s = x + a_s n,
+\qquad
+a_s = \sqrt{\frac{P_x}{P_n 10^{s/10}}},
+\end{equation}
+where $P_x$ and $P_n$ are the mean squared
+waveform amplitudes. We checked that the achieved
+SNR matched the requested value.
+
+The clean waveform amplitude remained unchanged
+across SNR levels. Mixtures were stored as
+floating-point tensors without clipping,
+level-dependent gain normalization, or filtering.
+Some mixture amplitudes therefore exceeded the
+nominal range of bounded audio files. The original
+training normalization statistics were retained.
+
+This protocol differed from the peak-controlled
+mixing used for the original dataset. It also
+retained every selected source clip at every
+SNR, including combinations absent from the
+filtered original test set. The severity results
+were therefore reported separately from the
+original 159-mixture results.
+
+We compared noisy inputs with outputs from the
+original seed-42 PF, FlowSE, and CNN denoisers.
+Each input type was evaluated using the existing
+clean-trained and noisy-trained CNN--TCN classifiers
+with seeds 7, 42, and 123. All models remained
+frozen, and the severity results were not used
+to select checkpoints.
+
+Accuracy, macro-F1, and per-class recall were
+calculated at each SNR. We reported the complete
+severity curve, with mean and sample standard
+deviation across classifier seeds.
+
+\subsection{Denoiser Training Seeds}
+
+We repeated denoiser training with seeds 7 and 123
+and included the existing seed-42 checkpoints.
+This produced three trained versions of PF and
+three trained versions of FlowSE.
+
+Each additional PF run started from the original
+pretrained transformer weights. The IDMT-fine-tuned
+seed-42 checkpoint was not used to initialize
+the additional runs. Each FlowSE run started from
+random initialization. The model architectures,
+paired data splits, and principal training
+hyperparameters remained unchanged.
+
+The additional PF runs used an explicitly seeded
+data-shuffling generator and preserved the training
+random state during validation. The historical
+seed-42 implementation reset the global random
+state during validation. This implementation
+difference means that the PF repeats were not
+strictly seed-only reproductions of the
+historical run.
+
+Each denoiser checkpoint was selected using
+validation loss and evaluated on the same
+159 held-out test pairs. We calculated normalized
+log-Mel MSE and the number of improved mixtures
+for every denoiser seed. Reconstruction results
+were summarized using the mean and sample
+standard deviation across denoiser seeds.
+
+We also passed each denoiser's test outputs to
+the existing clean-trained and noisy-trained
+CNN--TCN classifiers. Each classifier training
+protocol had three seeds. Denoiser seeds and
+classifier seeds were retained as separate
+experimental factors rather than pooled as
+independent test datasets.
+
+Inference randomness was fixed by test-pair
+identity across denoiser runs. The matched-pipeline,
+noise-severity, and recorded-noise experiments
+used the original seed-42 denoiser checkpoints.
+Their classifier-seed repetitions should therefore
+be distinguished from the denoiser-training
+repetitions reported here.
+
+\subsection{Inference Time and GPU Memory}
+
+We measured denoiser inference time and peak allocated
+GPU memory on an NVIDIA A100 80-GB GPU. PF, FlowSE,
+and the CNN denoiser were measured in separate
+processes using the same ordered test inputs.
+
+Each model processed three warm-up clips, followed
+by 30 clips used for timing. Normalized log-Mel
+inputs were already on the GPU before measurement.
+CUDA events measured the interval from the resident
+input to the denoised GPU output. We reported
+the mean inference time per clip.
+
+The timed interval excluded model loading,
+audio preprocessing, CPU--GPU transfers, file
+operations, and downstream classification.
+PF's fixed text embeddings were calculated
+before timing. These measurements therefore
+describe denoiser inference rather than the
+complete processing pipeline.
+
+Peak allocated GPU memory was measured after
+resetting the memory statistics following
+warm-up. This measure included resident model
+weights and inference tensors. PF's frozen
+text encoder remained on the GPU and contributed
+to its memory use.
+
+We retained each model's inference precision:
+PF used bfloat16, while FlowSE and the CNN
+denoiser used float32. PF used eight evaluations
+per stage and FlowSE used 24 evaluations.
+The CNN denoiser required one forward pass.
+Equal evaluation counts for the flow models
+do not imply equal computation per clip.
+
+Parameter counts referred to the denoising
+networks. PF's frozen text encoder was excluded
+from its transformer parameter count, although
+it was included in the measured GPU memory.
+
+\subsection{ASDKit Anomaly Detection}
+The remaining Methods subsections describe
+the supporting experiments reported in
+Section~\ref{sec:supporting}.
+These include ASDKit anomaly detection,
+additional anomaly-scoring methods,
+local IMCRA--ISSA reproductions, and
+a separate bearing-data experiment.
+They were conducted under their own
+protocols and are not part of the main
+CNN--TCN classification comparison.
+
+We adapted ASDKit's \texttt{raw\_spec} recipe \cite{b8} to IDMT. Good and heavy-load clips were normal; broken clips were anomalous. The fixed spectrogram frontend and cosine one-nearest-neighbor score used no trained neural-network weights. The reference had 453 normal training mixtures from 161 distinct clean source clips. The test set had 102 normal and 57 broken mixtures. Clean, noisy, and PF-reconstructed waveforms were processed with the same feature recipe. Each input type had its own normal-reference scores and a cutoff at the 95th percentile of 101 normal validation-mixture scores. No broken or test label set a cutoff. AUROC measured ranking; accuracy measured decisions at those cutoffs. Source-level AUROC was calculated after averaging the noise-variant scores of each clean test source clip.
+
+\subsection{Additional Anomaly Analyses}
+We tested three further approaches on the same IDMT broken-versus-normal split. Local-density ratio normalization \cite{b9}, with $K=1$, was applied to ASDKit raw-spectrogram nearest-neighbor scores; this is score normalization, not a new trained detector. We also extracted frozen embeddings with a released FISHER checkpoint \cite{b10} and added our own cosine one-nearest-neighbor normal-reference detector. FISHER did not provide an IDMT anomaly-label head. Both approaches used separate normal reference and validation-calibration sets for each clean, noisy, and PF input type.
+
+Finally, we adapted the published AEGAN-AD network classes \cite{b11}. A generator and discriminator were trained for 60 epochs on 161 distinct clean normal IDMT training clips. Necessary IDMT choices included a 16-frame patch stride, batch size 64, and generic electric-engine configuration; these differ from the authors' DCASE experiment. One final-epoch network was evaluated on all three input types. We fixed two scores before testing: generator reconstruction error and discriminator-feature nearest-neighbor distance. Accuracy cutoffs came from normal validation clips only. Because the reference and training protocols differ, performance across detector families is descriptive rather than an architecture-only comparison.
+
+\subsection{Exploratory IMCRA--ISSA Analyses}
+We implemented local OSA, MCRA--OSA, and IMCRA--ISSA waveform denoisers motivated by Liu \emph{et al.} \cite{b1}. The published paper does not fully specify all transform and adaptation settings; these are documented reproductions, not author-code results. We evaluated them on the existing 159 IDMT test mixtures. PF waveform comparisons used inverse Mel and noisy phase. Waveform SNR was measured against the paired clean target, and segmental SNR used nonoverlapping 1,024-sample evaluation segments. This segment choice was ours; it is not the denoiser analysis frame.
+
+\subsection{Separate Bearing Data A Protocol}
+We also used five public 60-second acoustic bearing recordings from one test rig, here called Data A \cite{b12}. The original 51.2-kHz audio was resampled to 44.1 kHz for the PF frontend and split into nonoverlapping three-second clips. For each condition, clips 0--12 were training, clip 13 a guard, clips 14--16 validation, clip 17 a guard, and clips 18--19 test. Independently drawn white Gaussian noise was added at $-20,-15,-10,-5,0,+5,+10,+15,$ and $+20$ dB, producing 585 training, 135 validation, and 90 test pairs from 65, 15, and 10 distinct clean clips. A separate PF model was fine-tuned from the pretrained checkpoint with the IDMT PF settings; the IDMT-fine-tuned checkpoint was not reused.
+
+On the same 90 test mixtures, we evaluated an earlier local IMCRA--ISSA reproduction and two later source-informed sensitivity variants. The latter used IMCRA details from Cohen \cite{b13}, a 2,048-point Hann STFT, and a 512-sample hop. Liu \emph{et al.} reported $\alpha=5$, spectral floor $\beta=0.0001$, and an adaptive relation $\alpha=\alpha_0-\mathrm{SNR}/s$, but did not provide enough detail for our exact adaptation. We interpreted $\alpha_0=5$, assumed $s=5$ and a frame-SNR calculation, and also evaluated fixed $\alpha=5$ as a sensitivity variant. These later variants were explored after earlier test results were known. Our three-second excerpts, sample rate, white-noise realizations, and local implementation do not reproduce the published 18.75-second experiment.
+
+\section{Results}
+
+\subsection{Reconstruction on IDMT--DataSEC Mixtures}
+
+Table~\ref{tab:denoise} compares the original denoiser
+checkpoints on the same 159 test mixtures.
+Adapted FlowSE achieved the lowest mean normalized
+log-Mel MSE, followed by PF and the CNN denoiser.
+Both flow models reduced reconstruction error
+for every test mixture. The tested iterative
+Wiener configuration increased mean error.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Reconstruction results for the original
+denoiser checkpoints on 159 test mixtures.
+Lower MSE is better. Error reduction is relative
+to the mean noisy-input error.}
+\label{tab:denoise}
+\begin{tabular}{lccc}
+\hline
+Method & MSE & Reduction & Improved \\
+\hline
+Noisy input & 2.762 & -- & -- \\
+Spectral subtraction & 2.427 & 12.13\% & 82/159 \\
+Iterative Wiener & 12.448 & $-350.75$\% & 23/159 \\
+CNN denoiser & 0.559 & 79.75\% & 156/159 \\
+Waveform autoencoder & 1.555 & 43.68\% & 103/159 \\
+PF, seed 42 & 0.472 & 82.91\% & 159/159 \\
+FlowSE, seed 42 & \textbf{0.116} & \textbf{95.80\%}
+& \textbf{159/159} \\
+\hline
+\end{tabular}
+\end{table}
+
+The additional training seeds supported the
+reconstruction advantage of FlowSE.
+Table~\ref{tab:denoiser_seeds} summarizes the
+three denoiser runs for each flow model.
+Mean test MSE was 0.454 for PF and 0.113 for
+FlowSE. Every test mixture improved in every run.
+These values summarize repeated training runs
+on the same test pairs rather than additional
+independent test recordings.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Reconstruction across denoiser seeds
+7, 42, and 123. SD is the sample standard
+deviation across the three runs.}
+\label{tab:denoiser_seeds}
+\begin{tabular}{lccc}
+\hline
+Model & Mean MSE & SD & Improved per run \\
+\hline
+PF & 0.454 & 0.017 & 159/159 \\
+FlowSE & \textbf{0.113} & 0.003 & 159/159 \\
+\hline
+\end{tabular}
+\end{table}
+
+Both PF and FlowSE reduced mean reconstruction
+error in every input-SNR, operating-state, and
+workshop-noise group. FlowSE had lower mean MSE
+than PF in every group. Table~\ref{tab:groups}
+reports results for the original seed-42
+denoiser checkpoints. The groups contain
+different numbers of mixtures.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Normalized log-Mel MSE by test subgroup
+using the original seed-42 checkpoints.
+Lower values are better.}
+\label{tab:groups}
+\begin{tabular}{lcccc}
+\hline
+Group & $n$ & Noisy & PF & FlowSE \\
+\hline
+$-6$ dB & 50 & 4.127 & 0.768 & 0.145 \\
+$0$ dB & 54 & 2.719 & 0.405 & 0.105 \\
+$+6$ dB & 55 & 1.562 & 0.269 & 0.101 \\
+\hline
+Good & 48 & 1.553 & 0.371 & 0.100 \\
+Broken & 57 & 0.868 & 0.224 & 0.101 \\
+Heavy load & 54 & 5.835 & 0.824 & 0.147 \\
+\hline
+Air compressor & 33 & 2.629 & 0.585 & 0.133 \\
+Drill & 32 & 2.646 & 0.388 & 0.112 \\
+Grinder & 33 & 3.438 & 0.477 & 0.103 \\
+Jackhammer & 29 & 2.028 & 0.405 & 0.120 \\
+Saw & 32 & 2.981 & 0.496 & 0.113 \\
+\hline
+\end{tabular}
+\end{table}
+
+These subgroup results describe reconstruction
+on the selected mixtures. They do not establish
+that the models preserved all condition-related
+information. We therefore evaluated the outputs
+using downstream condition classifiers.
+
+\subsection{Clean-Trained CNN--TCN Classification}
+
+The clean-trained CNN--TCN classifiers used
+248 distinct training clips and 54 validation
+clips. Each frozen classifier was evaluated
+on the same 159 held-out mixture IDs using
+clean references, noisy inputs, and denoised
+representations.
+
+Table~\ref{tab:clean_cnn} summarizes classifier
+seeds 7, 42, and 123. The original seed-42
+denoiser checkpoints were fixed across these
+classifier runs.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\caption{Clean-trained CNN--TCN results on
+159 test mixtures. Values are mean $\pm$
+sample SD across three classifier seeds.
+Accuracy is expressed as a percentage.}
+\label{tab:clean_cnn}
+\begin{tabular}{lcc}
+\hline
+Test input & Accuracy (\%) & Macro-F1 \\
+\hline
+Clean reference
+& $100.00 \pm 0.00$
+& $1.000 \pm 0.000$ \\
+Noisy input
+& $59.33 \pm 7.58$
+& $0.521 \pm 0.073$ \\
+CNN-denoised
+& $85.74 \pm 4.76$
+& $0.858 \pm 0.046$ \\
+PF-denoised
+& $97.48 \pm 0.63$
+& $0.974 \pm 0.007$ \\
+FlowSE-denoised
+& $\mathbf{100.00 \pm 0.00}$
+& $\mathbf{1.000 \pm 0.000}$ \\
+\hline
+\end{tabular}
+\end{table}
+
+All three classifiers correctly classified
+every clean reference. Mean accuracy decreased
+to 59.33\% when the inputs contained workshop
+noise. PF increased mean accuracy to 97.48\%,
+while FlowSE restored it to 100\%.
+The CNN denoiser also improved classification,
+but its mean accuracy was lower at 85.74\%.
+
+Relative to noisy inputs, PF and FlowSE
+increased mean accuracy by 38.16 and
+40.67 percentage points, respectively.
+The classifiers were not retrained for
+different test input types.
+
+These results show that denoising can reduce
+the mismatch between clean classifier training
+data and noisy test inputs. The next comparison
+examines whether the benefit remains when
+the classifier is trained directly on noisy
+mixtures.
+
+\subsection{Model Size and Inference Resources}
+
+Table~\ref{tab:flow_resources} compares the
+original PF, FlowSE, and CNN-denoiser checkpoints.
+Measurements used the same 30 test clips
+after three warm-up clips on an NVIDIA
+A100 80-GB GPU.
+
+FlowSE used fewer denoising-network parameters,
+less GPU memory, and less inference time
+than PF. The CNN denoiser was substantially
+smaller and faster than both flow models.
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Model metadata and denoiser inference
+resources for the original checkpoints.
+Parameter counts are in millions (M).
+Time excludes model loading, audio preprocessing,
+data transfers, file operations, and classification.}
+\label{tab:flow_resources}
+\begin{tabular}{llrrrr}
+\hline
+Model & Initialization & Completed epochs
+& Parameters (M) & Time/clip (ms)
+& Peak GPU memory (GiB) \\
+\hline
+PF & Pretrained & 10
+& 1972.06 & 485.90 & 12.923 \\
+FlowSE & Random & 21
+& 335.88 & 398.36 & 1.286 \\
+CNN denoiser & Random & 50
+& 0.0745 & 0.33 & 0.028 \\
+\hline
+\end{tabular}
+\end{table*}
+
+PF used bfloat16 inference, while FlowSE
+and the CNN denoiser used float32.
+The measurements therefore compare the
+tested configurations, including their
+different precision settings.
+
+The PF parameter count includes its
+denoising transformer but excludes the
+frozen text encoder. The text encoder
+remained resident on the GPU and was
+included in the memory measurement.
+Its fixed text embeddings were computed
+before the timed interval.
+
+The resource difference was substantial,
+while the matched CNN-denoiser pipeline
+already achieved 99.79\% mean classification
+accuracy on the original test set.
+FlowSE achieved 100\% in that comparison.
+Its additional computation should therefore
+be considered alongside reconstruction
+quality and performance under stronger noise.
+
+\subsection{Noisy-Trained CNN--TCN Classification}
+
+We trained CNN--TCN classifiers directly on the
+711 noisy training mixtures and used the
+158 noisy validation mixtures for checkpoint
+selection. Training was repeated with seeds
+7, 42, and 123 using the same architecture
+and hyperparameters as the clean-trained
+classifiers.
+
+The classifiers were frozen and evaluated
+on the same 159 test mixture IDs.
+Table~\ref{tab:noisy_cnn} summarizes their
+performance across input types.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\caption{Noisy-trained CNN--TCN results on
+159 test mixtures. Values are mean $\pm$
+sample SD across three classifier seeds.}
+\label{tab:noisy_cnn}
+\begin{tabular}{lcc}
+\hline
+Test input & Accuracy (\%) & Macro-F1 \\
+\hline
+Clean reference
+& $100.00 \pm 0.00$
+& $1.000 \pm 0.000$ \\
+Noisy input
+& $\mathbf{100.00 \pm 0.00}$
+& $\mathbf{1.000 \pm 0.000}$ \\
+CNN-denoised
+& $98.74 \pm 0.63$
+& $0.987 \pm 0.007$ \\
+PF-denoised
+& $99.79 \pm 0.36$
+& $0.998 \pm 0.003$ \\
+FlowSE-denoised
+& $100.00 \pm 0.00$
+& $1.000 \pm 0.000$ \\
+\hline
+\end{tabular}
+\end{table}
+
+All three classifiers achieved 100\% accuracy
+on noisy inputs. FlowSE maintained this
+performance. PF introduced one classification
+error for classifier seed 7, while the other
+two seeds remained at 100\%. The CNN denoiser
+produced a small decrease in mean accuracy.
+
+Unlike the clean-trained comparison, denoising
+provided no additional classification gain
+over direct noisy-input classification.
+The noisy-trained classifiers had already
+learned from mixtures containing the same
+noise categories and SNR range as the test
+mixtures, although the clean clips and noise
+recording files were separated across splits.
+
+These results describe the selected synthetic
+IDMT--DataSEC setup. They do not establish
+that noisy training will remove the need
+for denoising under different noise conditions
+or on independent motors.
+
+\subsection{Matched Denoising and Classification Pipelines}
+
+We next trained separate CNN--TCN classifiers
+on the outputs of each denoiser. Each classifier
+was tested on outputs from the same denoiser.
+This comparison evaluated complete pipelines,
+rather than passing denoised inputs to a
+classifier trained on another input type.
+
+All pipelines used 711 training examples,
+158 validation examples, and the same 159
+test mixture IDs. Classifier architecture
+and training settings were fixed. We used
+the original seed-42 denoiser checkpoints
+and classifier seeds 7, 42, and 123.
+
+Table~\ref{tab:matched_pipelines} compares
+these pipelines with direct noisy-input
+classification.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\caption{Matched training and testing inputs
+for CNN--TCN classification. Values are
+mean $\pm$ sample SD across three classifier
+seeds on 159 test mixtures.}
+\label{tab:matched_pipelines}
+\begin{tabular}{lcc}
+\hline
+Training/test input & Accuracy (\%) & Macro-F1 \\
+\hline
+Noisy
+& $\mathbf{100.00 \pm 0.00}$
+& $\mathbf{1.000 \pm 0.000}$ \\
+CNN-denoised
+& $99.79 \pm 0.36$
+& $0.998 \pm 0.004$ \\
+PF-denoised
+& $99.16 \pm 0.36$
+& $0.991 \pm 0.004$ \\
+FlowSE-denoised
+& $\mathbf{100.00 \pm 0.00}$
+& $\mathbf{1.000 \pm 0.000}$ \\
+\hline
+\end{tabular}
+\end{table}
+
+The FlowSE pipeline achieved 100\% accuracy
+in every classifier run. Direct noisy-input
+classification achieved the same result.
+The PF and CNN-denoiser pipelines produced
+small decreases in mean accuracy.
+
+Thus, FlowSE maintained classification
+performance when the classifier was trained
+on its outputs, but it did not outperform
+direct noisy training on this test set.
+The next evaluations examine performance
+under stronger noise and separately recorded
+noise conditions.
+
+\subsection{Classification Across Noise Severity}
+
+Table~\ref{tab:severity} reports classification
+accuracy on the separate 275-pair severity
+grid. Each SNR contained the same 55 clean
+sources and their assigned noise excerpts.
+The denoisers and classifiers remained frozen.
+
+For clean-trained classifiers, FlowSE increased
+mean accuracy from 36.97\% to 83.03\% at
+$-18$ dB and from 40.61\% to 95.76\% at
+$-12$ dB. It achieved 100\% mean accuracy
+at the remaining levels. PF and the CNN
+denoiser also improved clean-trained
+classification, but their accuracy was
+lower than FlowSE under stronger noise.
+
+The benefit was smaller for noisy-trained
+classifiers. At $-12$ dB, FlowSE increased
+mean accuracy from 96.97\% to 100\%.
+At $-18$ dB, noisy inputs and FlowSE outputs
+both achieved 81.82\% mean accuracy.
+PF and the CNN denoiser performed worse
+than the noisy input at this lowest SNR.
+
+These results show that FlowSE can help
+clean-trained classifiers under strong
+interference. However, its advantage over
+direct noisy-input classification was
+limited when the classifier had already
+learned representative noise.
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Accuracy (\%) across the fixed
+noise-severity grid. Each cell shows
+mean $\pm$ sample SD across three classifier
+seeds. There are 55 test pairs per SNR.
+The original seed-42 denoisers are fixed.}
+\label{tab:severity}
+\begin{tabular}{lrcccc}
+\hline
+Classifier training & SNR (dB)
+& Noisy & CNN-denoised & PF-denoised
+& FlowSE-denoised \\
+\hline
+Clean & $-18$
+& $36.97 \pm 2.78$
+& $39.39 \pm 2.10$
+& $47.27 \pm 3.15$
+& $83.03 \pm 1.05$ \\
+
+& $-12$
+& $40.61 \pm 7.35$
+& $43.03 \pm 5.25$
+& $55.76 \pm 3.78$
+& $95.76 \pm 2.10$ \\
+
+& $-6$
+& $46.06 \pm 9.33$
+& $63.64 \pm 11.06$
+& $81.21 \pm 5.25$
+& $100.00 \pm 0.00$ \\
+
+& $0$
+& $55.15 \pm 10.34$
+& $96.97 \pm 2.78$
+& $98.18 \pm 3.15$
+& $100.00 \pm 0.00$ \\
+
+& $+6$
+& $67.88 \pm 1.05$
+& $100.00 \pm 0.00$
+& $100.00 \pm 0.00$
+& $100.00 \pm 0.00$ \\
+\hline
+Noisy & $-18$
+& $81.82 \pm 1.82$
+& $49.09 \pm 8.33$
+& $75.15 \pm 1.05$
+& $81.82 \pm 3.15$ \\
+
+& $-12$
+& $96.97 \pm 1.05$
+& $66.06 \pm 6.39$
+& $98.18 \pm 1.82$
+& $100.00 \pm 0.00$ \\
+
+& $-6$
+& $100.00 \pm 0.00$
+& $97.58 \pm 2.78$
+& $99.39 \pm 1.05$
+& $100.00 \pm 0.00$ \\
+
+& $0$
+& $100.00 \pm 0.00$
+& $100.00 \pm 0.00$
+& $100.00 \pm 0.00$
+& $100.00 \pm 0.00$ \\
+
+& $+6$
+& $100.00 \pm 0.00$
+& $100.00 \pm 0.00$
+& $100.00 \pm 0.00$
+& $100.00 \pm 0.00$ \\
+\hline
+\end{tabular}
+\end{table*}
+
+\subsection{Classification on Recorded IDMT Noise}
+
+We evaluated the frozen pipeline on 2,021 clips
+from the 27 recorded-noise IDMT recordings.
+Table~\ref{tab:recorded_noise} summarizes
+classifier seeds 7, 42, and 123.
+The original seed-42 PF and FlowSE checkpoints
+were fixed across these runs.
+
+For clean-trained classifiers, FlowSE increased
+mean accuracy from 97.64\% on noisy inputs
+to 99.49\%. Accuracy improved in two classifier
+seeds and decreased slightly in the third.
+The mean improvement was therefore smaller
+than in the synthetic-mixture experiment.
+
+PF showed substantial variation across
+clean-trained classifier seeds. Its accuracy
+was 77.09\%, 99.85\%, and 79.17\% for seeds
+7, 42, and 123, respectively. The resulting
+mean accuracy was 85.37\%, below the
+noisy-input baseline. This variation occurred
+with the same frozen PF checkpoint.
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Classification on 2,021 recorded-noise
+IDMT clips. Values are mean $\pm$ sample SD
+across three classifier seeds. Denoisers
+remain fixed.}
+\label{tab:recorded_noise}
+\begin{tabular}{llcc}
+\hline
+Classifier training & Test input
+& Accuracy (\%) & Macro-F1 \\
+\hline
+Clean & Noisy
+& $97.64 \pm 2.69$
+& $0.9764 \pm 0.0269$ \\
+& PF-denoised
+& $85.37 \pm 12.58$
+& $0.8470 \pm 0.1319$ \\
+& FlowSE-denoised
+& $99.49 \pm 0.23$
+& $0.9949 \pm 0.0023$ \\
+\hline
+Noisy & Noisy
+& $99.65 \pm 0.10$
+& $0.9966 \pm 0.0010$ \\
+& PF-denoised
+& $99.70 \pm 0.09$
+& $0.9970 \pm 0.0009$ \\
+& FlowSE-denoised
+& $99.69 \pm 0.03$
+& $0.9969 \pm 0.0003$ \\
+\hline
+\end{tabular}
+\end{table*}
+
+The noisy-trained classifiers already achieved
+99.65\% mean accuracy on the recorded noisy
+inputs. PF and FlowSE changed this to
+99.70\% and 99.69\%, respectively.
+These small differences do not provide
+strong evidence of a substantial additional
+classification benefit.
+
+Overall, FlowSE performed more consistently
+than PF with clean-trained classifiers
+on these recordings. However, denoising
+was not uniformly beneficial, and the
+outcome depended on the classifier's
+training data and seed. Reconstruction
+error was not reported because matching
+clean targets were unavailable.
+
+\subsection{Classification Across Denoiser Training Runs}
+
+We evaluated each of the three PF and FlowSE
+checkpoints using the existing clean-trained
+and noisy-trained CNN--TCN classifiers.
+Table~\ref{tab:denoiser_seed_classification}
+reports reconstruction error and classification
+accuracy on the original 159 test mixtures.
+
+Each row represents one denoiser checkpoint.
+The accuracy columns summarize classifier
+seeds 7, 42, and 123. Denoiser and classifier
+seeds are therefore separate experimental
+factors.
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Reconstruction and classification
+across denoiser training runs. MSE is the
+mean normalized log-Mel error on 159 mixtures.
+Accuracy values are mean $\pm$ sample SD
+across three classifier seeds.}
+\label{tab:denoiser_seed_classification}
+\begin{tabular}{lcccc}
+\hline
+Denoiser & Training seed & MSE
+& Clean-trained accuracy (\%)
+& Noisy-trained accuracy (\%) \\
+\hline
+PF & 7 & 0.450
+& $94.13 \pm 4.80$
+& $99.58 \pm 0.36$ \\
+PF & 42 & 0.472
+& $97.48 \pm 0.63$
+& $99.79 \pm 0.36$ \\
+PF & 123 & 0.439
+& $96.23 \pm 2.88$
+& $99.58 \pm 0.36$ \\
+\hline
+FlowSE & 7 & 0.114
+& $100.00 \pm 0.00$
+& $100.00 \pm 0.00$ \\
+FlowSE & 42 & 0.116
+& $100.00 \pm 0.00$
+& $100.00 \pm 0.00$ \\
+FlowSE & 123 & 0.110
+& $100.00 \pm 0.00$
+& $100.00 \pm 0.00$ \\
+\hline
+\end{tabular}
+\end{table*}
+
+All three FlowSE checkpoints achieved 100\%
+accuracy with every tested classifier on
+the original synthetic test set.
+PF results varied across training runs
+and classifier seeds.
+
+Lower reconstruction error did not always
+produce higher classification accuracy.
+For example, PF seed 123 had lower MSE
+than PF seed 42, but its mean accuracy
+with clean-trained classifiers was lower.
+
+These results support the consistency of
+FlowSE within the tested setup.
+However, the repeated runs used the same
+test mixtures and engine groups. They
+should not be interpreted as independent
+tests on new machinery.
+
+\section{Supporting Experiments}
+\label{sec:supporting}
+The main study evaluates flow-based denoising
+followed by CNN--TCN condition classification.
+This section reports additional experiments
+conducted during the study. They examine
+anomaly detection, waveform reconstruction,
+and local reproductions of signal-processing
+methods.
+
+These experiments used different training
+and evaluation protocols, which are described
+with their results. Unless stated otherwise,
+PF refers to the original three-stage,
+seed-42 IDMT model. The anomaly-detection
+experiments evaluated PF outputs; they do
+not establish how FlowSE would perform
+with the same detectors.
+
+\subsection{ASDKit Broken-Versus-Normal Detection}
+Table~\ref{tab:asdkit} shows the adapted ASDKit raw-spectrogram nearest-neighbor result. Good and heavy load were normal. For the 159 mixture-level tests, PF increased AUROC from 0.953 to 1.000 and cutoff-based accuracy from 83.02\% to 98.74\%. Clean-control AUROC was also 1.000, although its separately calibrated cutoff produced more false alarms. When scores were averaged across each source clip's noise variants, both noisy and PF inputs had source-level AUROC of 1.000. The mixture-level AUROC increase is therefore not evidence of a source-level ranking gain.
+\begin{table}[t]
+\centering\small
+\caption{ASDKit on 159 test mixtures: 102 normal and 57 broken.}
+\label{tab:asdkit}
+\begin{tabular}{lcccc}\hline
+Input & AUROC & Accuracy & Broken found & False alarms \\ \hline
+Clean & 1.000 & 87.42\% & 57/57 & 20/102 \\
+Noisy & 0.953 & 83.02\% & 34/57 & 4/102 \\
+PF & 1.000 & 98.74\% & 57/57 & 2/102 \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Additional Anomaly-Scoring Results}
+Table~\ref{tab:extra_asd} reports all three additional analyses. Local-density normalization slightly changed the ASDKit score; its PF accuracy of 98.11\% did not exceed the raw-score PF accuracy of 98.74\%. The adapted AEGAN-AD scores improved after PF. FISHER behaved differently: its mixture-level AUROC fell from 0.828 on noisy input to 0.355 on PF output, and only 1/57 broken PF examples crossed the calibrated cutoff. FISHER source-level AUROC similarly fell from 0.844 to 0.352. These findings show that lower reconstruction error need not help every representation.
+\begin{table*}[t]
+\centering\small
+\caption{Additional IDMT anomaly analyses on 159 test mixtures. Accuracy uses normal-validation cutoffs. Local density and FISHER use our IDMT scoring adapters; AEGAN-AD was trained and adapted for IDMT.}
+\label{tab:extra_asd}
+\begin{tabular}{llcccc}\hline
+Method or score & Input & AUROC & Accuracy & Broken found & False alarms \\ \hline
+Local-density ratio, $K=1$ & Clean & 1.000 & 67.92\% & 57/57 & 51/102 \\
+ & Noisy & 0.957 & 85.53\% & 39/57 & 5/102 \\
+ & PF & 1.000 & 98.11\% & 57/57 & 3/102 \\ \hline
+Frozen FISHER + our 1-NN & Clean & 1.000 & 58.49\% & 57/57 & 66/102 \\
+ & Noisy & 0.828 & 66.67\% & 13/57 & 9/102 \\
+ & PF & 0.355 & 62.89\% & 1/57 & 3/102 \\ \hline
+AEGAN-AD generator & Clean & 1.000 & 96.86\% & 57/57 & 5/102 \\
+ & Noisy & 0.434 & 60.38\% & 0/57 & 6/102 \\
+ & PF & 0.993 & 94.97\% & 50/57 & 1/102 \\ \hline
+AEGAN-AD discriminator 1-NN & Clean & 1.000 & 98.11\% & 57/57 & 3/102 \\
+ & Noisy & 0.848 & 74.84\% & 22/57 & 5/102 \\
+ & PF & 0.984 & 86.16\% & 37/57 & 2/102 \\ \hline
+\end{tabular}
+\end{table*}
+For local-density scores, source-level AUROC was 1.000 for both noisy and PF. For AEGAN-AD, source-level noisy/PF AUROC was 0.500/1.000 for the generator and 0.882/0.975 for the discriminator. These results are exploratory because all test source clips came from the same selected engine groups.
+
+\subsection{IMCRA--ISSA Reproductions on IDMT}
+Table~\ref{tab:idmt_imcra} evaluates local waveform implementations on the same 159 IDMT mixtures. PF waveform reconstruction had the highest mean waveform SNR and lowest log-Mel MSE in this table. Its waveform-derived MSE of 0.519 differs from the direct PF spectrogram MSE of 0.472 because inversion and noisy phase alter the signal. These results support comparisons among the tested local implementations, not superiority over Liu \emph{et al.}'s unverified original implementation.
+\begin{table*}[t]
+\centering\small
+\caption{Exploratory same-test IDMT waveform comparison. Higher SNR and lower MSE are better. OSA, MCRA--OSA, and IMCRA--ISSA are our reproductions.}
+\label{tab:idmt_imcra}
+\begin{tabular}{lccc}\hline
+Output & Waveform SNR (dB) & Segmental SNR (dB) & Log-Mel MSE \\ \hline
+Noisy input & 0.189 & 1.927 & 2.762 \\
+Spectral subtraction & -2.092 & -1.717 & 2.427 \\
+OSA reproduction & -1.019 & -0.750 & 3.087 \\
+MCRA--OSA reproduction & -0.423 & -0.283 & 10.235 \\
+IMCRA--ISSA reproduction & -0.736 & -0.454 & 4.716 \\
+PF + inverse Mel + noisy phase & 5.263 & 5.393 & 0.519 \\ \hline
+\end{tabular}
+\end{table*}
+
+\subsection{Separate Bearing Data A Results}
+The independently trained Data A PF run reduced direct log-Mel MSE from 2.908 to 0.233 on 90 test mixtures, with 88/90 improved. Table~\ref{tab:data_a} compares waveform outputs on those same mixtures. PF reconstruction had higher SNR than our adaptive IMCRA--ISSA reproduction on all 90, but higher SNR than the unprocessed noisy waveform on only 58/90. The direct PF MSE of 0.233 and reconstructed-waveform MSE of 0.237 measure different outputs. The source-informed IMCRA variants were exploratory and neither matched the published experiment's protocol.
+\begin{table*}[t]
+\centering\small
+\caption{Bearing Data A: our 90 three-second, 44.1-kHz white-noise test mixtures. These are not Liu \emph{et al.}'s published excerpts or author-code results.}
+\label{tab:data_a}
+\begin{tabular}{lccc}\hline
+Output & Waveform SNR (dB) & Segmental SNR (dB) & Log-Mel MSE \\ \hline
+Noisy input & 0.000 & -0.141 & 2.908 \\
+Earlier local IMCRA--ISSA reproduction & -1.600 & -1.571 & 3.365 \\
+Paper-informed adaptive $\alpha$, assumed $s=5$ & -0.980 & -0.802 & 4.593 \\
+Paper-informed fixed $\alpha=5$ sensitivity & -1.123 & -0.955 & 4.369 \\
+PF + inverse Mel + noisy phase & 4.383 & 4.517 & 0.237 \\ \hline
+\end{tabular}
+\end{table*}
+
+\section{Discussion}
+
+The results show that flow-based denoising can
+support machinery condition classification,
+but its usefulness depends on the denoiser,
+classifier training data, and noise conditions.
+Across the tested training runs, adapted
+FlowSE achieved lower reconstruction error
+than PF and more consistent classification
+with clean-trained CNN--TCN models.
+However, the models differed in architecture,
+size, initialization, and training duration.
+These experiments therefore compare the
+tested configurations rather than isolate
+the effect of one architectural feature.
+
+The largest classification improvement occurred
+when the classifier was trained on clean
+recordings and tested on noisy inputs.
+FlowSE increased mean accuracy from 59.33\%
+to 100\% on the original synthetic test set.
+This represents a setting where an existing
+clean-trained classifier is kept fixed and
+denoising is added before it.
+The denoiser itself had learned from paired
+noisy--clean examples, so this setting does
+not mean that the complete pipeline had
+no access to representative training noise.
+
+Direct noisy training provided a strong
+alternative. Noisy-trained CNN--TCN models
+already achieved 100\% accuracy on the
+original test mixtures. Training classifiers
+on FlowSE outputs maintained this result
+but did not improve it. Thus, the results
+do not establish that denoising is necessary
+when representative labelled noisy training
+data are available.
+
+The severity and recorded-noise evaluations
+showed a more detailed pattern.
+FlowSE substantially improved clean-trained
+classification under strong synthetic noise.
+Its benefit over noisy-trained classification
+was smaller: at $-12$ dB, mean accuracy
+increased from 96.97\% to 100\%, while at
+$-18$ dB both noisy and FlowSE inputs
+achieved 81.82\%.
+On recorded-noise IDMT clips, FlowSE gave
+a modest average improvement for clean-trained
+classifiers. PF sometimes reduced accuracy
+and showed substantial variation across
+classifier seeds. These outcomes show that
+lower reconstruction error alone is not
+enough to establish diagnostic usefulness.
+
+Computation cost also affected the comparison.
+The small CNN denoiser required approximately
+0.33 ms per clip, compared with 398.36 ms
+for FlowSE in the measured configurations.
+Its matched classification pipeline achieved
+99.79\% mean accuracy, close to the 100\%
+achieved by FlowSE on the original test set.
+FlowSE's stronger reconstruction and
+severe-noise results therefore need to be
+weighed against its additional inference
+cost. The resource measurements describe
+the retained precision settings and include
+PF's frozen text encoder in GPU memory.
+
+The dataset places important limits on
+interpretation. The 159 original test
+mixtures came from 55 clean clips, and
+multiple mixtures shared each clean source.
+The clean clips originated from the same
+three parent recordings used across splits.
+Each operating state was also associated
+with a different engine group.
+A classifier may therefore use engine or
+recording characteristics in addition to
+condition-related features.
+Additional training seeds do not remove
+this confounding.
+
+The recorded-noise evaluation used different
+recordings but retained the same engine/state
+groups. Some background sounds were played
+through speakers, and the dataset's operating
+states were simulated through voltage and
+loading changes. These experiments do not
+establish recognition of independently
+verified faults on unseen motors.
+The IDMT test results were also examined
+throughout the research process, so the
+overall study should be viewed as exploratory.
+
+The supporting anomaly-detection, waveform,
+and IMCRA--ISSA experiments provide additional
+observations under different protocols.
+They should not be treated as direct
+reproductions of published scores.
+In particular, differences in datasets,
+signal representations, preprocessing,
+and classifier inputs prevent a direct
+claim of superiority over the complete
+IMCRA--ISSA--CEEMDAN--CNN--TCN pipeline.
+
+\section{Conclusion}
+
+This study evaluated flow-based denoising
+followed by machinery condition classification.
+We adapted Pyramidal Flow and FlowSE to
+paired IDMT--DataSEC log-Mel spectrograms
+and evaluated their outputs using a
+paper-inspired CNN--TCN classifier.
+
+Across three denoiser training runs,
+FlowSE achieved lower mean reconstruction
+error than PF. With the original
+seed-42 denoisers and three classifier
+seeds, clean-trained classification
+accuracy increased from 59.33\% on noisy
+inputs to 97.48\% after PF and 100\%
+after FlowSE. However, classifiers trained
+directly on representative noisy mixtures
+already achieved 100\% accuracy on the
+original test set.
+
+Additional evaluations showed that the
+benefit depended on the noise conditions
+and classifier training data.
+FlowSE improved clean-trained classification
+under stronger synthetic noise and gave
+a modest average improvement on recorded
+IDMT noise. PF was less consistent.
+The small CNN denoiser also provided
+competitive matched-pipeline classification
+at substantially lower inference cost.
+
+These findings support flow-based denoising
+as a useful preprocessing option for
+clean-trained condition classifiers.
+They do not establish that it is always
+better than direct noisy training or
+a smaller denoising model.
+The experiments used a limited set of
+engine groups, with engine identity
+confounded with operating condition.
+Evaluation on independent motors and
+sessions is needed before drawing broader
+conclusions about fault diagnosis.
+
+\begin{thebibliography}{00}
+\bibitem{b1} Y. Liu, Z. Xu, Y. He, P. Guo, and K. Mu, ``Acoustic fault diagnosis method for rotating machinery based on improved spectral subtraction and CNN-TCN model,'' \emph{Measurement}, vol. 256, Art. no. 118482, 2025, doi: 10.1016/j.measurement.2025.118482.
+\bibitem{b2} S.-M. Kim and Y. S. Kim, ``Enhancing Sound-Based Anomaly Detection Using Deep Denoising Autoencoder,'' \emph{IEEE Access}, vol. 12, pp. 84323--84332, 2024, doi: 10.1109/ACCESS.2024.3414435.
+\bibitem{b3} T. Tran, S. Bader, and J. Lundgren, ``Denoising Induction Motor Sounds Using an Autoencoder,'' in \emph{Proc. IEEE Sensors Applications Symposium}, 2023, pp. 1--6, doi: 10.1109/SAS58821.2023.10254150.
+\bibitem{b4} Z. Wang \emph{et al.}, ``FlowSE: Efficient and High-Quality Speech Enhancement via Flow Matching,'' in \emph{Proc. Interspeech}, 2025, pp. 4858--4862, doi: 10.21437/Interspeech.2025-1745.
+\bibitem{b5} Y. Jin \emph{et al.}, ``Pyramidal Flow Matching for Efficient Video Generative Modeling,'' in \emph{Proc. ICLR}, 2025.
+\bibitem{b6} S. Grollmisch, J. Abe{\ss}er, J. Liebetrau, and H. Lukashevich, ``IDMT-ISA-Electric-Engine Dataset,'' Zenodo, 2019, doi: 10.5281/zenodo.7551261.
+\bibitem{b7} L. Fredianelli \emph{et al.}, ``Environmental Noise Dataset for Sound Event Classification and Detection,'' \emph{Scientific Data}, vol. 12, Art. no. 1712, 2025, doi: 10.1038/s41597-025-05991-w.
+\bibitem{b8} T. Fujimura, K. Wilkinghoff, K. Imoto, and T. Toda, ``ASDKit: A Toolkit for Comprehensive Evaluation of Anomalous Sound Detection Methods,'' arXiv:2507.10264, 2025.
+\bibitem{b9} K. Wilkinghoff, H. Yang, J. Ebbers, F. G. Germain, G. Wichern, and J. Le Roux, ``Local Density-Based Anomaly Score Normalization for Domain Generalization,'' \emph{IEEE Transactions on Audio, Speech and Language Processing}, vol. 33, pp. 4642--4652, 2025, doi: 10.1109/TASLPRO.2025.3629236.
+\bibitem{b10} P. Fan \emph{et al.}, ``FISHER: A Foundation Model for Multi-Modal Industrial Signal Comprehensive Representation,'' arXiv:2507.16696, 2025.
+\bibitem{b11} A. Jiang, W.-Q. Zhang, Y. Deng, P. Fan, and J. Liu, ``Unsupervised Anomaly Detection and Localization of Machine Audio: A GAN-Based Approach,'' in \emph{Proc. IEEE ICASSP}, 2023, doi: 10.1109/ICASSP49357.2023.10096813.
+\bibitem{b12} W. Jung, S.-H. Kim, S. Yun, J. Bae, and Y.-H. Park, ``Vibration, Acoustic, Temperature, and Motor Current Dataset of Rotating Machine Under Varying Load Conditions for Fault Diagnosis,'' Mendeley Data, ver. 6, 2023, doi: 10.17632/ztmf3m7h5x.6.
+\bibitem{b13} I. Cohen, ``Noise Spectrum Estimation in Adverse Environments: Improved Minima Controlled Recursive Averaging,'' \emph{IEEE Transactions on Speech and Audio Processing}, vol. 11, no. 5, pp. 466--475, 2003, doi: 10.1109/TSA.2003.811544.
+\bibitem{b14}
+T. Nishida \emph{et al.}, ``Description and Discussion on
+DCASE 2026 Challenge Task 2: Noise-aware Unsupervised
+Anomalous Sound Detection for Machine Condition Monitoring,''
+arXiv:2606.01578, 2026.
+
+\bibitem{b15}
+C. Pichler, M. Neumayer, C. Feilmayr, S. Schuster, and
+H. Wegleiter, ``Unsupervised Anomalous Sound Detection in
+Industrial Machine Facilities,'' in \emph{Proc. IEEE SENSORS},
+2025, doi: 10.1109/SENSORS59705.2025.11330926.
+
+\bibitem{b16}
+P. Wu, Y. Shu, G. Yu, Y. Han, and B. Ma, ``The Acoustic
+Signal Denoising Method for Rotating Machinery Based on
+Virtual Sample Integrating the Deep Neural Network,''
+\emph{IEEE Transactions on Instrumentation and Measurement},
+vol. 74, Art. no. 3544413, 2025,
+doi: 10.1109/TIM.2025.3580900.
+
+\bibitem{b17}
+Z. E, X. Ma, Y. Yao, and L. Sun, ``A Recursive Generative
+Adversarial Denoising Learning Method for Acoustic-Based
+Gear Fault Diagnosis Under Non-Stationary Noise
+Interference,'' \emph{Acoustics}, vol. 7, no. 4,
+Art. no. 76, 2025, doi: 10.3390/acoustics7040076.
+
+\bibitem{b18}
+Y. Yuan, X. Liu, H. Liu, M. D. Plumbley, and W. Wang,
+``FlowSep: Language-Queried Sound Separation with
+Rectified Flow Matching,'' in \emph{Proc. IEEE ICASSP},
+2025.
+\bibitem{b19}
+L. Yang, Z. Ge, G. Zhang, J. Zhang, and Z. Wu,
+``Investigating Training Objective for Flow
+Matching-Based Speech Enhancement,''
+arXiv:2512.10382, 2025.
+\end{thebibliography}
+\end{document}
