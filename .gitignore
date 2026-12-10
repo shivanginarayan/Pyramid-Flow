@@ -120,6 +120,7 @@ dmypy.json
 # Test notebooks (exclude from git, but allow docs notebooks)
 *.ipynb
 !docs/*.ipynb
+!machinery_denoising_experiments/**/*.ipynb
 
 # Test videos and media files
 assets/*.mp4

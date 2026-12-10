@@ -1,0 +1,35 @@
+MACHINERY AUDIO RESEARCH CODE
+
+This archive includes the experiment code, configurations, documentation, figures, and saved result tables committed on the machinery-audio branch. It also includes source snapshots of FlowSE, ASDKit, FISHER, AEGAN-AD, and the local-density project. Their origins and exact revisions are in machinery_denoising_experiments/THIRD_PARTY_SOURCES.json. No submodule download is needed for these source files.
+
+Model weights, raw datasets, waveform files, feature tensors, PowerPoint files, temporary logs, and downloaded research papers are not included. Running experiments still requires installing their environments and obtaining the data and weights specified in each experiment README. Existing scripts may contain paths from the original cluster that need updating. The original paper experiments were adapted for this project; consult their individual READMEs and result metadata.
+
+EXPERIMENT AND SUPPORT FOLDERS
+  01_spectral_subtraction
+  02_iterative_wiener
+  04_denoising_autoencoder
+  2d_cnn_classifier
+  adaptive_flow_compute
+  annomaly_detection_dcase_asd_toolkit
+  annomaly_detection_fischer
+  annomaly_detection_local_density
+  annomaly_detection_unsupervised
+  cnn_tcn_classifier
+  fault_preserving_flow
+  flow_followup_study
+  flowse_reliability_pipeline
+  framework_reassessment
+  idmt_recorded_noise_evaluation
+  imcra-issa
+  noisy_denoised_fusion
+  overleaf_images
+  paper_draft
+  paper_presentation
+  publication_study
+  second_dataset_bldc_external
+  selective_denoising
+  single_scale_flow_comparison
+  small_pf_from_scratch
+  third_dataset_mafaulda
+
+Start with the README files in cnn_tcn_classifier, single_scale_flow_comparison, and flow_followup_study for the main denoising and classification work. Older, exploratory, and negative-result experiments are retained in their own folders.

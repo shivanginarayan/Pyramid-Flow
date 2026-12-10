@@ -1,0 +1,30 @@
+{
+  "description": "Upstream source snapshots included directly so GitHub Download ZIP contains the experiment dependencies. Checkpoint weights and dataset files are excluded. Original notices and available license files are retained. Source availability does not imply unrestricted redistribution or use; consult each upstream project.",
+  "sources": [
+    {
+      "path": "machinery_denoising_experiments/annomaly_detection_fischer/FISHER",
+      "url": "https://github.com/jianganbai/FISHER.git",
+      "commit": "60dd0c8392b06a1e5ce337a92eb6785070fc1e06"
+    },
+    {
+      "path": "machinery_denoising_experiments/annomaly_detection_local_density/anomaly-score-normalization",
+      "url": "https://github.com/merlresearch/anomaly-score-normalization.git",
+      "commit": "b9998bd73d3ab376eb373f4ce79876eb4f586986"
+    },
+    {
+      "path": "machinery_denoising_experiments/single_scale_flow_comparison/flowse/official",
+      "url": "https://github.com/Honee-W/FlowSE.git",
+      "commit": "cfb81f171d804689bf7607afd0d12a6ee89de547"
+    },
+    {
+      "path": "machinery_denoising_experiments/annomaly_detection_unsupervised/AEGAN-AD",
+      "url": "https://github.com/jianganbai/AEGAN-AD.git",
+      "commit": "8b10b1b39b301fc0b44270e1f0b9ab354440e5f5"
+    },
+    {
+      "path": "machinery_denoising_experiments/annomaly_detection_dcase_asd_toolkit/dcase-asd-toolkit",
+      "url": "https://github.com/TakuyaFujimura/dcase-asd-toolkit.git",
+      "commit": "7601d673ef2ed5a2424965cac755365cf7112c5f"
+    }
+  ]
+}

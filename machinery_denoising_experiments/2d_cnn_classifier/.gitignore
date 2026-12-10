@@ -1,6 +1,16 @@
 __pycache__/
-runs/
-pf_predictions/
+# Keep run metadata and result tables; model/tensor files remain ignored.
+runs/*
+!runs/**/
+!runs/**/*.csv
+!runs/**/*.json
+!runs/**/*.md
+!runs/**/*.txt
+!runs/**/*.yaml
+!runs/**/*.yml
+pf_predictions/*
+!pf_predictions/**/*.csv
+!pf_predictions/**/*.json
 cnn_train_*.out
 cnn_train_*.err
 cnn_pf_eval_*.out
