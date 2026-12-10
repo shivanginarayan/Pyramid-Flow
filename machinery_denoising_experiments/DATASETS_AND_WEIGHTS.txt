@@ -1,0 +1,373 @@
+DATASETS AND MODEL WEIGHTS
+=========================
+
+This file explains what to download and where to put it.
+Public links were checked on 10 December 2026.
+
+PATH RULE
+---------
+All paths below are relative to the repository root, called REPO.
+Example: REPO/datasets means the datasets folder inside this project.
+
+Several older scripts use ~/Pyramid-Flow or the original author's absolute
+cluster paths. Put the project at ~/Pyramid-Flow, or update those paths before
+running. Also check absolute paths inside CSV manifests and checkpoint configs.
+The main settings file is machinery_denoising_experiments/config.py.
+
+For the main IDMT study, start with sections 1 to 4. Section 5 lists optional
+datasets for the other experiments retained in this project.
+
+
+1. DATASETS FOR THE MAIN EXPERIMENT
+=================================
+
+A. IDMT-ISA Electric Engine
+
+Download page:
+https://zenodo.org/records/7551261
+
+Archive: IDMT-ISA-ELECTRIC-ENGINE.zip
+Publisher MD5: 88e30729a12090b5df38198795518ea5
+
+Save the archive to:
+REPO/datasets/idmt_isa_electric_engine/IDMT-ISA-ELECTRIC-ENGINE.zip
+
+Extract the files so these paths exist. If extraction creates another outer
+folder, adjust the nesting to match these paths:
+
+REPO/datasets/idmt_isa_electric_engine/extracted/train/engine1_good/pure.wav
+REPO/datasets/idmt_isa_electric_engine/extracted/train/engine2_broken/pure.wav
+REPO/datasets/idmt_isa_electric_engine/extracted/train/engine3_heavyload/pure.wav
+REPO/datasets/idmt_isa_electric_engine/extracted/test/<engine_state>/*.wav
+
+The pure recordings are the clean references for synthetic mixing. The separate
+test recordings are used by idmt_recorded_noise_evaluation. Those recorded-noise
+files do not have matching clean targets.
+
+B. DataSEC workshop noise
+
+Download this specific record, which matches the archive used in this project:
+https://zenodo.org/records/15340689
+
+Archive: PT_DATASET_250314.zip
+Publisher MD5: 1fdc062919d70f43e1864e781b6a2232
+
+Save the archive to:
+REPO/datasets/datasec_noise/PT_DATASET_250314.zip
+
+Extract under:
+REPO/datasets/datasec_noise/extracted/
+
+Keep the archive's category folders. The exact noise paths are recorded in
+datasec_workshop_noise_split.csv. The main experiment uses air compressor,
+drill, grinder, jackhammer, and saw. Do not replace this record with a different
+DataSEC version without checking filenames, hashes, and the saved manifest.
+
+
+2. EXISTING SPLITS AND PREPARED PAIRS
+===================================
+
+Downloading the two public datasets is not enough to reproduce our exact split.
+The following project-specific files are not public dataset downloads. They
+were excluded with the local datasets and finetune_data folders. Request them
+from the author and restore them to these paths:
+
+REPO/datasets/idmt_isa_electric_engine/electric_engine_clean_split.csv
+REPO/datasets/datasec_noise/datasec_workshop_noise_split.csv
+REPO/finetune_data/idmt_datasec_pairs/pairs_manifest.csv
+REPO/finetune_data/idmt_datasec_pairs/pairs_manifest_pf.csv
+REPO/finetune_data/idmt_datasec_pairs/mel_normalization_stats.json
+REPO/finetune_data/idmt_datasec_mel_pairs/mel_pairs_manifest.csv
+
+The main models expect these prepared files as well:
+
+REPO/finetune_data/idmt_datasec_pairs/train/
+REPO/finetune_data/idmt_datasec_pairs/validation/
+REPO/finetune_data/idmt_datasec_pairs/test/
+REPO/finetune_data/idmt_datasec_mel_pairs/<tensor_path from manifest>
+
+The last folder contains paired .pt tensors, not model weights. They are still
+excluded from the code ZIP. Either request the prepared pair folders or rebuild
+them using the original manifests and the scripts below.
+
+Preparation scripts, run from REPO after the required input files are restored:
+
+  python training/create_idmt_datasec_pairs.py
+  python training/create_idmt_mel_pairs.py
+
+The first script creates mixtures from the clean and noise split CSV files.
+It is not a complete one-command recreation of the historical filtering step.
+The original preparation produced 1,071 pairs; the retained PF manifest has
+1,028 pairs: 711 training, 158 validation, and 159 test. The exact filter script
+was not retained. Reuse the original pairs_manifest_pf.csv for the reported
+comparison; do not assume that a fresh preparation run will recreate it.
+
+The second script reads the retained PF manifest and the normalization JSON.
+It creates the paired normalized log-Mel tensors used by PF and FlowSE.
+Keep the original normalization values fixed for evaluation.
+
+Check the restored paired data with:
+
+  cd machinery_denoising_experiments
+  python 00_check_dataset.py
+
+Expected split counts: 711 / 158 / 159.
+
+
+3. PUBLIC PRETRAINED WEIGHTS
+===========================
+
+A. Original Pyramidal Flow weights
+
+Model page:
+https://huggingface.co/rain1011/pyramid-flow-miniflux
+
+Use miniFLUX, including the 768p transformer. Do not substitute the SD3 model
+or the 384p transformer. These are the starting video weights, not our trained
+machinery denoiser.
+
+Download folder:
+REPO/pyramid_flow_model/
+
+Required folders for the direct-Mel PF implementation:
+
+  pyramid_flow_model/diffusion_transformer_768p/
+  pyramid_flow_model/text_encoder/
+  pyramid_flow_model/text_encoder_2/
+  pyramid_flow_model/tokenizer/
+  pyramid_flow_model/tokenizer_2/
+
+Example download from REPO, in an environment with huggingface_hub installed:
+
+  python - <<'PY'
+  from huggingface_hub import snapshot_download
+  snapshot_download(
+      repo_id="rain1011/pyramid-flow-miniflux",
+      local_dir="pyramid_flow_model",
+      allow_patterns=[
+          "diffusion_transformer_768p/*",
+          "text_encoder/*", "text_encoder_2/*",
+          "tokenizer/*", "tokenizer_2/*",
+      ],
+  )
+  PY
+
+The direct-Mel machinery pipeline does not need the video VAE. Older audio/VAE
+pilot code may need additional models; that is separate from the main pipeline.
+
+The single-scale PF control also expects original weights at:
+REPO/machinery_denoising_experiments/single_scale_flow_comparison/single_scale_pf/original_pf_snapshot/
+That folder must contain the original transformer and text/tokenizer folders
+above, as copies or valid local links. Never initialize that control from the
+IDMT-fine-tuned best.pt. Check the local README before running it.
+
+B. FISHER-tiny, only for the supporting FISHER experiment
+
+Model page:
+https://huggingface.co/jiangab/FISHER-tiny-0723
+
+Download the model repository, including its config and model code, to:
+REPO/machinery_denoising_experiments/annomaly_detection_fischer/checkpoint_tiny/
+
+Example from REPO:
+
+  python - <<'PY'
+  from huggingface_hub import snapshot_download
+  snapshot_download(
+      repo_id="jiangab/FISHER-tiny-0723",
+      local_dir="machinery_denoising_experiments/annomaly_detection_fischer/checkpoint_tiny",
+  )
+  PY
+
+The evaluator expects model.safetensors in that folder. FISHER produces
+embeddings; our local nearest-neighbor adapter supplies the anomaly score.
+
+C. BEATs, only for the retained DCASE 2025 supporting experiment
+
+Original model/code information:
+https://github.com/microsoft/unilm/tree/master/beats
+
+The experiment uses this pinned checkpoint mirror:
+https://huggingface.co/lpepino/beats_ckpts/resolve/a2ddb6b0411c39942ae144a6414872e14e5a4329/BEATs_iter3.pt
+
+Save as:
+REPO/machinery_denoising_experiments/publication_study/dcase2025/data/BEATs_iter3.pt
+
+Expected SHA-256:
+8d1b234032a9ccff353612dc6c20982346dc2968b205b79d97303eb5e77bfb34
+
+D. Official speech FlowSE weights: not used by our adapted model
+
+Public page, for reference only:
+https://huggingface.co/flowse/wenetspeech4tts_Premium.pt.tar
+
+Do not use this speech checkpoint as our machinery checkpoint. The released
+speech setup uses 100 Mel bands; our implementation uses 128 and was trained
+from scratch. No public pretrained FlowSE weight download is required to start
+our machinery training. To repeat our saved evaluation, obtain our trained
+FlowSE best.pt from the author, as described next.
+
+
+4. OUR TRAINED CHECKPOINTS: SHARE SEPARATELY OR RETRAIN
+=====================================================
+
+There is no public download URL recorded for these checkpoints. They remain
+on the author's machine and were intentionally left out of GitHub and the ZIP.
+The public PF/FlowSE weights above cannot replace them when evaluating our
+reported results. Request the matching checkpoints or run the training scripts.
+
+Main three-stage PF, original seed 42:
+  audio_checkpoints_idmt_directmel_full/best.pt
+  Training: training/train_idmt_directmel_full.py
+
+Adapted FlowSE, original seed 42:
+  machinery_denoising_experiments/single_scale_flow_comparison/flowse/checkpoints/best.pt
+  Training: machinery_denoising_experiments/single_scale_flow_comparison/flowse/train.py
+
+Single-scale PF control:
+  machinery_denoising_experiments/single_scale_flow_comparison/single_scale_pf/checkpoints/best.pt
+  Training: machinery_denoising_experiments/single_scale_flow_comparison/single_scale_pf/train.py
+
+Small CNN denoiser:
+  machinery_denoising_experiments/04_denoising_autoencoder/best.pt
+  Training: machinery_denoising_experiments/04_denoising_autoencoder.py
+  Despite this script's historical filename, this is the small CNN Mel denoiser.
+
+Clean-trained and noisy-trained CNN--TCN classifiers, seeds 7, 42, and 123:
+  machinery_denoising_experiments/cnn_tcn_classifier/runs/clean_seed<SEED>/best.pt
+  machinery_denoising_experiments/cnn_tcn_classifier/runs/noisy_seed<SEED>/best.pt
+  Training: machinery_denoising_experiments/cnn_tcn_classifier/train.py
+
+Matched denoised-trained CNN--TCN classifiers:
+  machinery_denoising_experiments/flow_followup_study/classifiers/<MODEL>_seed<SEED>/best.pt
+  MODEL is cnn, pf, or flowse; SEED is 7, 42, or 123.
+  Training: machinery_denoising_experiments/flow_followup_study/train_classifier.py
+
+Additional denoiser training seeds 7 and 123:
+  machinery_denoising_experiments/flow_followup_study/denoiser_seeds/pf_seed<SEED>/best.pt
+  machinery_denoising_experiments/flow_followup_study/denoiser_seeds/flowse_seed<SEED>/best.pt
+  The seed-42 models are the original checkpoints listed above.
+
+Separate bearing Data A PF:
+  machinery_denoising_experiments/imcra-issa/runs/pf_data_a_44k_seed42/best.pt
+
+Other retained pilots, including AEGAN-AD, the earlier 2D CNN, small PF, routers,
+and uncertainty/fusion models, also use locally trained files. Their README,
+run config, and loading script give the exact checkpoint path. They are not
+downloadable author-model releases. Do not use smoke-test checkpoints in place
+of the main trained checkpoints.
+
+No pretrained neural weights are needed for the main ASDKit raw-spectrogram
+plus kNN method, local-density score normalization, or the mathematical
+IMCRA--ISSA reproduction. Their required data/reference files are still needed.
+AEGAN-AD, unlike those methods, must be trained or supplied with our checkpoint.
+
+
+5. OPTIONAL DATASETS FOR THE OTHER RETAINED EXPERIMENTS
+=====================================================
+
+These are not required to reproduce the main IDMT--DataSEC study.
+
+A. Bearing Data A / Jung et al., Mendeley version 6
+
+Page:
+https://data.mendeley.com/datasets/ztmf3m7h5x/6
+
+Download acoustic.zip, not the vibration or motor-current archive.
+Save to:
+  machinery_denoising_experiments/imcra-issa/acoustic.zip
+
+Extract the selected no-load acoustic .mat files directly under:
+  machinery_denoising_experiments/imcra-issa/dataset_a_acoustic/
+
+Required filenames:
+  0Nm_Normal.mat
+  0Nm_BPFI_03.mat
+  0Nm_BPFI_10.mat
+  0Nm_BPFO_03.mat
+  0Nm_BPFO_10.mat
+
+Preparation from REPO:
+  python machinery_denoising_experiments/imcra-issa/prepare_dataset_a.py
+  python machinery_denoising_experiments/imcra-issa/prepare_pf_44k.py
+
+The first script writes dataset_a_first_18_75s/. The second makes the separate
+three-second PF protocol in dataset_a_pf_44k/. These are different protocols.
+
+B. Brushless DC Motor sound dataset for PdM, Mendeley version 1
+
+Page:
+https://data.mendeley.com/datasets/j4yr5fmhv4/1
+
+Use the included downloader from REPO:
+  python machinery_denoising_experiments/second_dataset_bldc_external/download.py
+
+It uses the saved metadata and checks publisher SHA-256 hashes for 43 files.
+Output: machinery_denoising_experiments/second_dataset_bldc_external/recordings/
+
+C. MaFaulDa
+
+Page:
+https://www02.smt.ufrj.br/~offshore/mfs/page_01.html
+
+Download normal.tgz and horizontal-misalignment.tgz from the official page.
+Save as:
+  machinery_denoising_experiments/third_dataset_mafaulda/archives/normal.tgz
+  machinery_denoising_experiments/third_dataset_mafaulda/archives/horizontal-misalignment.tgz
+
+Preparation from REPO:
+  python machinery_denoising_experiments/third_dataset_mafaulda/prepare.py
+
+This pilot uses the microphone column, not the vibration channels. It also
+requires the original IDMT/DataSEC manifests and normalization files.
+
+D. University of Ottawa electric motor dataset, Mendeley version 1
+
+Page:
+https://data.mendeley.com/datasets/msxs4vj48g/1
+
+Use the included downloader from REPO:
+  python machinery_denoising_experiments/selective_denoising/ottawa_frozen_test/download.py
+
+It selects and checks 64 MATLAB recordings for the declared pilot.
+Output: machinery_denoising_experiments/selective_denoising/ottawa_frozen_test/recordings/
+
+E. DCASE 2025 Task 2 development data: retained supporting study only
+
+Page:
+https://zenodo.org/records/15097779
+
+Download these four archives:
+  dev_bearing.zip
+  dev_gearbox.zip
+  dev_slider.zip
+  dev_ToyCar.zip
+
+Save under:
+  machinery_denoising_experiments/publication_study/dcase2025/data/archives/
+
+Preparation from REPO:
+  python machinery_denoising_experiments/publication_study/dcase2025/code/prepare.py
+
+The preparation script verifies the expected archives and writes data/raw/ and
+data/mels/. Follow the experiment's protocol file for its fixed selection.
+This experiment has no paired clean targets for the selected noisy recordings.
+It is separate from both IDMT and the IDMT-adapted ASDKit experiment. Using
+ASDKit on IDMT does not require downloading the DCASE benchmark.
+
+
+6. BEFORE RUNNING
+================
+
+1. Restore the datasets, exact manifests, and normalization JSON.
+2. Update machine-specific absolute paths in the scripts and manifests.
+3. Download the original PF weights if running PF.
+4. Restore our trained checkpoints, or train the models first.
+5. Use the environment files and the experiment-specific requirements/README.
+   Some archived pilots need different dependencies. Do not assume one pip
+   command installs every optional experiment into a compatible environment.
+6. Verify the paired split with 00_check_dataset.py before comparing models.
+
+This file documents downloads and paths. It does not download files, alter
+splits, train models, or promise that regenerated data exactly match the
+historical experiment without its original preparation artifacts.
